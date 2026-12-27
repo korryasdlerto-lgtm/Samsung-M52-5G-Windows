@@ -28,6 +28,8 @@ The two sums in each pair must be equal. Copy both files to a computer. To resto
 
 ## Steps
 
+Video: [installing Windows 11 on the M52](https://www.youtube.com/watch?v=Q8jCFc0KWj0).
+
 Before step 1, only the first time, wipe data in TWRP and change its file system to EXT4. This erases the internal storage, so keep the zips on the microSD card:
 
 ```text

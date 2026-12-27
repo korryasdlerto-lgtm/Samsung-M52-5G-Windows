@@ -38,6 +38,7 @@ Windows up on it. This project adapts that work to the M52:
 
 ## Videos
 
+- [Installing Windows 11](https://www.youtube.com/watch?v=Q8jCFc0KWj0)
 - [Removing the Windows partitions and restoring Android (LineageOS 24)](https://www.youtube.com/watch?v=OW8x-Saa6CI)
 - [Dual boot: adding Android (LineageOS 24) as a second OS](https://www.youtube.com/watch?v=QfKOEL1j2Bs)
 - [Dual boot: switching between Windows 11 and LineageOS 24](https://www.youtube.com/watch?v=3eiKr67soHo)
