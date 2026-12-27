@@ -67,6 +67,38 @@ The image is in Russian, and so is the first Windows setup. Another display lang
 
 The project's own phone and flashlight apps have only a Russian interface for now.
 
+## Two systems: Windows and Linux or Android
+
+A second system can live next to Windows: it uses the 25 GB of userdata, Windows keeps its own partitions. Both need their own `boot` and `dtbo`, so you switch between them in TWRP with two small zips:
+
+| Zip | What it does | SHA-256 |
+|---|---|---|
+| [`m52xq-switch-to-windows-v6-uefi-v14.zip`](https://drive.google.com/file/d/11krYS83oubEE0aZs9EZ3RQ1jL3tUEg5j/view) | saves the `boot` and `dtbo` of the second system to the microSD card and writes those of Windows | `1d1f9daf9d4c5f88ff8caddb2945ab6559d119ab16be43a730d8a865a5e60e80` |
+| [`m52xq-switch-to-linux-v2-universal.zip`](https://drive.google.com/file/d/1h1qU_GQqX8jOSXxsOWUEXkhtVcWYLJJr/view) | saves the `boot` and `dtbo` of Windows and restores the saved second system; has no images inside | `40acf049e1ce6bb1485413f74a5fa525a8f0720e21ec20a075f6c3023be9ddfd` |
+
+"Linux" in the name means any system that is not Windows:
+
+- mainline Linux: Sailfish OS ([video](https://www.youtube.com/watch?v=QlMk3uGbYCo)), postmarketOS, Mobian, Ubuntu Touch
+- LineageOS ([adding it](https://www.youtube.com/watch?v=QfKOEL1j2Bs), [switching](https://www.youtube.com/watch?v=3eiKr67soHo)) and UN1CA
+- stock Samsung firmware: should work in theory, **not tested**; it must keep the same bootloader version, and you need TWRP again after it
+
+**First time**
+
+1. Install Windows as described above.
+2. In TWRP install the second system the usual way, with Format Data if it asks for it. This erases userdata only. Do not repartition the phone.
+3. Start the second system once and make sure that it works.
+4. In TWRP, with the microSD card inserted, flash `m52xq-switch-to-windows-v6-uefi-v14.zip`, wait for `DONE`, then Reboot → System. Windows starts.
+
+**After that**, flash the zip of the system you want, wait for `DONE`, then Reboot → System.
+
+**Limits**
+
+- Always begin with the switch to Windows: until it has saved the second system, the Linux zip has nothing to restore and refuses.
+- The microSD card is required, with at least 128 MB free. The copies are in `Win11/backups` on the card: do not delete them.
+- Only for bootloader **M526BRXXS7CYE1** (SM-M526BR). On any other version, including the SM-M526B, both zips refuse and write nothing.
+- Before reinstalling Windows, switch to Windows first. The Windows installer overwrites `boot` and `dtbo` without saving the second system.
+- The zips write only `boot` and `dtbo` and check them by reading back. User data of both systems is not touched.
+
 ## Reinstalling and removing
 
 - **Reinstall:** repeat step 2 only. Do not flash the partition zip or the remove zip: the partitions already exist, and both of these zips erase userdata. All data in Windows is lost; userdata is not touched.

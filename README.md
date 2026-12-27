@@ -28,6 +28,7 @@ Windows up on it. This project adapts that work to the M52:
 ## Guides
 
 - [Installation](docs/INSTALL.md) ([на русском](docs/УСТАНОВКА.md))
+- [Two systems: Windows and Linux or Android](docs/INSTALL.md#two-systems-windows-and-linux-or-android) ([на русском](docs/УСТАНОВКА.md#две-системы-windows-и-linux-или-android)) — two zips that switch between them in TWRP
 - [Current status](Status.md)
 - [Port plan](Plan.md)
 - [Every hardware block and its driver: why, how, commands (RU)](docs/УЗЛЫ-И-ДРАЙВЕРЫ.md) — start here to repeat the work

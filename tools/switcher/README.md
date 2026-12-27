@@ -4,6 +4,8 @@
 
 **Текущие архивы**
 
+Скачать: [Windows](https://drive.google.com/file/d/11krYS83oubEE0aZs9EZ3RQ1jL3tUEg5j/view), [Linux](https://drive.google.com/file/d/1h1qU_GQqX8jOSXxsOWUEXkhtVcWYLJJr/view). Как пользоваться: [УСТАНОВКА.md](../../docs/УСТАНОВКА.md#две-системы-windows-и-linux-или-android).
+
 | Архив | Что внутри |
 |---|---|
 | `m52xq-switch-to-windows-v6-uefi-v14.zip` | UEFI v14 (`e0addfa2…`) и dtbo Windows (`fb9dbf32…`) |
