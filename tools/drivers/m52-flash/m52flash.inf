@@ -1,0 +1,62 @@
+; m52flash.inf - camera flash of the Samsung Galaxy M52 5G (LED of the SM5714 charger) for the Qualcomm camera stack.
+; Replaces qccamflash7280 on ACPI\QCOM0A27 (FLSH). Needs SM5714Pmic v7 for the light itself.
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Camera
+ClassGuid   = {ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider    = %Provider%
+DriverVer   = 12/21/2026,0.3.0.0
+CatalogFile = m52flash.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %Disk%,,,
+
+[SourceDisksFiles]
+m52flash.sys = 1
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+[Manufacturer]
+%Provider% = Standard, NTARM64.10.0...22000
+
+[Standard.NTARM64.10.0...22000]
+%Device% = M52Flash, ACPI\QCOM0A27
+
+[M52Flash.NT]
+CopyFiles = M52Flash.Files
+
+[M52Flash.Files]
+m52flash.sys
+
+[M52Flash.NT.HW]
+AddReg = M52Flash.Security
+
+[M52Flash.Security]
+HKR,,DeviceCharacteristics,0x10001,0x100
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+
+[M52Flash.NT.Services]
+AddService = m52flash, 0x00000002, M52Flash.Service
+
+[M52Flash.Service]
+DisplayName   = %Device%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %13%\m52flash.sys
+
+[M52Flash.NT.Wdf]
+KmdfService = m52flash, M52Flash.Wdf
+
+[M52Flash.Wdf]
+KmdfLibraryVersion = 1.31
+
+[Strings]
+Provider = "m52"
+Disk     = "m52flash"
+Device   = "M52 camera flash (SM5714 LED)"

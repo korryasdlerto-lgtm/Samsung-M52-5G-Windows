@@ -1,0 +1,546 @@
+/*
+ * m52tcm - Windows (ARM64) touch driver for the Synaptics S3908 (TouchComm, I2C)
+ * found in the Samsung Galaxy M52 5G (m52xq).
+ *
+ * KMDF function driver: talks to the controller over SPB (I2C) + GPIO interrupt
+ * and exposes a HID multi-touch screen through the Virtual HID Framework (VHF).
+ *
+ * Protocol knowledge (facts about the device interface, written from scratch):
+ *   - Every message from the chip starts with a 4-byte header:
+ *       0xA5, code, length (u16 little endian), followed by <length> bytes.
+ *   - Commands are written as a single byte (no payload commands only are used here).
+ *   - Init: write 0x14 (run application firmware), chip answers with an IDENTIFY
+ *     report (code 0x10) whose byte 5 is the mode (1 = application).
+ *     Then poll 0x20 (get application info) until status (u16 @6) is not 1 or 2.
+ *     max_x is u16 @36, max_y is u16 @38 of that response.
+ *     Then write 0x05 (enable reports). Touch reports arrive with code 0x11.
+ *   - Touch report payload (after the header): 1 byte frame rate, then 11-byte points:
+ *       u8 unknown, u8 buttons, u32 (idx:4 class:4 x:12 y:12), u8 z, u8 wx, u8 wy, u8 tx, u8 rx
+ *     This layout was reverse engineered by others on a different firmware (OnePlus 8T)
+ *     and is NOT verified on the M52: the raw bytes are printed to the debugger
+ *     (DbgPrint, see M52TCM_DUMP_RAW) so the layout can be corrected from real data.
+ *
+ * License: MIT (see repository LICENSE).
+ */
+
+#include <ntddk.h>
+#include <wdf.h>
+#define RESHUB_USE_HELPER_ROUTINES      /* without it reshub.h does not declare RESOURCE_HUB_CREATE_PATH_FROM_ID */
+#include <reshub.h>
+#include <vhf.h>
+
+#define M52TCM_POOL_TAG 'mT25'
+#define M52_MIN(a, b) ((a) < (b) ? (a) : (b))
+
+/* Print raw touch reports to the kernel debugger. Set to 0 when the layout is confirmed. */
+#define M52TCM_DUMP_RAW 1
+
+#define TCM_MARKER              0xA5
+#define TCM_CMD_RUN_APP_FW      0x14
+#define TCM_CMD_GET_APP_INFO    0x20
+#define TCM_CMD_ENABLE_REPORT   0x05
+#define TCM_CMD_DISABLE_REPORT  0x06
+
+#define TCM_REPORT_OK           0x01
+#define TCM_REPORT_IDENTIFY     0x10
+#define TCM_REPORT_TOUCH        0x11
+
+#define TCM_RX_SIZE             256
+#define TCM_HDR_SIZE            4
+#define TCM_POINT_SIZE          11
+#define TCM_MAX_CONTACTS        10
+#define HID_LOGICAL_MAX         4095
+#define HID_REPORT_ID_TOUCH     1
+#define HID_REPORT_ID_MAXCNT    2
+
+#pragma pack(push, 1)
+typedef struct _HID_CONTACT {
+    UCHAR Tip;          /* bit0 = tip switch, other bits padding */
+    UCHAR ContactId;
+    USHORT X;
+    USHORT Y;
+} HID_CONTACT;
+
+typedef struct _HID_TOUCH_REPORT {
+    UCHAR ReportId;
+    HID_CONTACT Contact[TCM_MAX_CONTACTS];
+    USHORT ScanTime;
+    UCHAR ContactCount;
+} HID_TOUCH_REPORT;
+#pragma pack(pop)
+
+/* HID report descriptor: touch screen, 10 contacts (tip, id, x, y), scan time, contact count,
+ * feature report with the maximum contact count. Physical size 69.9 x 155.3 mm (0.01 cm units). */
+#define FINGER_DESC \
+    0x09, 0x22,             /* Usage (Finger) */ \
+    0xA1, 0x02,             /* Collection (Logical) */ \
+    0x09, 0x42,             /*   Usage (Tip Switch) */ \
+    0x15, 0x00, 0x25, 0x01, /*   Logical 0..1 */ \
+    0x75, 0x01, 0x95, 0x01, 0x81, 0x02, \
+    0x75, 0x07, 0x95, 0x01, 0x81, 0x03, /* padding */ \
+    0x09, 0x51,             /*   Usage (Contact Identifier) */ \
+    0x75, 0x08, 0x95, 0x01, 0x15, 0x00, 0x26, 0xFF, 0x00, 0x81, 0x02, \
+    0x05, 0x01,             /*   Usage Page (Generic Desktop) */ \
+    0x09, 0x30,             /*   Usage (X) */ \
+    0x55, 0x0E, 0x65, 0x11, 0x35, 0x00, 0x46, 0xBB, 0x02, \
+    0x15, 0x00, 0x26, 0xFF, 0x0F, 0x75, 0x10, 0x95, 0x01, 0x81, 0x02, \
+    0x09, 0x31,             /*   Usage (Y) */ \
+    0x46, 0x11, 0x06, \
+    0x81, 0x02, \
+    0x05, 0x0D,             /*   Usage Page (Digitizer) */ \
+    0xC0                    /* End Collection */
+
+static const UCHAR g_HidDescriptor[] = {
+    0x05, 0x0D,             /* Usage Page (Digitizer) */
+    0x09, 0x04,             /* Usage (Touch Screen) */
+    0xA1, 0x01,             /* Collection (Application) */
+    0x85, HID_REPORT_ID_TOUCH,
+    FINGER_DESC, FINGER_DESC, FINGER_DESC, FINGER_DESC, FINGER_DESC,
+    FINGER_DESC, FINGER_DESC, FINGER_DESC, FINGER_DESC, FINGER_DESC,
+    0x05, 0x0D,
+    0x09, 0x56,             /* Usage (Scan Time) */
+    0x55, 0x0C, 0x66, 0x01, 0x10,
+    0x47, 0xFF, 0xFF, 0x00, 0x00,
+    0x15, 0x00, 0x27, 0xFF, 0xFF, 0x00, 0x00,
+    0x75, 0x10, 0x95, 0x01, 0x81, 0x02,
+    0x09, 0x54,             /* Usage (Contact Count) */
+    0x25, 0x7F, 0x75, 0x08, 0x95, 0x01, 0x81, 0x02,
+    0x85, HID_REPORT_ID_MAXCNT,
+    0x09, 0x55,             /* Usage (Contact Count Maximum) */
+    0x25, 0x0A, 0x75, 0x08, 0x95, 0x01, 0xB1, 0x02,
+    0xC0
+};
+
+typedef struct _DEVICE_CONTEXT {
+    WDFDEVICE   Device;
+    WDFIOTARGET I2cTarget;
+    LARGE_INTEGER I2cConnectionId;
+    WDFINTERRUPT Interrupt;
+    VHFHANDLE   Vhf;
+    BOOLEAN     VhfStarted;
+    BOOLEAN     ReportsEnabled;
+
+    /* command/response handshake used during init */
+    KEVENT      ResponseEvent;
+    volatile LONG Waiting;
+    UCHAR       Response[TCM_RX_SIZE];
+    ULONG       ResponseLen;
+
+    UCHAR       Rx[TCM_RX_SIZE];
+
+    USHORT      MaxX;
+    USHORT      MaxY;
+
+    /* contact tracking (so releases can be reported) */
+    USHORT      PrevMask;               /* bit per contact id 0..15 */
+    USHORT      LastX[16];
+    USHORT      LastY[16];
+    USHORT      ScanTime;
+} DEVICE_CONTEXT, *PDEVICE_CONTEXT;
+
+WDF_DECLARE_CONTEXT_TYPE_WITH_NAME(DEVICE_CONTEXT, GetDeviceContext)
+
+DRIVER_INITIALIZE DriverEntry;
+EVT_WDF_DRIVER_DEVICE_ADD EvtDeviceAdd;
+EVT_WDF_DEVICE_PREPARE_HARDWARE EvtPrepareHardware;
+EVT_WDF_DEVICE_RELEASE_HARDWARE EvtReleaseHardware;
+EVT_WDF_DEVICE_D0_ENTRY_POST_INTERRUPTS_ENABLED EvtD0EntryPostInterruptsEnabled;
+EVT_WDF_DEVICE_D0_EXIT_PRE_INTERRUPTS_DISABLED EvtD0ExitPreInterruptsDisabled;
+EVT_WDF_INTERRUPT_ISR EvtInterruptIsr;
+EVT_VHF_ASYNC_OPERATION EvtVhfGetFeature;
+EVT_WDF_OBJECT_CONTEXT_CLEANUP EvtDeviceCleanup;
+
+/* ---------------------------------------------------------------- I2C helpers */
+
+static NTSTATUS TcmWriteCmd(PDEVICE_CONTEXT ctx, UCHAR cmd)
+{
+    WDF_MEMORY_DESCRIPTOR md;
+    WDF_REQUEST_SEND_OPTIONS opts;
+    UCHAR buf[1];
+    ULONG_PTR bytes = 0;
+
+    buf[0] = cmd;
+    WDF_MEMORY_DESCRIPTOR_INIT_BUFFER(&md, buf, sizeof(buf));
+    WDF_REQUEST_SEND_OPTIONS_INIT(&opts, 0);
+    opts.Flags = WDF_REQUEST_SEND_OPTION_TIMEOUT;
+    opts.Timeout = WDF_REL_TIMEOUT_IN_MS(500);
+    return WdfIoTargetSendWriteSynchronously(ctx->I2cTarget, NULL, &md, NULL, &opts, &bytes);
+}
+
+static NTSTATUS TcmRead(PDEVICE_CONTEXT ctx, PUCHAR buf, ULONG len)
+{
+    WDF_MEMORY_DESCRIPTOR md;
+    WDF_REQUEST_SEND_OPTIONS opts;
+    ULONG_PTR bytes = 0;
+
+    WDF_MEMORY_DESCRIPTOR_INIT_BUFFER(&md, buf, len);
+    WDF_REQUEST_SEND_OPTIONS_INIT(&opts, 0);
+    opts.Flags = WDF_REQUEST_SEND_OPTION_TIMEOUT;
+    opts.Timeout = WDF_REL_TIMEOUT_IN_MS(500);
+    return WdfIoTargetSendReadSynchronously(ctx->I2cTarget, NULL, &md, NULL, &opts, &bytes);
+}
+
+/* Send a command and wait for the answer that the ISR stores in ctx->Response. */
+static NTSTATUS TcmCommand(PDEVICE_CONTEXT ctx, UCHAR cmd, ULONG timeoutMs)
+{
+    NTSTATUS status;
+    LARGE_INTEGER to;
+
+    KeClearEvent(&ctx->ResponseEvent);
+    ctx->ResponseLen = 0;
+    InterlockedExchange(&ctx->Waiting, 1);
+
+    status = TcmWriteCmd(ctx, cmd);
+    if (!NT_SUCCESS(status)) {
+        InterlockedExchange(&ctx->Waiting, 0);
+        return status;
+    }
+
+    to.QuadPart = -(LONGLONG)timeoutMs * 10000;
+    status = KeWaitForSingleObject(&ctx->ResponseEvent, Executive, KernelMode, FALSE, &to);
+    InterlockedExchange(&ctx->Waiting, 0);
+    return (status == STATUS_TIMEOUT) ? STATUS_IO_TIMEOUT : STATUS_SUCCESS;
+}
+
+/* ---------------------------------------------------------------- touch reports */
+
+static VOID TcmHandleTouch(PDEVICE_CONTEXT ctx, const UCHAR *msg, ULONG len)
+{
+    HID_TOUCH_REPORT rpt;
+    HID_XFER_PACKET pkt;
+    const UCHAR *p;
+    ULONG payload, npoints, i, n = 0;
+    USHORT curMask = 0;
+
+    if (!ctx->VhfStarted || len < TCM_HDR_SIZE + 1) {
+        return;
+    }
+
+#if M52TCM_DUMP_RAW
+    {
+        ULONG dump = M52_MIN(len, 48UL), k;
+        CHAR line[48 * 3 + 1];
+        for (k = 0; k < dump; k++) {
+            static const CHAR hex[] = "0123456789abcdef";
+            line[k * 3] = hex[msg[k] >> 4];
+            line[k * 3 + 1] = hex[msg[k] & 15];
+            line[k * 3 + 2] = ' ';
+        }
+        line[dump * 3] = 0;
+        DbgPrint("m52tcm: touch len=%lu: %s\n", len, line);
+    }
+#endif
+
+    payload = len - TCM_HDR_SIZE;
+    p = msg + TCM_HDR_SIZE + 1;               /* skip the frame-rate byte */
+    npoints = (payload - 1) / TCM_POINT_SIZE;
+
+    RtlZeroMemory(&rpt, sizeof(rpt));
+    rpt.ReportId = HID_REPORT_ID_TOUCH;
+
+    for (i = 0; i < npoints && n < TCM_MAX_CONTACTS; i++, p += TCM_POINT_SIZE) {
+        ULONG v = (ULONG)p[2] | ((ULONG)p[3] << 8) | ((ULONG)p[4] << 16) | ((ULONG)p[5] << 24);
+        ULONG idx = v & 0xF;
+        ULONG cls = (v >> 4) & 0xF;
+        ULONG x = (v >> 8) & 0xFFF;
+        ULONG y = (v >> 20) & 0xFFF;
+
+        if (cls == 0) {
+            continue;                           /* object not present */
+        }
+        if (ctx->MaxX) x = M52_MIN((ULONG)HID_LOGICAL_MAX, (x * HID_LOGICAL_MAX) / ctx->MaxX);
+        if (ctx->MaxY) y = M52_MIN((ULONG)HID_LOGICAL_MAX, (y * HID_LOGICAL_MAX) / ctx->MaxY);
+
+        rpt.Contact[n].Tip = 1;
+        rpt.Contact[n].ContactId = (UCHAR)idx;
+        rpt.Contact[n].X = (USHORT)x;
+        rpt.Contact[n].Y = (USHORT)y;
+        ctx->LastX[idx] = (USHORT)x;
+        ctx->LastY[idx] = (USHORT)y;
+        curMask |= (USHORT)(1u << idx);
+        n++;
+    }
+
+    /* contacts that were down and are gone now: report one "tip up" */
+    for (i = 0; i < 16 && n < TCM_MAX_CONTACTS; i++) {
+        if ((ctx->PrevMask & (1u << i)) && !(curMask & (1u << i))) {
+            rpt.Contact[n].Tip = 0;
+            rpt.Contact[n].ContactId = (UCHAR)i;
+            rpt.Contact[n].X = ctx->LastX[i];
+            rpt.Contact[n].Y = ctx->LastY[i];
+            n++;
+        }
+    }
+    ctx->PrevMask = curMask;
+
+    if (n == 0) {
+        return;
+    }
+    ctx->ScanTime += 100;                       /* 100 us units, only needs to change */
+    rpt.ScanTime = ctx->ScanTime;
+    rpt.ContactCount = (UCHAR)n;
+
+    pkt.reportId = HID_REPORT_ID_TOUCH;
+    pkt.reportBuffer = (PUCHAR)&rpt;
+    pkt.reportBufferLen = sizeof(rpt);
+    VhfReadReportSubmit(ctx->Vhf, &pkt);
+}
+
+BOOLEAN EvtInterruptIsr(WDFINTERRUPT Interrupt, ULONG MessageID)
+{
+    PDEVICE_CONTEXT ctx = GetDeviceContext(WdfInterruptGetDevice(Interrupt));
+    ULONG len, code;
+
+    UNREFERENCED_PARAMETER(MessageID);
+
+    if (ctx->I2cTarget == NULL) {
+        return TRUE;
+    }
+    if (!NT_SUCCESS(TcmRead(ctx, ctx->Rx, TCM_RX_SIZE))) {
+        return TRUE;
+    }
+    if (ctx->Rx[0] != TCM_MARKER) {
+        return TRUE;
+    }
+    code = ctx->Rx[1];
+    len = (ULONG)ctx->Rx[2] | ((ULONG)ctx->Rx[3] << 8);
+    if (len > TCM_RX_SIZE - TCM_HDR_SIZE) {
+        return TRUE;
+    }
+    len += TCM_HDR_SIZE;
+
+    if (ctx->Waiting && (code == TCM_REPORT_OK || code == TCM_REPORT_IDENTIFY)) {
+        RtlCopyMemory(ctx->Response, ctx->Rx, len);
+        ctx->ResponseLen = len;
+        KeSetEvent(&ctx->ResponseEvent, IO_NO_INCREMENT, FALSE);
+    } else if (code == TCM_REPORT_TOUCH) {
+        TcmHandleTouch(ctx, ctx->Rx, len);
+    }
+    return TRUE;
+}
+
+/* ---------------------------------------------------------------- VHF */
+
+VOID EvtVhfGetFeature(PVOID VhfClientContext, VHFOPERATIONHANDLE OperationHandle,
+                      PVOID OperationContext, PHID_XFER_PACKET Packet)
+{
+    PDEVICE_CONTEXT ctx = (PDEVICE_CONTEXT)VhfClientContext;
+    NTSTATUS status = STATUS_NOT_SUPPORTED;
+
+    UNREFERENCED_PARAMETER(OperationContext);
+
+    if (Packet->reportId == HID_REPORT_ID_MAXCNT && Packet->reportBufferLen >= 2) {
+        Packet->reportBuffer[0] = HID_REPORT_ID_MAXCNT;
+        Packet->reportBuffer[1] = TCM_MAX_CONTACTS;
+        Packet->reportBufferLen = 2;
+        status = STATUS_SUCCESS;
+    }
+    VhfAsyncOperationComplete(OperationHandle, status);
+    (VOID)ctx;
+}
+
+VOID EvtDeviceCleanup(WDFOBJECT Object)
+{
+    PDEVICE_CONTEXT ctx = GetDeviceContext((WDFDEVICE)Object);
+
+    if (ctx->Vhf) {
+        VhfDelete(ctx->Vhf, TRUE);
+        ctx->Vhf = NULL;
+    }
+}
+
+/* ---------------------------------------------------------------- PnP / power */
+
+NTSTATUS EvtPrepareHardware(WDFDEVICE Device, WDFCMRESLIST Raw, WDFCMRESLIST Translated)
+{
+    PDEVICE_CONTEXT ctx = GetDeviceContext(Device);
+    ULONG i, count = WdfCmResourceListGetCount(Translated);
+    BOOLEAN found = FALSE;
+    DECLARE_UNICODE_STRING_SIZE(path, RESOURCE_HUB_PATH_SIZE);
+    WDF_OBJECT_ATTRIBUTES attr;
+    WDF_IO_TARGET_OPEN_PARAMS open;
+    NTSTATUS status;
+
+    UNREFERENCED_PARAMETER(Raw);
+
+    for (i = 0; i < count; i++) {
+        PCM_PARTIAL_RESOURCE_DESCRIPTOR d = WdfCmResourceListGetDescriptor(Translated, i);
+        if (d->Type == CmResourceTypeConnection &&
+            d->u.Connection.Class == CM_RESOURCE_CONNECTION_CLASS_SERIAL &&
+            d->u.Connection.Type == CM_RESOURCE_CONNECTION_TYPE_SERIAL_I2C) {
+            ctx->I2cConnectionId.LowPart = d->u.Connection.IdLowPart;
+            ctx->I2cConnectionId.HighPart = (LONG)d->u.Connection.IdHighPart;
+            found = TRUE;
+        }
+    }
+    if (!found) {
+        DbgPrint("m52tcm: no I2C connection resource\n");
+        return STATUS_INSUFFICIENT_RESOURCES;
+    }
+
+    status = RESOURCE_HUB_CREATE_PATH_FROM_ID(&path, ctx->I2cConnectionId.LowPart,
+                                              ctx->I2cConnectionId.HighPart);
+    if (!NT_SUCCESS(status)) {
+        return status;
+    }
+
+    WDF_OBJECT_ATTRIBUTES_INIT(&attr);
+    attr.ParentObject = Device;
+    status = WdfIoTargetCreate(Device, &attr, &ctx->I2cTarget);
+    if (!NT_SUCCESS(status)) {
+        return status;
+    }
+    WDF_IO_TARGET_OPEN_PARAMS_INIT_OPEN_BY_NAME(&open, &path, FILE_GENERIC_READ | FILE_GENERIC_WRITE);
+    open.ShareAccess = 0;
+    status = WdfIoTargetOpen(ctx->I2cTarget, &open);
+    if (!NT_SUCCESS(status)) {
+        DbgPrint("m52tcm: open I2C target failed 0x%08x\n", status);
+        WdfObjectDelete(ctx->I2cTarget);
+        ctx->I2cTarget = NULL;
+    }
+    return status;
+}
+
+NTSTATUS EvtReleaseHardware(WDFDEVICE Device, WDFCMRESLIST Translated)
+{
+    PDEVICE_CONTEXT ctx = GetDeviceContext(Device);
+
+    UNREFERENCED_PARAMETER(Translated);
+    if (ctx->I2cTarget) {
+        WdfIoTargetClose(ctx->I2cTarget);
+        WdfObjectDelete(ctx->I2cTarget);
+        ctx->I2cTarget = NULL;
+    }
+    return STATUS_SUCCESS;
+}
+
+NTSTATUS EvtD0EntryPostInterruptsEnabled(WDFDEVICE Device, WDF_POWER_DEVICE_STATE PreviousState)
+{
+    PDEVICE_CONTEXT ctx = GetDeviceContext(Device);
+    NTSTATUS status;
+    ULONG tries;
+    USHORT appStatus = 1;
+
+    UNREFERENCED_PARAMETER(PreviousState);
+
+    /* power rails and GPIO are switched by ACPI (_PS0); give the chip time to boot */
+    {
+        LARGE_INTEGER d; d.QuadPart = -(LONGLONG)100 * 10000;
+        KeDelayExecutionThread(KernelMode, FALSE, &d);
+    }
+
+    ctx->PrevMask = 0;
+
+    status = TcmCommand(ctx, TCM_CMD_RUN_APP_FW, 1000);
+    DbgPrint("m52tcm: run-app status 0x%08x len %lu mode %u\n", status, ctx->ResponseLen,
+             ctx->ResponseLen > 5 ? ctx->Response[5] : 0xFF);
+    /* a timeout is not fatal: the chip may already run the application firmware */
+
+    for (tries = 0; tries < 50; tries++) {
+        LARGE_INTEGER d; d.QuadPart = -(LONGLONG)20 * 10000;
+        KeDelayExecutionThread(KernelMode, FALSE, &d);
+        status = TcmCommand(ctx, TCM_CMD_GET_APP_INFO, 1000);
+        if (!NT_SUCCESS(status) || ctx->ResponseLen < 40) {
+            continue;
+        }
+        appStatus = (USHORT)(ctx->Response[6] | (ctx->Response[7] << 8));
+        if (appStatus != 1 && appStatus != 2) {
+            break;
+        }
+    }
+    if (ctx->ResponseLen >= 40) {
+        ctx->MaxX = (USHORT)(ctx->Response[36] | (ctx->Response[37] << 8));
+        ctx->MaxY = (USHORT)(ctx->Response[38] | (ctx->Response[39] << 8));
+    }
+    DbgPrint("m52tcm: app info status %u max_x %u max_y %u\n", appStatus, ctx->MaxX, ctx->MaxY);
+
+    if (!ctx->VhfStarted) {
+        status = VhfStart(ctx->Vhf);
+        if (!NT_SUCCESS(status)) {
+            DbgPrint("m52tcm: VhfStart failed 0x%08x\n", status);
+            return status;
+        }
+        ctx->VhfStarted = TRUE;
+    }
+
+    status = TcmWriteCmd(ctx, TCM_CMD_ENABLE_REPORT);
+    DbgPrint("m52tcm: enable reports 0x%08x\n", status);
+    ctx->ReportsEnabled = NT_SUCCESS(status);
+    return STATUS_SUCCESS;                       /* keep the device alive even if init failed: look at the log */
+}
+
+NTSTATUS EvtD0ExitPreInterruptsDisabled(WDFDEVICE Device, WDF_POWER_DEVICE_STATE TargetState)
+{
+    PDEVICE_CONTEXT ctx = GetDeviceContext(Device);
+
+    UNREFERENCED_PARAMETER(TargetState);
+    if (ctx->ReportsEnabled && ctx->I2cTarget) {
+        TcmWriteCmd(ctx, TCM_CMD_DISABLE_REPORT);
+        ctx->ReportsEnabled = FALSE;
+    }
+    return STATUS_SUCCESS;
+}
+
+NTSTATUS EvtDeviceAdd(WDFDRIVER Driver, PWDFDEVICE_INIT DeviceInit)
+{
+    WDF_PNPPOWER_EVENT_CALLBACKS pnp;
+    WDF_OBJECT_ATTRIBUTES attr;
+    WDF_INTERRUPT_CONFIG intr;
+    VHF_CONFIG vhf;
+    WDFDEVICE device;
+    PDEVICE_CONTEXT ctx;
+    NTSTATUS status;
+
+    UNREFERENCED_PARAMETER(Driver);
+
+    DbgPrint("m52tcm: EvtDeviceAdd enter\n");
+    WDF_PNPPOWER_EVENT_CALLBACKS_INIT(&pnp);
+    pnp.EvtDevicePrepareHardware = EvtPrepareHardware;
+    pnp.EvtDeviceReleaseHardware = EvtReleaseHardware;
+    pnp.EvtDeviceD0EntryPostInterruptsEnabled = EvtD0EntryPostInterruptsEnabled;
+    pnp.EvtDeviceD0ExitPreInterruptsDisabled = EvtD0ExitPreInterruptsDisabled;
+    WdfDeviceInitSetPnpPowerEventCallbacks(DeviceInit, &pnp);
+
+    WDF_OBJECT_ATTRIBUTES_INIT_CONTEXT_TYPE(&attr, DEVICE_CONTEXT);
+    attr.EvtCleanupCallback = EvtDeviceCleanup;
+    status = WdfDeviceCreate(&DeviceInit, &attr, &device);
+    DbgPrint("m52tcm: WdfDeviceCreate 0x%08x\n", status);
+    if (!NT_SUCCESS(status)) {
+        return status;
+    }
+    ctx = GetDeviceContext(device);
+    ctx->Device = device;
+    KeInitializeEvent(&ctx->ResponseEvent, NotificationEvent, FALSE);
+
+    /* level-triggered GPIO interrupt: handled at PASSIVE_LEVEL so the ISR may do I2C I/O */
+    WDF_INTERRUPT_CONFIG_INIT(&intr, EvtInterruptIsr, NULL);
+    intr.PassiveHandling = TRUE;
+    status = WdfInterruptCreate(device, &intr, WDF_NO_OBJECT_ATTRIBUTES, &ctx->Interrupt);
+    DbgPrint("m52tcm: WdfInterruptCreate 0x%08x\n", status);
+    if (!NT_SUCCESS(status)) {
+        return status;
+    }
+
+    VHF_CONFIG_INIT(&vhf, WdfDeviceWdmGetDeviceObject(device),
+                    sizeof(g_HidDescriptor), (PUCHAR)g_HidDescriptor);
+    vhf.VendorID = 0x06CB;                       /* Synaptics */
+    vhf.ProductID = 0x3908;
+    vhf.VersionNumber = 0x0001;
+    vhf.VhfClientContext = ctx;
+    vhf.EvtVhfAsyncOperationGetFeature = EvtVhfGetFeature;
+    status = VhfCreate(&vhf, &ctx->Vhf);
+    DbgPrint("m52tcm: VhfCreate 0x%08x\n", status);
+    return status;
+}
+
+NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICODE_STRING RegistryPath)
+{
+    WDF_DRIVER_CONFIG cfg;
+    NTSTATUS st;
+
+    DbgPrint("m52tcm: DriverEntry\n");
+    WDF_DRIVER_CONFIG_INIT(&cfg, EvtDeviceAdd);
+    st = WdfDriverCreate(DriverObject, RegistryPath, WDF_NO_OBJECT_ATTRIBUTES, &cfg, WDF_NO_HANDLE);
+    DbgPrint("m52tcm: WdfDriverCreate 0x%08x\n", st);
+    return st;
+}

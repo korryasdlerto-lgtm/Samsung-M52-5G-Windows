@@ -1,0 +1,128 @@
+M52       ArmGicDxe                  DE371F7C-DEC4-4D21-ADF1-593ABCC15882
+M52       ArmCpuDxe                  B8D9777E-D72A-451F-9BDB-BAFB52A68415
+M52       ArmTimerDxe                49EA041E-6752-42CA-B0B1-7344FE2546B7
+M52       Ebl                        3CEF354A-3B7A-4519-AD70-72A134698311
+M52       MetronomeDxe               4C6E0267-C77D-410D-8100-1495911A989D
+M52       RealTimeClock              B336F62D-4135-4A55-AE4E-4971BBF0885D
+M52       Fat                        961578FE-B6B7-44C3-AF35-6BC705CD2B1F
+M52       DxeCore                    D6A2CB7F-6A18-4E2F-B43B-9920A733700A
+M52       RuntimeDxe                 B601F8C4-43B7-4784-95B1-F4226CB40CEE
+M52       CapsuleRuntimeDxe          42857F0A-13F2-4B21-8A23-53D3F714B840
+M52       ConPlatformDxe             51CCF399-4FDF-4E55-A45B-E123F84D456A
+M52       ConSplitterDxe             408EDCEC-CF6D-477C-A5A8-B4844E3DE281
+M52       GraphicsConsoleDxe         CCCB0C28-4B24-11D5-9A5A-0090273FC14D
+M52       DevicePathDxe              9B680FCE-AD6B-4F3A-B60B-F59899003443
+M52       DiskIoDxe                  6B38F7B4-AD98-40E9-9093-ACA2B5A253C4
+M52       PartitionDxe               1FA1F39E-FEFF-4AAE-BD7B-38A070A3B609
+M52       EnglishDxe                 CD3BAFB6-50FB-4FE8-8E4E-AB74D2C1A600
+M52       FvSimpleFileSystem         907125C0-A5F1-11E3-A3FE-A3198B49350C
+M52       HiiDatabase                348C4D62-BFBD-4882-9ECE-C80BB1C4783B
+M52       PrintDxe                   79E4A61C-ED73-4312-94FE-E3E7563362A9
+M52       RscRtDxe                   D93CE3D8-A7EB-4730-8C8E-CC466A9ECC3C
+M52       SecurityStubDxe            F80697E9-7FD6-4665-8646-88E33EF71DFC
+M52       SCHandlerRtDxe             6C2004EF-4E0E-4BE4-B14C-340EB4AA5891
+M52       WatchdogTimer              F099D67F-71AE-4C36-B2A3-DCEB0EB2B7D8
+removed   QcomChargerApp (not in the M52 firmware)
+M52       ASN1X509Dxe                C2F9A4F5-F7B4-43E7-BA99-5EA804CC103A  (no DXE_DEPEX)
+M52       ButtonsDxe                 5BD181DB-0487-4F1A-AE73-820E165611B3
+M52       CPRDxe                     1B52138D-3FA3-4E50-B958-20887353F809
+removed   ChargerExDxe (not in the M52 firmware)
+M52       ChipInfo                   10E193DF-9966-44E7-B17C-59DD831E20FC
+M52       ClockDxe                   4DB5DEA6-5302-4D1A-8A82-677A683B0D29
+M52       CmdDbDxe                   ABA01FF8-2CCB-4E12-8B2E-CD3F4A742993
+M52       DALSys                     8E9BD160-B184-11DF-94E2-0800200C9A66
+M52       DDRInfoDxe                 7DB0793A-4402-4BE1-906E-D0FABAD2707E
+M52       DisplayDxe                 4138022F-06C7-4F79-9C94-7E33B511A4E7
+M52       EmbeddedMonotonicCounter   37795BA0-E1CF-4ED5-BD8B-16DF6BCB1E1A
+M52       EnvDxe                     90A49AFD-422F-08AE-9611-E788D3804845
+M52       FeatureEnablerDxe          1C04F529-0612-4319-9315-B2E75C16810A  (no DXE_DEPEX)
+M52       FontDxe                    ED15FFD5-BC96-4107-9118-95366600188E
+M52       FvDxe                      E2534A24-1D9A-4A54-AAEC-BE8836D0F45D
+M52       GlinkDxe                   7942A7EB-B7D5-4E2E-B908-831E4DE55B58
+M52       GpiDxe                     569EA0DE-B557-4043-84CF-01103FE516E5
+M52       HALIOMMU                   9A00771F-36D4-4DD5-8916-C48ED9B16B86
+M52       HWIODxeDriver              AF9763A2-033B-4109-8E17-56A98D380C92
+M52       I2C                        04DE8591-D2B3-4077-BBBE-B12070094EB6
+M52       ICBDxe                     5824F9DE-17D2-4B1F-A5FE-5EB77FA53093
+M52       IPCCDxe                    42031F68-1F0B-429B-93F1-0EB0CF89DDBF
+M52       LimitsDxe                  F09AD92E-4E91-490F-AB89-E66939B840B2
+M52       MinidumpTADxe              2A0ECDCE-01AE-446E-9FFD-C4217DE0340F
+M52       NpaDxe                     CB29F4D1-7F37-4692-A416-93E82E219711
+M52       PILDxe                     1D317734-4083-47C6-83EA-E3A42F2A6BFF
+M52       PILProxyDxe                8CF9C920-D5E6-4DAC-BEF9-6E6A4EEC7ADD
+M52       ParserDxe                  4A568B8A-4D9D-4984-9C75-CEE33698E451
+M52       PlatformInfoDxeDriver      B105211B-BBBD-4ADD-A3B0-D1CF4A52154C
+M52       PmicDxe                    5776232E-082D-4B75-9A0E-FE1D13F7A5D9
+removed   PmicGlinkDxe (not in the M52 firmware)
+M52       PwrUtilsDxe                0401B830-BFF9-44A2-A5F6-95734A33C017
+M52       QcomBds                    5A50AA81-C3AE-4608-A0E3-41A2E69BAF94
+removed   QcomChargerDxeLA (not in the M52 firmware)
+M52       QcomWDogDxe                040E1E61-0AFB-411B-9EC9-00F3FC59CC13
+M52       RngDxe                     B0D3689E-11F8-43C6-8ECE-023A29CEC35B  (no DXE_DEPEX)
+M52       ResetRuntimeDxe            3AE17DB7-3CC5-4B89-9304-9549211057EF
+M52       RpmhDxe                    CB29F4D1-7F37-4692-A416-93E82E219766
+M52       SPI                        7A32BD23-F735-4F57-AA1A-447D2FE3BE0D
+M52       SPMI                       2A7B4BEF-80CD-49E1-B473-374BA4D673FC
+M52       SdccDxe                    F10F76DB-42C1-533F-34A8-69BE24653110
+M52       SecRSADxe                  32C71E68-83A8-46ED-AED1-094E71B12057  (no DXE_DEPEX)
+M52       SerialPortDxe              84CC57F6-38BE-4ACF-9752-73D1E23F793F
+M52       ShmBridgeDxeLA             8430C46D-AB1C-4F82-896B-33E156931FB3
+M52       SimpleTextInOutSerial      857A8741-0EEC-43BD-9482-27D14ED47D72
+M52       SmemDxe                    F541D663-4A48-40AA-AABF-FF158CCAE34C
+M52       DALTLMM                    8681CC5A-0DF6-441E-B4B8-E915C538F067
+M52       TsensDxe                   F09AD92E-485C-9CDB-3E05-3385C38F94CC
+M52       ScmDxeLA                   4B4973EE-401B-4F36-A6A9-533DFCCDFC33  (no DXE_DEPEX)
+M52       TzDxeLA                    CF6DFC66-14AB-4E13-84DB-9C02912D1404  (no DXE_DEPEX)
+M52       UCDxe                      5F0937CD-73F9-445E-B320-BB6FD5D3CBDE  (no DXE_DEPEX)
+M52       UFSDxe                     0D35CD8E-97EA-4F9A-96AF-0F0D89F76567
+M52       ULogDxe                    E43128A8-8692-42B6-8AFA-676158578D18
+M52       UsbBusDxe                  240612B7-A063-11D4-9A3A-0090273FC14D
+M52       UsbConfigDxe               CD823A4D-7DEC-4531-AE5D-4134FA4127B8
+M52       UsbDeviceDxe               3299A266-15F0-4346-8318-716336736D3E
+M52       UsbInitDxe                 0A134F0E-075E-40B3-9C63-3B3906804663
+M52       UsbKbDxe                   2D2E62CF-9ECF-43B7-8219-94E7FC713DFE
+M52       UsbMassStorageDxe          9FB4B4A7-42C0-4BCD-8540-9BCC6711F83E
+M52       UsbMsdDxe                  5AF77F10-90DF-4E7E-8325-A17EC09D5443
+M52       UsbPwrCtrlDxe              11FAED4C-B21F-4D88-8E48-C4C28A1E50DF
+M52       UsbfnDwc3Dxe               94F8A6A7-DC34-4101-88C1-99179CCEAE83
+M52       VariableDxe                2B0ECDCE-01AE-446E-9FFD-C4217DE0340F
+M52       VcsDxe                     8BD3B475-401A-4B0B-9315-EDEE61A1EAE5
+M52       VerifiedBootDxe            A25F5839-4D55-428F-8F0B-5CE1D565F53E
+M52       XhciDxe                    B7F50E91-A759-412C-ADE4-DCD03E7F7C28
+M52       XhciPciEmulation           BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1
+M52       XBLCore                    8AF09F13-44C5-96EC-1437-DD899CB5EE5D
+M52 raw   BATTERY.PROVISION
+M52 raw   BDS_Menu.cfg
+M52 raw   Panel_boe_amoled_fhd_dsc_cmd.xml
+M52 raw   Panel_boe_amoled_wqhd_dsc_cmd.xml
+M52 raw   Panel_boe_amoled_wqhd_dsc_vid.xml
+M52 raw   Panel_nt36672e_fhd_plus_120hz_vid.xml
+M52 raw   Panel_nt36672e_fhd_plus_144hz_vid.xml
+M52 raw   Panel_nt36672e_fhd_plus_60hz_vid.xml
+M52 raw   Panel_nt36860_wqhd_dsc_cmd.xml
+M52 raw   Panel_nt36860_wqhd_dsc_vid.xml
+M52 raw   Panel_r66451_120hz_fhd_plus_dsc_cmd_cphy.xml
+M52 raw   Panel_r66451_144hz_fhd_plus_dsc_cmd_cphy.xml
+M52 raw   Panel_sharp_1080p_cmd.xml
+M52 raw   Panel_sharp_4k_dsc_cmd.xml
+M52 raw   Panel_sharp_4k_dsc_vid.xml
+M52 raw   Panel_truly_1080p_cmd.xml
+M52 raw   Panel_truly_1080p_vid.xml
+M52 raw   Panel_truly_wqxga_dsc_cmd.xml
+M52 raw   Panel_truly_wqxga_dsc_vid.xml
+M52 raw   Panel_truly_wqxga_dual_cmd.xml
+M52 raw   Panel_truly_wqxga_dual_vid.xml
+M52 raw   QcomChargerCfg.cfg
+M52 raw   SecParti.cfg
+M52 raw   logo1.bmp
+M52 raw   uefipil.cfg
+M52 raw   uefiplat.cfg
+patched   ClockDxe           ported patch
+patched   UFSDxe             ported patch
+patched   FeatureEnablerDxe  ported patch
+patched   DisplayDxe         ported patch
+patched   PmicDxeLa          unpatched M52 module
+patched   ButtonsDxe         unpatched M52 module
+patched   UsbConfigDxe       unpatched M52 module
+own file  Library/PlatformMemoryMapLib/PlatformMemoryMapLib.c
+own file  PcdsFixedAtBuild.dsc.inc

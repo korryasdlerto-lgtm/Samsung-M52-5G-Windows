@@ -1,0 +1,47 @@
+Opened log file '<рабочий стол>\kd-01dec\touch-03dec\m52-vm2.txt'
+4: kd> !vm 1
+!vm 1
+Virtual Store Paging File
+  Current:   1048576 Kb  Free Space:    620496 Kb
+  Minimum:   1048576 Kb  Maximum:      1048576 Kb
+
+Physical Memory:           720842 (    2883368 Kb)
+Available Pages:            97902 (     391608 Kb)
+ResAvail Pages:            568931 (    2275724 Kb)
+Locked IO Pages:                0 (          0 Kb)
+Free System PTEs:          141026 (     564104 Kb)
+Modified Pages:              9077 (      36308 Kb)
+Modified PF Pages:           8606 (      34424 Kb)
+Modified No Write Pages:       67 (        268 Kb)
+NonPagedPool Usage:             2 (          8 Kb)
+NonPagedPoolNx Usage:       67017 (     268068 Kb)
+NonPagedPool Max:      4294967296 (17179869184 Kb)
+PagedPool Usage:            43879 (     175516 Kb)
+PagedPool Maximum:     4294967296 (17179869184 Kb)
+Processor Commit:            1369 (       5476 Kb)
+Shared Commit:              27637 (     110548 Kb)
+Kernel Stacks:              17809 (      71236 Kb)
+Pages For MDLs:               281 (       1124 Kb)
+ContigMem Pages:             5421 (      21684 Kb)
+Partition Pages:                0 (          0 Kb)
+Pages For AWE:                  0 (          0 Kb)
+NonPagedPool Commit:        69914 (     279656 Kb)
+PagedPool Commit:           43887 (     175548 Kb)
+Driver Commit:              18310 (      73240 Kb)
+Boot Commit:                 3608 (      14432 Kb)
+PFN Array Commit:            9005 (      36020 Kb)
+SmallNonPagedPtesCommit:      946 (       3784 Kb)
+SlabAllocatorPages:          5120 (      20480 Kb)
+SkPagesInUnchargedSlabs:        0 (          0 Kb)
+CrossPartitionCommit:           0 (          0 Kb)
+System PageTables:           8064 (      32256 Kb)
+ProcessLockedFilePages:      9751 (      39004 Kb)
+Pagefile Hash Pages:            0 (          0 Kb)
+Sum System Commit:         216002 (     864008 Kb)
+Total Private:             370892 (    1483568 Kb)
+Misc/Transient Commit:       1162 (       4648 Kb)
+Committed pages:           588056 (    2352224 Kb)
+Commit limit:              720842 (    2883368 Kb)
+4: kd> .logclose
+.logclose
+Closing open log file <рабочий стол>\kd-01dec\touch-03dec\m52-vm2.txt

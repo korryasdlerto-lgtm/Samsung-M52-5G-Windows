@@ -1,0 +1,385 @@
+PRODUCT NAME  = M52XQ_EUR_OPEN
+BUILD VERSION  = M526BRXXS7CYE1
+SOC_HW_REVISION  = v1.0
+PMIC_HW_REVISION  = PMK8350:2.0 PM7325:1.0 PM8350C:2.2
+JTAG_ID  = 0x001920e1
+OEM_ID  = 0x00200000
+SYSTEM_REV  = 0x5
+TZ VER: QC_IMAGE_VERSION_STRING=TZ.XF.5.11-57528-17IMAGE_VARIANT_STRING=IAGAANAAAOEM_IMAGE_VERSION_STRING=CRM
+REBOOT MODE  = 0xab9abe02
+POWER ON REASON  = 0x40008010401085
+Off Reason        : POFF_SEQ
+POff Reason       : PS_HOLD
+On Reason         : WARM_SEQ
+Warm Reset Reason : PS_HOLD
+POn reason        :
+GCC_RESET_STATUS [1st pass(SDI:0x146aa764)] ::0x00000202 = PMIC_RESIN |
+UPLOAD CAUSE = 0xef8aaaea =  TZBSP_ERR_FATAL_RPM_ERR
+-    DDR status
+DDR vendor  = Samsung
+DDR Revision ID  = 8
+DSF version  = 262.0.42
+DDR Size  = 6GB
+DDR freq
+1.593258:    1555
+1.593405:    1709
+-    AOP
+State : Normal
+VERSION
+qc version : QC_IMAGE_VERSION_STRING=AOP.HO.3.0-533666
+oem version : OEM_IMAGE_VERSION_STRING=21DKG906
+SUMMARY
+COREDUMP
+cookie : 0xbaff1ed
+dumped_at : 0x1697c5ca
+SP_main : 0x17f68
+SP_process : 0xe7ee0
+LR : 0xcd75 (do_crash_dump)
+PC : 0x32bd (abort)
+SLEEP STATS
+aosd
+cxsd
+ddr
+count = 0
+last_entered = 0
+last_exited = 0
+total_duration = 0
+count = 0
+last_entered = 0
+last_exited = 0
+total_duration = 0
+count = 0
+last_entered = 0
+last_exited = 0
+total_duration = 0
+CALL STACK & MSGRAM
+CALL STACK
+DDR_LOG_DATA
+AOP_LOG_DATA
+LOG_COUNTS
+<0x000032bd> abort
+<0x0000cd75> do_crash_dump
+<0x0000cb15> service_resource_exit
+<0x00010665> aop_fsm_process_event
+(?) <0x0000d157> aop_services_process
+<0x0000cba9> aop_services_main_loop
+<0x00001975> rex_task_preamble
+0x0118f5f3: 0.959012: SMEM_RET 0x8090737c
+0x0119015f: 0.959164: SMEM_RET 0x809075fc
+0x01193bab: 0.959942: SMEM_RET 0x809078d0
+0x01194099: 0.960007: SMEM_RET 0x809078b0
+0x01194dd1: 0.960184: SMEM_RET 0x809078c0
+0x0119597b: 0.960339: SMEM_RET 0x80907a54
+0x01195eec: 0.960412: SMEM_RET 0x809078d4
+0x011aae31: 0.964882: SMEM_RET 0x80907888
+0x011b467c: 0.966913: DDR ISR  0x60000100
+0x011c5ef5: 0.970652: MainLoop 0x00000080
+0x011c5fcf: 0.970664: STARCDI1 0xf824855c
+0x011c5ff5: 0.970666: STARCDI2 0x0000ffff
+0x011c601a: 0.970668: STARCDI3 0xf824855c
+0x011c603f: 0.970669: STARCDI4 0x0000ffff
+0x011c682d: 0.970775: DDR ISR  0x46000010
+0x011c686e: 0.970779: MainLoop 0x00000030
+0x011c68c6: 0.970783: Unblk MC 0x08080800
+0x011c693d: 0.970789: UnblkSHB 0x05050500
+0x01d2c550: 1.593244: DDR ISR  0x46000010
+0x01d2c599: 1.593247: MainLoop 0x00000010
+0x01d2c641: 1.593256: Procssed 0x09050002
+0x01d2c74c: 1.593270: SHRMFREQ 0x02000202
+0x01d2c7fe: 1.593279: SIGSDPM1 0x08050905
+0x01d2c82b: 1.593282: FreqStrt 0x09054600
+0x01d2cee5: 1.593371: DDR ISR  0x60000100
+0x01d2cf2e: 1.593375: MainLoop 0x00000100
+0x01d2d012: 1.593387: Unblk MC 0x09090900
+0x01d2d084: 1.593393: FreqDone 0x09050994
+0x15adde2a: 18.943548: ICBASYNC 0x11000000
+0x15addeb7: 18.943556: SIGNALS  0x40000000
+0x15addef1: 18.943559: CNOC_ON  0x00900101
+0x15addf2f: 18.943562: PKA/HWKM 0x00000101
+0x15addfcc: 18.943570: RSC_NEED 0x00000101
+0x15ade006: 18.943573: CNOC OFF 0x00000000
+0x15af93f8: 18.949386:   ISR    0x47000001
+0x15af9460: 18.949391: SIGNALS  0x00000001
+0x15af94b5: 18.949396: RSC_NEED 0x00010000
+0x15af963b: 18.949416: EnabCNOC 0x00000091
+0x15af9688: 18.949420: SIGNALS  0x00020000
+0x15af96c7: 18.949423:  WAITING 0x00000100
+0x15af970c: 18.949427: ICBASYNC 0x11000000
+0x15af9799: 18.949434: SIGNALS  0x40000000
+0x15af97d2: 18.949437: CNOC_ON  0x00910101
+0x15af9810: 18.949440: PKA/HWKM 0x00000101
+0x15af9909: 18.949453: RSC_NEED 0x00000101
+0x15af9943: 18.949456: CNOC OFF 0x00000000
+0x1697bcd4: 19.741824:   ISR    0x30000040
+0x1697bd3b: 19.741829: SIGNALS  0x00000040
+0x1697bd91: 19.741834: RSC_NEED 0x00040000
+0x1697c27a: 19.741899: Enab DDR 0x00000093
+0x1697c2c6: 19.741903: SIGNALS  0x00020200
+0x1697c309: 19.741907:  WAITING 0x06000400
+0x1697c3ae: 19.741915: ICBASYNC 0x11000000
+0x1697c43b: 19.741923: SIGNALS  0x40000000
+0x1697c495: 19.741927:  DDR_ON  0x00930404
+0x1697c4d7: 19.741931: CrashDMP 0x06000404
+0x1697c526: 19.741935: CRASH!!! 0x01000001
+0x15ac1938: 18.937509:   ISR    0x47000001
+0x15ac19a0: 18.937515: SIGNALS  0x00000001
+0x15ac19f6: 18.937519: RSC_NEED 0x00010000
+0x15ac1b7b: 18.937539: EnabCNOC 0x0000008e
+0x15ac1bc8: 18.937543: SIGNALS  0x00020000
+0x15ac1c08: 18.937547:  WAITING 0x00000100
+0x15ac1c4c: 18.937550: ICBASYNC 0x11000000
+0x15ac1cd9: 18.937557: SIGNALS  0x40000000
+0x15ac1d13: 18.937560: CNOC_ON  0x008e0101
+0x15ac1d51: 18.937564: PKA/HWKM 0x00000101
+0x15ac1e39: 18.937576: RSC_NEED 0x00000101
+0x15ac1e73: 18.937579: CNOC OFF 0x00000000
+0x15add263: 18.943391:   ISR    0x47000001
+0x15add2cc: 18.943397: SIGNALS  0x00000001
+0x15add321: 18.943401: RSC_NEED 0x00010000
+0x0000008f: 0.000007:          0x00000000
+0x15add4a7: 18.943422: EnabCNOC 0x0000008f
+0x15add4f4: 18.943426: SIGNALS  0x00020000
+0x15add533: 18.943429:  WAITING 0x00000100
+0x15add578: 18.943432: ICBASYNC 0x11000000
+0x15add605: 18.943440: SIGNALS  0x40000000
+0x15add63e: 18.943443: CNOC_ON  0x008f0101
+0x15add67c: 18.943446: PKA/HWKM 0x00000101
+0x15add719: 18.943454: RSC_NEED 0x00000101
+0x15add753: 18.943457: CNOC OFF 0x00000000
+0x15addb16: 18.943507:   ISR    0x47000001
+0x15addb7e: 18.943513: SIGNALS  0x00000001
+0x15addbd4: 18.943517: RSC_NEED 0x00010000
+0x15addd59: 18.943537: EnabCNOC 0x00000090
+0x15addda6: 18.943541: SIGNALS  0x00020000
+0x15addde6: 18.943545:  WAITING 0x00000100
+* BCM_WORKAROUND = 0
+* CX_COLLAPSE_CHANGE = 0
+* DBG_SIG_LOCK = 1
+* DBG_SIG_UNLOCK = 0
+* PDC_GLOBAL_CHANGE = 0
+* LOG_ABORT_ISR = 5
+* CRASH_DUMP_NEEDED = 0
+* BCM_CHANGE_DONE = 0
+* PDC_WA = 0
+* AOP_TIMER_CHECK = 0
+* SYSPWRRQ_CHANGE = 0
+* SYSTEM_IDLE = 2
+* LCX_OL_PRE = 0
+* PMU_ERROR = 0
+* GDS_ERROR = 0
+* UPDATE_SDPM = 0
+ULOGS
+DDR ULog
+DDR ULog - Readable Format
+0x118f70c: 0.959027:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x1190228: 0.959175:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x1193c73: 0.959952:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x1194162: 0.960018:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x1194e99: 0.960194:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x1195a45: 0.960350:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x1195fb7: 0.960422:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x11aaefb: 0.964893:  ddr_SMEM_TABLE_RETURNS  0x1 0x7 0x0 0x0
+0x11c68f9: 0.970786:  ddr_UNBLOCK_BCM_MC  0x8 0x8 0x8 0x0
+0x11c6971: 0.970792:  ddr_UNBLOCK_BCM_SHUB  0x5 0x5 0x5 0x0
+0x1d2c85e: 1.593284:  ddr_Starting_Frequency_Seq  0x9 0x5 0x146 0x0
+0x1d2d045: 1.593390:  ddr_UNBLOCK_BCM_MC  0x9 0x9 0x9 0x0
+0x1d2d0b8: 1.593396:  ddr_Frequency_Seq_complete  0x9 0x5 0x0 0x0
+0.959027: smem_table returns (version: major: 1, minor: 7)
+0.959175: smem_table returns (version: major: 1, minor: 7)
+0.959952: smem_table returns (version: major: 1, minor: 7)
+0.960018: smem_table returns (version: major: 1, minor: 7)
+0.960194: smem_table returns (version: major: 1, minor: 7)
+0.960350: smem_table returns (version: major: 1, minor: 7)
+0.960422: smem_table returns (version: major: 1, minor: 7)
+0.964893: smem_table returns (version: major: 1, minor: 7)
+0.970786: unblock_bcm_mc          (current_mc_cp: 8), (ddr_bcm_mc_level: 8), (ddr_reg_mc_level: 8)
+0.970792: unblock_bcm_shub        (current_shub_cp: 5), (ddr_bcm_mc_level: 5), (ddr_reg_mc_level: 5)
+1.593284: starting fequency seq (next_mc: 9) (next_shub: 5) (start_addr: 0x146)
+1.593390: unblock_bcm_mc          (current_mc_cp: 9), (ddr_bcm_mc_level: 9), (ddr_reg_mc_level: 9)
+1.593396: frequency seq complete (curr_mc: 9) (curr_shub: 5)
+AOP ULog
+AOP ULog - Readable Format
+0x1697c5af: 19.741942:  RAMDUMP_FATAL_ERROR  0x1 0x0 0x0 0x0
+0x1697c5e3: 19.741945:  AOP_ERR_FATAL  0xcd75 0x0 0x0 0x0
+19.741942: fatal_error... DDR_On:1 ...init RAM DUMP
+19.741945: aop_err_fatal (lr: 0x0000cd75) (ipsr: 0x00000000)
+-    TrustZone
+OEM Reset Reason List
+* OEM_RESET_REASON  :: 0x00000005, TZBSP_ERR_FATAL_RPM_ERR
+SDI Execute Status
+* SYSTEM_DEBUG_MARKER  [1st pass(SDI:0x146AAB14)] :: 0xdeadd00d =  1ST_PASS_COMPLETE
+* GCC_RESET_STATUS_SDI  [1st pass(SDI:0x146BF764)] :: 0x00000202 = PMIC_RESIN |
+* GCC_RESET_STATUS_XBL  [2nd pass(XBL:0x146BF028)] :: 0x00000202 = PMIC_RESIN |
+* AOSS_CC_RESET_DEBUG_EN  [2nd pass]0x0C2F0000)] :: 0x00000874 = PMIC RESIN EN | TSENSE RESIN EN | SECURE WDOG EN
+* AOSS_CC_RESET_FSM_CTL  [2nd pass(0x0C2F0004)] :: 0x000001fd = FIRST PASS TMR EN
+* AOSS_CC_RESET_STATUS  [2nd pass]0x0C2F0020)] :: 0xffffc000 =
+* AOSS_CC_RESET_FSM_STATUS  [2nd pass(0x0C2F0024)] :: 0x0002012d =
+* SDI DDR COOKIE   [1st pass (0x146aa634)] :: 0xcafe1111 =
+* SDI DDR COOKIE   [2nd pass (0x146aa638)] :: 0xcafebabe =
+* SDI DDR COOKIE   [3rd pass (0x146aa63c)] :: 0xac1dface =
+* DCC LL5  :: 0x00000000,  LL0  :: 0x0f636364
+* PIMEM_STATUS_TZ   :: 0x00000000(ESR), 0x00000000(EAR0), 0x00000000(CTL), 0x00000000(ADV_CTL)
+* PIMEM_STATUS_SDI   :: 0x00000000(ESR), 0x00000000(EAR0), 0x00000000(CTL), 0x00000000(ADV_CTL)
+Error Info
+EL3  Reason  ESR  FAR  ELR  LastWakeupTime  EL3_EXCPT_TIME
+CPU0  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU1  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU2  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU3  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU4  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU5  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU6  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU7  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+EL1  Reason  ESR  FAR  ELR  LastWakeupTime  EL1_EXCPT_TIME
+CPU0  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU1  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU2  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU3  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU4  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU5  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU6  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+CPU7  0x00000000  0x00000000  0x0000000000000000  0x0000000000000000  0.000000000  0.000000000
+boot_info
+CPU0
+Running   CPU1
+Power Collapsed   CPU2
+Power Collapsed   CPU3
+Power Collapsed   CPU4
+Power Collapsed   CPU5
+Power Collapsed   CPU6
+Power Collapsed   CPU7
+Power Collapsed
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+term_entry_cnt = 0
+term_exit_cnt = 0
+psci_entry_cnt = 3
+psci_exit_cnt = 3
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+warm_entry_cnt = 1
+warm_exit_cnt = 1
+term_entry_cnt = 1
+term_exit_cnt = 0
+psci_entry_cnt = 1
+psci_exit_cnt = 0
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+term_entry_cnt = 0
+term_exit_cnt = 0
+psci_entry_cnt = 0
+psci_exit_cnt = 0
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+term_entry_cnt = 0
+term_exit_cnt = 0
+psci_entry_cnt = 0
+psci_exit_cnt = 0
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+term_entry_cnt = 0
+term_exit_cnt = 0
+psci_entry_cnt = 0
+psci_exit_cnt = 0
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+term_entry_cnt = 0
+term_exit_cnt = 0
+psci_entry_cnt = 0
+psci_exit_cnt = 0
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+term_entry_cnt = 0
+term_exit_cnt = 0
+psci_entry_cnt = 0
+psci_exit_cnt = 0
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+term_entry_cnt = 0
+term_exit_cnt = 0
+psci_entry_cnt = 0
+psci_exit_cnt = 0
+warm_jmp_addr = 0x0
+warm_jmp_istr = 0x0
+TZ log
+tz log is encrypted.
+TZ FATAL Info
+-    Hypervisor
+s2_fault_counter = 0
+CPU0  CPU1  CPU2  CPU3  CPU4  CPU5  CPU6  CPU7
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+warm_entry_cnt = 0
+warm_exit_cnt = 0
+Hypervisor log
+0       1.244711 Hypervisor cold boot, version: haven-57d463110 perf (Fri Jun 30 04:57:01 2023 UTC)
+0       1.244787 HYP Timestamp Log Init: 1244786
+0       1.244821 HYP Version Info: QC_IMAGE_VERSION_STRING=TZ.XF.5.11-57528-17
+0       1.244875 HYP Version Info: IMAGE_VARIANT_STRING=IAGAANAAA
+0       1.244920 OEM Version Info: OEM_IMAGE_VERSION_STRING=CRM
+0       1.256776 QUP Private Resource assignment success !!!
+0       1.257878 Mapped HLOS Context Bank Aperture Successfully
+0       1.271692 ~~~~~HYPX REGISTRATION SUCCESS~~~~~
+0      19.011888 Hypervisor UART is disabled!
+ 
+-    DCC status
+AP DCC
+L3  Silver  Gold  Gold_Plus
+Curr Freq
+N/A  N/A  N/A  N/A
+DCVSH CORNER
+N/A  N/A  N/A  N/A
+PLL_SEQ_STS3
+N/A  N/A  N/A  N/A
+PWR MX
+CURRENT_VOL=8191mV
+VOL_VOTE=8191mV
+PWR CX
+CURRENT_VOL=8191mV
+VOL_VOTE=8191mV
+CPU DCC
+CPU0  CPU1  CPU2  CPU3  CPU4  CPU5  CPU6  CPU7
+lpm  N/A  N/A  N/A  N/A  N/A  N/A  N/A  N/A
+CPU TIMESTAMP
+N/A  N/A  N/A  N/A  N/A  N/A  N/A  N/A
+CPU SEQ
+N/A  N/A  N/A  N/A  N/A  N/A  N/A  N/A
+CPU_SEQ_STS3
+N/A  N/A  N/A  N/A  N/A  N/A  N/A  N/A
+Extra DCC Info
+Name  Register Address  Value
+GICCLK_QCHANNEL_FSM_STS
+0x18080070  N/A
+LLCC0 PENDING[0:7]/TIMEOUT[31]
+0x9101808  N/A
+LLCC1 PENDING[0:7]/TIMEOUT[31]
+0x9141808  N/A
+LLCC0 IO STUCK
+0x924805c  N/A
+LLCC1 IO STUCK
+0x92c805c  N/A
+Best viewed in Google Chrome browser.

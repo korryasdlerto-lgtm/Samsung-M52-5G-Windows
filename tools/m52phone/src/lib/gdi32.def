@@ -1,0 +1,23 @@
+LIBRARY gdi32.dll
+EXPORTS
+BitBlt
+CreateCompatibleBitmap
+CreateCompatibleDC
+CreateFontW
+CreateSolidBrush
+DeleteDC
+DeleteObject
+Ellipse
+GetStockObject
+SelectObject
+SetBkMode
+SetTextColor
+CreatePen
+MoveToEx
+LineTo
+CreateDIBSection
+CreateBitmap
+GdiFlush
+SetBkColor
+CreateRectRgn
+SelectClipRgn

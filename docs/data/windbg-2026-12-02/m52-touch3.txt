@@ -1,0 +1,285 @@
+Opened log file '<рабочий стол>\kd-01dec\touch-03dec\m52-touch3.txt'
+kd> sxe ld m52tcm
+sxe ld m52tcm
+kd> g
+g
+[ScanSystemDrive] Open C:\ failed 0xC000003A\nIPCCDeviceCreate Init assigned nameKDTARGET: Refreshing KD connection
+TrEE: DriverEntry Function Suceeded.
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+SECAPP: SecEvtDeviceAdd--> TZapps interface published succesfully 
+SECAPP: SecEvtDeviceAdd completed 
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+QCPILFilter: TrEE SK Interface Up.
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+SM5714Pmic.sys: Driver Entry
+SM5714Pmic.sys: EvtDeviceAdd called
+nt!DebugService2+0x8:
+fffff801`ff601408 d43e0000 brk         #0xF000
+5: kd> lmvm m52tcm
+lmvm m52tcm
+Browse full module list
+start             end                 module name
+fffff801`fd740000 fffff801`fd74c000   m52tcm     (deferred)             
+    Image path: m52tcm.sys
+    Image name: m52tcm.sys
+    Browse all global symbols  functions  data  Symbol Reload
+    Timestamp:        Wed Dec  2 11:43:38 2026 (6B0FE84A)
+    CheckSum:         00012970
+    ImageSize:        0000C000
+    Mapping Form:     Loaded
+    Translations:     0000.04b0 0000.04e4 0409.04b0 0409.04e4
+    Information from resource tables:
+5: kd> .reload /f m52tcm.sys
+.reload /f m52tcm.sys
+5: kd> bu m52tcm!DriverEntry
+bu m52tcm!DriverEntry
+5: kd> bu m52tcm!EvtDeviceAdd
+bu m52tcm!EvtDeviceAdd
+5: kd> g
+g
+Breakpoint 0 hit
+m52tcm!DriverEntry:
+fffff801`fd741028 a9be53f3 stp         x19,x20,[sp,#-0x20]!
+5: kd> g
+g
+Breakpoint 1 hit
+m52tcm!EvtDeviceAdd:
+fffff801`fd7413b0 a9bd53f3 stp         x19,x20,[sp,#-0x30]!
+5: kd> ed nt!Kd_DEFAULT_Mask 0xf
+ed nt!Kd_DEFAULT_Mask 0xf
+5: kd> g
+g
+m52tcm: EvtDeviceAdd enter
+m52tcm: WdfDeviceCreate 0x00000000
+m52tcm: WdfInterruptCreate 0x00000000
+m52tcm: VhfCreate 0xc00000bb
+SM5714Pmic.sys: OnD0Entry called
+SM5714Pmic.sys: PMIC cfg: Autostop=ON  ICL=1300 mA  ICHG=1300 mA  TOP=225 mA
+SM5714Pmic.sys: Charger parameters configured sucessfully!
+SM5714Pmic.sys: Start charging
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+CURRENT: -138 mA
+Capacity:19228, FullChargedCapacity:19228, Voltage:4362, Rate:-601
+CURRENT: -138 mA
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+qccdi: WARN: Crash dump trace log buffer full
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+Starting kernel vertical - C:\Windows\system32\WerFault.exe -k -c 
+UmpoInitializePmiDevice: Query meter capabilities failed with error (80070001) for meter (0000000000000364)
+UmpoInitializePmiDevice: Query meter capabilities failed with error (80070001) for meter (0000000000000364)
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+DispBroker.Desktop.dll: 04/01/24 11:49:33 RTZ 2 (����): ConsoleSessionHandler::OnEnabled
+DispBroker.Desktop.dll: 04/01/24 11:49:33 RTZ 2 (����): SessionHandlerBase::EvaluateTargets found new target
+   Concerning target: Id=0x0, Adapter=ed35 connected to {MSBDD_NOEDID_4D4F4351_36334130_00000000_FFFFFFFF_0}
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+04/01/2024  8:49:34.00000148:RegEnumKeyExW failed with (259)
+04/01/2024  8:49:34.00000152:GP object initialized successfully
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+04/01/2024  8:49:34.00000215:Deny_All not set for all. Will query other 6 GUIDs
+04/01/2024  8:49:34.00000219:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:49:34.00000223:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:49:34.00000226:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:49:34.00000232:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:49:34.00000234:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:49:34.00000240:Policy for other GUID is not enabled, status:  1008
+ [SVC] Service svsvc starting
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+DfsDs RPC server started.
+04/01/2024  8:49:35.00000410:Deny_All not set for all. Will query other 6 GUIDs
+04/01/2024  8:49:35.00000410:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000420:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000430:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000436:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000440:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000442:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000524:Deny_All not set for all. Will query other 6 GUIDs
+04/01/2024  8:49:35.00000528:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000532:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000538:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000542:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000546:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:49:35.00000550:Policy for other GUID is not enabled, status:  2
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+CURRENT: -119 mA
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+ [SVC] SetServiceStatus, opcode 32
+ [SVC] SetServiceStatus, opcode 32
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+ [SVC] SetServiceStatus, opcode 32
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+CURRENT: -126 mA
+CURRENT: -123 mA
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.CoreAI_1000.26100.9457.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.FileExp_1000.26100.10.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.CoreAI_1000.26100.9457.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.FileExp_1000.26100.10.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.CoreAI_1000.26100.9457.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.FileExp_1000.26100.10.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+ [SVC] SetServiceStatus, opcode 32
+D3D11: Removing Device.
+D3D11: Removing Device.
+ [SVC] SetServiceStatus, opcode 32
+Break instruction exception - code 80000003 (first chance)
+*******************************************************************************
+*                                                                             *
+*   You are seeing this message because you pressed either                    *
+*       CTRL+C (if you run console kernel debugger) or,                       *
+*       CTRL+BREAK (if you run GUI kernel debugger),                          *
+*   on your debugger machine's keyboard.                                      *
+*                                                                             *
+*                   THIS IS NOT A BUG OR A SYSTEM CRASH                       *
+*                                                                             *
+* If you did not intend to break into the debugger, press the "g" key, then   *
+* press the "Enter" key now.  This message might immediately reappear.  If it *
+* does, press "g" and "Enter" again.                                          *
+*                                                                             *
+*******************************************************************************
+nt!DbgBreakPoint:
+fffff801`ff6013b0 d43e0000 brk         #0xF000
+1: kd> lm m vhf*
+lm m vhf*
+Browse full module list
+start             end                 module name
+1: kd> !drvobj vhf 2
+!drvobj vhf 2
+Driver object vhf 2 not found
+1: kd> lm m mshidkmdf
+lm m mshidkmdf
+Browse full module list
+start             end                 module name
+fffff801`fd2c0000 fffff801`fd2cc000   mshidkmdf   (deferred)             
+1: kd> lm m hidclass
+lm m hidclass
+Browse full module list
+start             end                 module name
+fffff801`fd2e0000 fffff801`fd329000   HIDCLASS   (deferred)             
+1: kd> .logclose
+.logclose
+Closing open log file <рабочий стол>\kd-01dec\touch-03dec\m52-touch3.txt

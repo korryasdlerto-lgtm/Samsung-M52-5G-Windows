@@ -1,0 +1,10 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+QueryPerformanceCounter
+QueryPerformanceFrequency
+GetStdHandle
+VirtualAlloc
+WriteFile
+ExitProcess
+SetThreadAffinityMask
+GetCurrentThread

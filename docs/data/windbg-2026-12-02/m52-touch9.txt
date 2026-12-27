@@ -1,0 +1,203 @@
+Opened log file '<рабочий стол>\kd-01dec\touch-03dec\m52-touch9.txt'
+0: kd> sxn bpe
+sxn bpe
+0: kd> g
+g
+[ScanSystemDrive] Open C:\ failed 0xC000003A\nIPCCDeviceCreate Init assigned nameKDTARGET: Refreshing KD connection
+TrEE: DriverEntry Function Suceeded.
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+SECAPP: SecEvtDeviceAdd--> TZapps interface published succesfully 
+SECAPP: SecEvtDeviceAdd completed 
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+QCPILFilter: TrEE SK Interface Up.
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+SM5714Pmic.sys: Driver Entry
+SM5714Pmic.sys: EvtDeviceAdd called
+m52tcm: DriverEntry
+m52tcm: WdfDriverCreate 0x00000000
+m52tcm: EvtDeviceAdd enter
+m52tcm: WdfDeviceCreate 0x00000000
+m52tcm: WdfInterruptCreate 0x00000000
+m52tcm: VhfCreate 0x00000000
+SM5714Pmic.sys: OnD0Entry called
+SM5714Pmic.sys: PMIC cfg: Autostop=ON  ICL=1300 mA  ICHG=1300 mA  TOP=225 mA
+m52tcm: res[0] connection class 2 type 1 id 00000000:0000001d
+m52tcm: res[1] interrupt vector 4110 level 10 flags 0010
+SM5714Pmic.sys: Charger parameters configured sucessfully!
+SM5714Pmic.sys: Start charging
+m52tcm: tlmm gpio 81 irq (before): cfg 0x00000003 io 0x00000000
+m52tcm: tlmm gpio 105 reset (before): cfg 0x00000001 io 0x00000000
+m52tcm: tlmm gpio 106 avdd (before): cfg 0x00000001 io 0x00000000
+m52tcm: tlmm gpio 106 -> 1: cfg 0x00000281 io 0x00000003
+m52tcm: tlmm gpio 105 -> 0: cfg 0x00000281 io 0x00000000
+m52tcm: tlmm gpio 105 -> 1: cfg 0x00000281 io 0x00000003
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+CURRENT: -163 mA
+Capacity:19228, FullChargedCapacity:19228, Voltage:4362, Rate:-711
+CURRENT: -163 mA
+m52tcm: initial read #0 0x00000000: a5 00 00 00 5a 5a 5a 5a
+m52tcm: run-app status 0xc00000b5 len 0 mode 255
+m52tcm: app info status 0 max_x 4095 max_y 4095
+m52tcm: enable reports 0x00000000
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+qccdi: WARN: Crash dump trace log buffer full
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+CURRENT: -158 mA
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+CURRENT: -157 mA
+CURRENT: -146 mA
+Possible deadlock. Use !locks FFFFF801FC1D02E0 to determine the resource owner
+Break instruction exception - code 80000003 (first chance)
+DBGK: DbgkWerCaptureLiveKernelDump: WerLiveKernelCreateReport failed, status 0xc0000022.
+
+CURRENT: -123 mA
+Break instruction exception - code 80000003 (first chance)
+*******************************************************************************
+*                                                                             *
+*   You are seeing this message because you pressed either                    *
+*       CTRL+C (if you run console kernel debugger) or,                       *
+*       CTRL+BREAK (if you run GUI kernel debugger),                          *
+*   on your debugger machine's keyboard.                                      *
+*                                                                             *
+*                   THIS IS NOT A BUG OR A SYSTEM CRASH                       *
+*                                                                             *
+* If you did not intend to break into the debugger, press the "g" key, then   *
+* press the "Enter" key now.  This message might immediately reappear.  If it *
+* does, press "g" and "Enter" again.                                          *
+*                                                                             *
+*******************************************************************************
+nt!DbgBreakPoint:
+fffff801`fb6013b0 d43e0000 brk         #0xF000
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Kernel.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Usb4Kd.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\winrt.natvis'

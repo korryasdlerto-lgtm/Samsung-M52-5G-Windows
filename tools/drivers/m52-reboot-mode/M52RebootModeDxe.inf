@@ -1,0 +1,34 @@
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = M52RebootModeDxe
+  FILE_GUID      = 7C2D1E4A-5B6F-4C3D-9E8A-4D5252425431
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 0.7
+  ENTRY_POINT    = M52RebootModeEntry
+
+[Sources]
+  M52RebootModeDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  DebugLib
+  TimerLib
+  BaseMemoryLib
+
+[Guids]
+  gEfiEventReadyToBootGuid
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiPartitionInfoProtocolGuid
+  gEfiAcpiTableProtocolGuid
+  gEfiAcpiSdtProtocolGuid
+
+[Depex]
+  TRUE

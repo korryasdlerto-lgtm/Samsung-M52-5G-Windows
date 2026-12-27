@@ -1,0 +1,22 @@
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = M52TouchProbeDxe
+  FILE_GUID      = 6B0E5B2C-3A8E-4E55-9C0A-4D5232544301
+  MODULE_TYPE    = UEFI_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT    = M52TouchProbeEntry
+
+[Sources]
+  M52TouchProbeDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  DebugLib
+  IoLib
+
+[Depex]
+  TRUE

@@ -1,0 +1,16 @@
+' M52: creates "Перезагрузка в Recovery" shortcuts (public desktop + Start menu) for C:\m52tcm\twrp\m52-twrp.cmd
+' and removes the older "Перезагрузка в TWRP" / "Перезагрузка в рекавери" shortcuts made by earlier versions of this script.
+Set sh = CreateObject("WScript.Shell")
+Set fs = CreateObject("Scripting.FileSystemObject")
+For Each d In Array("C:\Users\Public\Desktop", "C:\ProgramData\Microsoft\Windows\Start Menu\Programs")
+  For Each o In Array("Перезагрузка в TWRP.lnk", "Перезагрузка в рекавери.lnk")
+    If fs.FileExists(d & "\" & o) Then fs.DeleteFile d & "\" & o
+  Next
+  Set l = sh.CreateShortcut(d & "\Перезагрузка в Recovery.lnk")
+  l.TargetPath = "C:\m52tcm\twrp\m52-twrp.cmd"
+  l.WorkingDirectory = "C:\m52tcm\twrp"
+  l.IconLocation = "C:\Windows\System32\shell32.dll,238"
+  l.Description = "Galaxy M52: перезагрузка в Recovery (TWRP)"
+  l.Save
+  WScript.Echo "ok " & d
+Next

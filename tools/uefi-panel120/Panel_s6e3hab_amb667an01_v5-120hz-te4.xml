@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>S6E3HAB AMB667AN01</PanelName>
+<PanelDescription>S6E3HAB AMB667AN01 120 Hz   </PanelDescription>
+<Group id="EDID Configuration">
+ <ManufactureID>0x4C2D</ManufactureID>
+ <ProductCode>0x0AB6</ProductCode>
+ <SerialNumber>0x00000001</SerialNumber>
+ <WeekofManufacture>0x01</WeekofManufacture>
+ <YearofManufacture>0x1F</YearofManufacture>
+ <EDIDVersion>1</EDIDVersion>
+ <EDIDRevision>4</EDIDRevision>
+ <VideoInputDefinition>0xA5</VideoInputDefinition>
+ <HorizontalScreenSize>7</HorizontalScreenSize>
+ <VerticalScreenSize>15</VerticalScreenSize>
+ <DisplayTransferCharacteristics>0x78</DisplayTransferCharacteristics>
+ <FeatureSupport>0x06</FeatureSupport>
+ <Red.GreenBits>0xEE</Red.GreenBits>
+ <Blue.WhiteBits>0x91</Blue.WhiteBits>
+ <RedX>0xA3</RedX>
+ <RedY>0x54</RedY>
+ <GreenX>0x4C</GreenX>
+ <GreenY>0x99</GreenY>
+ <BlueX>0x26</BlueX>
+ <BlueY>0x0F</BlueY>
+ <WhiteX>0x50</WhiteX>
+ <WhiteY>0x54</WhiteY>
+ <EstablishedTimingsI>0x0</EstablishedTimingsI>
+ <EstablishedTimingsII>0x0</EstablishedTimingsII>
+ <ManufacturesTiming>0x0</ManufacturesTiming>
+ <HorizontalScreenSizeMM>69</HorizontalScreenSizeMM>
+ <VerticalScreenSizeMM>154</VerticalScreenSizeMM>
+</Group>
+<Group id="Active Timing">
+ <HorizontalActive>1080</HorizontalActive>
+ <HorizontalFrontPorch>80</HorizontalFrontPorch>
+ <HorizontalBackPorch>88</HorizontalBackPorch>
+ <HorizontalSyncPulse>84</HorizontalSyncPulse>
+ <HorizontalSyncSkew>0</HorizontalSyncSkew>
+ <HorizontalLeftBorder>0</HorizontalLeftBorder>
+ <HorizontalRightBorder>0</HorizontalRightBorder>
+ <VerticalActive>2400</VerticalActive>
+ <VerticalFrontPorch>16</VerticalFrontPorch>
+ <VerticalBackPorch>2</VerticalBackPorch>
+ <VerticalSyncPulse>2</VerticalSyncPulse>
+ <VerticalSyncSkew>0</VerticalSyncSkew>
+ <VerticalTopBorder>0</VerticalTopBorder>
+ <VerticalBottomBorder>0</VerticalBottomBorder>
+ <InvertDataPolarity>False</InvertDataPolarity>
+ <InvertVsyncPolairty>False</InvertVsyncPolairty>
+ <InvertHsyncPolarity>False</InvertHsyncPolarity>
+ <BorderColor>0x0</BorderColor>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType>9</InterfaceType>
+ <InterfaceColorFormat>3</InterfaceColorFormat>
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId>2</DSIChannelId>
+ <DSIVirtualId>0</DSIVirtualId>
+ <DSIColorFormat>36</DSIColorFormat>
+ <DSITrafficMode>1</DSITrafficMode>
+ <DSICPhyMode>False</DSICPhyMode>
+ <DSICmdSwapInterface>False</DSICmdSwapInterface>
+ <DSITECheckEnable>True</DSITECheckEnable>
+ <DSITEUsingDedicatedTEPin>True</DSITEUsingDedicatedTEPin>
+ <DSITEvSyncStartLineDivisor>600</DSITEvSyncStartLineDivisor>
+ <DSITEvSyncStartPos>2400</DSITEvSyncStartPos>
+ <DSITEvSyncInitVal>2400</DSITEvSyncInitVal>
+ <DSIDSCEnable>True</DSIDSCEnable>
+ <DSIDSCMajor>1</DSIDSCMajor>
+ <DSIDSCMinor>1</DSIDSCMinor>
+ <DSIDSCScr>0</DSIDSCScr>
+ <DSIDSCMajorVersion>1</DSIDSCMajorVersion>
+ <DSIDSCMinorVersion>1</DSIDSCMinorVersion>
+ <DSIDSCScrVersion>0</DSIDSCScrVersion>
+ <DSIDSCProfileID>4</DSIDSCProfileID>
+ <DSIDSCSliceWidth>540</DSIDSCSliceWidth>
+ <DSIDSCSliceHeight>40</DSIDSCSliceHeight>
+ <DSIDSCSlicePerPacket>2</DSIDSCSlicePerPacket>
+ <DSILanes>4</DSILanes>
+ <DSIBitClockFrequency>1108000000</DSIBitClockFrequency>
+ <DSIHsaHseAfterVsVe>False</DSIHsaHseAfterVsVe>
+ <DSILowPowerModeInHFP>False</DSILowPowerModeInHFP>
+ <DSILowPowerModeInHBP>False</DSILowPowerModeInHBP>
+ <DSILowPowerModeInHSA>False</DSILowPowerModeInHSA>
+ <DSILowPowerModeInBLLPEOF>True</DSILowPowerModeInBLLPEOF>
+ <DSILowPowerModeInBLLP>True</DSILowPowerModeInBLLP>
+ <DSIRefreshRate>0x780000</DSIRefreshRate>
+ <DSICmdUsingTrigger>False</DSICmdUsingTrigger>
+ <DSIEnableAutoRefresh>True</DSIEnableAutoRefresh>
+ <DSIAutoRefreshFrameNumDiv>1</DSIAutoRefreshFrameNumDiv>
+ <DSIControllerMapping>
+  00
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+ 29 9f a5 a5
+ 29 fc 5a 5a
+ 29 f0 5a 5a
+ 07 01
+ 0a 11 00 00 89 30 80 09 60 04 38 00 28 02 1c 02 1c 02 00 02 0e 00 20 03 dd 00 07 00 0c 02 77 02 8b 18 00 10 f0 03 0c 20 00 06 0b 0b 33 0e 1c 2a 38 46 54 62 69 70 77 79 7b 7d 7e 01 02 01 00 09 40 09 be 19 fc 19 fa 19 f8 1a 38 1a 78 1a b6 2a f6 2b 34 2b 74 3b 74 6b f4 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ff 0b
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 b0 a9 96
+ 29 96 04 fd 20 00 00 50 55
+ 29 97 0a
+ 29 b0 28 98
+ 29 98 00 51 00 61 55
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 b0 73 91
+ 29 91 01 7f
+ 29 f0 a5 a5
+ 05 11
+ ff 14
+ 29 f0 5a 5a
+ 29 b0 0b f2
+ 29 f2 00 10
+ 29 fc a5 a5
+ ff 37
+ 29 b0 0b f2
+ 29 f2 09 90
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 b0 0c ef
+ 29 ef 46
+ 29 f0 a5 a5
+ 29 35 00
+ 29 f0 5a 5a
+ 29 ed 06 4c
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 b9 00 c0 81 09 00 00 00 11 03
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 b0 3c 91
+ 29 91 02
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 b0 0b b1
+ 29 b1 08
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 b0 53 b5
+ 29 b5 00
+ 29 b0 54 b5
+ 29 b5 00
+ 29 b0 57 b5
+ 29 b5 00
+ 29 f0 a5 a5
+ 29 f0 5a 5a
+ 29 60 20
+ 29 b0 06 f3
+ 29 f3 c0
+ 29 b0 18 f6
+ 29 f6 01
+ 29 53 20
+ 29 b0 02 b5
+ 29 b5 56
+ 29 b0 0b b1
+ 29 b1 08
+ 29 b0 0b 92
+ 29 92 6d
+ 29 b5 19
+ 29 51 07 ff
+ 29 f7 0f
+ 29 f0 a5 a5
+ 29 9f 5a 5a
+ 29 9f a5 a5
+ 05 29
+ 29 9f 5a 5a
+</DSIInitSequence>
+<DSITermSequence>
+ 29 9f a5 a5
+ 05 28
+ 29 9f 5a 5a
+ 29 9f a5 a5
+ 05 10
+ 29 9f 5a 5a
+ ff 78
+</DSITermSequence>
+<Group id='Backlight Configuration'>
+ <BacklightType>3</BacklightType>
+ <BacklightBitWidth>11</BacklightBitWidth>
+ <BacklightSteps>100</BacklightSteps>
+ <DisplayResetInfo>0 10 1000 10000 0</DisplayResetInfo>
+</Group>

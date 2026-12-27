@@ -1,0 +1,1288 @@
+Opened log file '<рабочий стол>\kd-01dec\touch-03dec\m52-wifi2.txt'
+0: kd> !devnode 0 1
+!devnode 0 1
+Dumping IopRootDeviceNode (= 0xffff8d8cb4aa0010)
+DevNode 0xffff8d8cb4aa0010 for PDO 0xffff8d8cb4a9ce10
+  InstancePath is "HTREE\ROOT\0"
+  State = DeviceNodeStarted (0x30a)
+  Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa03c0 for PDO 0xffff8d8cb48e2df0
+    InstancePath is "ROOT\volmgr\0000"
+    ServiceName is "volmgr"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+    DevNode 0xffff8d8cc129dbb0 for PDO 0xffff8d8cc11d4750
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000000109000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc129fbb0 for PDO 0xffff8d8cc120fbf0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000000409000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc1319bb0 for PDO 0xffff8d8cc1210bf0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000000709000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc1297ba0 for PDO 0xffff8d8cc11f6bd0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000000729000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc1299ba0 for PDO 0xffff8d8cc11d1bc0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000072B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc129aba0 for PDO 0xffff8d8cc1211bc0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000272B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc129cba0 for PDO 0xffff8d8cc1212570
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000003B2B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc129eba0 for PDO 0xffff8d8cc1212980
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000452B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc12a0ba0 for PDO 0xffff8d8cc1213060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000004F2B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc12a1bb0 for PDO 0xffff8d8cc1213470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000632B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc12cbb70 for PDO 0xffff8d8cc1213880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000642B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc12d4b70 for PDO 0xffff8d8cc1214060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000000064AB000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc1317b70 for PDO 0xffff8d8cc1214470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000652B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131a660 for PDO 0xffff8d8cc1214880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000752B000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131aa10 for PDO 0xffff8d8cc1215060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000009D8F000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131b010 for PDO 0xffff8d8cc1215470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000009E0F000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131b3c0 for PDO 0xffff8d8cc1215880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000A20F000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131b770 for PDO 0xffff8d8cc1216060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000000E20F000"
+      ServiceName is "volume"
+      TargetDeviceNotify List - f 0xffffd00b2c646a10  b 0xffffd00b35aea710
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131bb20 for PDO 0xffff8d8cc1216470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000000185F0000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131c010 for PDO 0xffff8d8cc1216880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000001E5F0000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131c3c0 for PDO 0xffff8d8cc1217060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000000233F0000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131c770 for PDO 0xffff8d8cc1217470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000000293F0000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131cb20 for PDO 0xffff8d8cc1217880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000002ABF0000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131d010 for PDO 0xffff8d8cc12db0a0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000000369F0000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131d3c0 for PDO 0xffff8d8cc12db4b0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000036A00000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131d770 for PDO 0xffff8d8cc12db8c0
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000037A00000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131db20 for PDO 0xffff8d8cc12dc060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#000000029F400000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131e010 for PDO 0xffff8d8cc12dc470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000002C4C00000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131e3c0 for PDO 0xffff8d8cc12dc880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000002C6000000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131e770 for PDO 0xffff8d8cc12dd060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000002EB800000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131eb20 for PDO 0xffff8d8cc12dd470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000002EEA00000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131f010 for PDO 0xffff8d8cc12dd880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000002F1C00000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131f3c0 for PDO 0xffff8d8cc12de060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000002F2000000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131f770 for PDO 0xffff8d8cc12de470
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#00000002F5400000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc131fb20 for PDO 0xffff8d8cc12de880
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000935400000"
+      ServiceName is "volume"
+      TargetDeviceNotify List - f 0xffffd00b2c645490  b 0xffffd00b35aea290
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc1320010 for PDO 0xffff8d8cc12df060
+      InstancePath is "STORAGE\Volume\{417d02c6-f004-11ee-9a3d-806e6f6e6963}#0000000955400000"
+      ServiceName is "volume"
+      TargetDeviceNotify List - f 0xffffd00b2c645b90  b 0xffffd00b35aeba90
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc13203c0 for PDO 0xffff8d8cc12e0060
+      InstancePath is "STORAGE\Volume\{417d02c8-f004-11ee-9a3d-806e6f6e6963}#0000000000006000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+    DevNode 0xffff8d8cc1320770 for PDO 0xffff8d8cc12e0470
+      InstancePath is "STORAGE\Volume\{417d02c8-f004-11ee-9a3d-806e6f6e6963}#0000000000486000"
+      ServiceName is "volume"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+  DevNode 0xffff8d8cb4aa0770 for PDO 0xffff8d8cb48e3df0
+    InstancePath is "ROOT\BasicDisplay\0000"
+    ServiceName is "BasicDisplay"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa0b20 for PDO 0xffff8d8cb4a9ddf0
+    InstancePath is "ROOT\VID\0000"
+    ServiceName is "Vid"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa1010 for PDO 0xffff8d8cb4a9edf0
+    InstancePath is "ROOT\CompositeBus\0000"
+    ServiceName is "CompositeBus"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa1600 for PDO 0xffff8d8cb4aa1410
+    InstancePath is "ROOT\vdrvroot\0000"
+    ServiceName is "vdrvroot"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa1bf0 for PDO 0xffff8d8cb4aa1a00
+    InstancePath is "ROOT\spaceport\0000"
+    ServiceName is "spaceport"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa2250 for PDO 0xffff8d8cb4aa2060
+    InstancePath is "ROOT\KDNIC\0000"
+    ServiceName is "kdnic"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa2840 for PDO 0xffff8d8cb4aa2650
+    InstancePath is "ROOT\UMBUS\0000"
+    ServiceName is "umbus"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa3010 for PDO 0xffff8d8cb4aa2c40
+    InstancePath is "ROOT\CAD\0000"
+    ServiceName is "CAD"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa3600 for PDO 0xffff8d8cb4aa3410
+    InstancePath is "ROOT\ARM64_HAL\0000"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+    DevNode 0xffff8d8cb9aafb50 for PDO 0xffff8d8cb48e7c30
+      InstancePath is "ACPI_HAL\PNP0C08\0"
+      ServiceName is "ACPI"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bc2b30 for PDO 0xffff8d8cb9bbc0a0
+        InstancePath is "ACPI\QCOM0AD2\0"
+        State = DeviceNodeInitialized (0x304)
+        Previous State = DeviceNodeUninitialized (0x301)
+      DevNode 0xffff8d8cb9bb2010 for PDO 0xffff8d8cb9bbc2d0
+        InstancePath is "ACPI\QCOM24A5\0"
+        ServiceName is "storufs"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0490  b 0xffffd00b2c5e0490
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc11c6960 for PDO 0xffff8d8cc1161050
+          InstancePath is "SCSI\Disk&Ven_SAMSUNG&Prod_KM2L9001CM-B518\3&f4f72e8&0&000000"
+          ServiceName is "disk"
+          TargetDeviceNotify List - f 0xffffd00b35aecb90  b 0xffffd00b35aecb90
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc1165010 for PDO 0xffff8d8cc1163050
+          InstancePath is "SCSI\Disk&Ven_SAMSUNG&Prod_KM2L9001CM-B518\3&f4f72e8&0&000001"
+          ServiceName is "disk"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc11653c0 for PDO 0xffff8d8cc11b2050
+          InstancePath is "SCSI\Disk&Ven_SAMSUNG&Prod_KM2L9001CM-B518\3&f4f72e8&0&000002"
+          ServiceName is "disk"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc1165770 for PDO 0xffff8d8cc11b4050
+          InstancePath is "SCSI\Disk&Ven_SAMSUNG&Prod_KM2L9001CM-B518\3&f4f72e8&0&000003"
+          ServiceName is "disk"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc1165b20 for PDO 0xffff8d8cc11b6050
+          InstancePath is "SCSI\Disk&Ven_SAMSUNG&Prod_KM2L9001CM-B518\3&f4f72e8&0&000004"
+          ServiceName is "disk"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc11c0010 for PDO 0xffff8d8cc11b8050
+          InstancePath is "SCSI\Disk&Ven_SAMSUNG&Prod_KM2L9001CM-B518\3&f4f72e8&0&000005"
+          ServiceName is "disk"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb23c0 for PDO 0xffff8d8cb9bbc500
+        InstancePath is "ACPI\QCOM2466\1"
+        ServiceName is "sdbus"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb2770 for PDO 0xffff8d8cb9bbc730
+        InstancePath is "ACPI\QCOM0427\0"
+        ServiceName is "qcABD"
+        TargetDeviceNotify List - f 0xffffd00b2c8f0710  b 0xffffd00b38520d90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb2b20 for PDO 0xffff8d8cb9bbc960
+        InstancePath is "ACPI\QCOM0A2B\2&daba3ff&0"
+        ServiceName is "qcpmic"
+        TargetDeviceNotify List - f 0xffffd00b2c5e2590  b 0xffffd00b35af1010
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb3010 for PDO 0xffff8d8cb9bbcb90
+        InstancePath is "ACPI\QCOM0A2D\1"
+        ServiceName is "qcpmgpio"
+        TargetDeviceNotify List - f 0xffffd00b2c8efe10  b 0xffffd00b2c8efe10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb33c0 for PDO 0xffff8d8cb9bab0a0
+        InstancePath is "ACPI\QCOM0A2C\2&daba3ff&0"
+        ServiceName is "qcpmicapps"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb3770 for PDO 0xffff8d8cb9bab2d0
+        InstancePath is "ACPI\ACPI000E\2&daba3ff&0"
+        ServiceName is "acpitime"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb3b20 for PDO 0xffff8d8cb9bab500
+        InstancePath is "ACPI\QCOM0A8E\2&daba3ff&0"
+        ServiceName is "qcpmicglink"
+        TargetDeviceNotify List - f 0xffffd00b33bf1490  b 0xffffd00b33bf1490
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb4010 for PDO 0xffff8d8cb9bab730
+        InstancePath is "ACPI\QCOM0A17\2&daba3ff&0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e1090  b 0xffffd00b2c5e1090
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cb9c2eba0 for PDO 0xffff8d8cb9daabf0
+          InstancePath is "SWD\DRIVERENUM\{21e3e289-3e58-469d-b9df-75549cd11f59}#PPM_SoftwareComponent&3&1e33bf5b&0"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb43c0 for PDO 0xffff8d8cb9bab960
+        InstancePath is "ACPI\QCOM0A0A\1"
+        ServiceName is "qcbam"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb4770 for PDO 0xffff8d8cb9babb90
+        InstancePath is "ACPI\QCOM0A0A\5"
+        ServiceName is "qcbam"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb4b20 for PDO 0xffff8d8cb9bac060
+        InstancePath is "ACPI\QCOM0A0A\e"
+        ServiceName is "qcbam"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb5010 for PDO 0xffff8d8cb9bac290
+        InstancePath is "ACPI\QCOM0A0A\f"
+        ServiceName is "qcbam"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb53c0 for PDO 0xffff8d8cb9bac4c0
+        InstancePath is "ACPI\QCOM0A10\2"
+        ServiceName is "qci2c"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb5770 for PDO 0xffff8d8cb9bac6f0
+        InstancePath is "ACPI\QCOM0A10\4"
+        ServiceName is "qci2c"
+        TargetDeviceNotify List - f 0xffffd00b33bf2890  b 0xffffd00b33bf3090
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb5b20 for PDO 0xffff8d8cb9bac920
+        InstancePath is "ACPI\QCOM0A16\6"
+        ServiceName is "qcuart"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb6010 for PDO 0xffff8d8cb9bacb50
+        InstancePath is "ACPI\QCOM0A16\8"
+        ServiceName is "qcuart"
+        TargetDeviceNotify List - f 0xffffd00b33bf0590  b 0xffffd00b35af1410
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb63c0 for PDO 0xffff8d8cb9bb1060
+        InstancePath is "ACPI\QCOM0A10\9"
+        ServiceName is "qci2c"
+        TargetDeviceNotify List - f 0xffffd00b33bf9790  b 0xffffd00b33bf1f10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb6770 for PDO 0xffff8d8cb9bb1290
+        InstancePath is "ACPI\QCOM0A10\a"
+        ServiceName is "qci2c"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb6b20 for PDO 0xffff8d8cb9bb14c0
+        InstancePath is "ACPI\QCOM0A10\b"
+        ServiceName is "qci2c"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb7010 for PDO 0xffff8d8cb9bb16f0
+        InstancePath is "ACPI\QCOM0A10\e"
+        ServiceName is "qci2c"
+        TargetDeviceNotify List - f 0xffffd00b33bf5410  b 0xffffd00b33bf1310
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb73c0 for PDO 0xffff8d8cb9bb1920
+        InstancePath is "ACPI\QCOM06E1\2&daba3ff&0"
+        ServiceName is "QCRPEN"
+        TargetDeviceNotify List - f 0xffffd00b35aeea10  b 0xffffd00b2c8f0c90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb7770 for PDO 0xffff8d8cb9bb1b50
+        InstancePath is "ACPI\QCOM06E0\2&daba3ff&0"
+        ServiceName is "qcPILC"
+        TargetDeviceNotify List - f 0xffffd00b2c8f3890  b 0xffffd00b35b59c90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb7b20 for PDO 0xffff8d8cb9bb0060
+        InstancePath is "ACPI\QCOM0A2F\2&daba3ff&0"
+        ServiceName is "QCCDI"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb8010 for PDO 0xffff8d8cb9bb0290
+        InstancePath is "ACPI\QCOM0A1B\2&daba3ff&0"
+        ServiceName is "qcsubsys"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb83c0 for PDO 0xffff8d8cb9bb04c0
+        InstancePath is "ACPI\QCOM0A1C\2&daba3ff&0"
+        ServiceName is "qcsubsys"
+        TargetDeviceNotify List - f 0xffffd00b35b59a10  b 0xffffd00b35b59a10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb8770 for PDO 0xffff8d8cb9bb06f0
+        InstancePath is "ACPI\QCOM0A1E\2&daba3ff&0"
+        ServiceName is "qcsubsys"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb8b20 for PDO 0xffff8d8cb9bb0920
+        InstancePath is "ACPI\QCOM0A20\2&daba3ff&0"
+        ServiceName is "qcsubsys"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb9010 for PDO 0xffff8d8cb9bb0b50
+        InstancePath is "ACPI\QCOM06DF\2&daba3ff&0"
+        ServiceName is "qcpdsr"
+        TargetDeviceNotify List - f 0xffffd00b35b66b10  b 0xffffd00b35b5a990
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb93c0 for PDO 0xffff8d8cb9bae060
+        InstancePath is "ACPI\QCOM0AB0\2&daba3ff&0"
+        ServiceName is "qcsubsys"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb9770 for PDO 0xffff8d8cb9bae290
+        InstancePath is "ACPI\QCOM0AE2\2&daba3ff&0"
+        ServiceName is "qcsubsys"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bb9b20 for PDO 0xffff8d8cb9bae4c0
+        InstancePath is "ACPI\QCOM0AD5\2&daba3ff&0"
+        ServiceName is "qcSubsysThermalMgr"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bba010 for PDO 0xffff8d8cb9bae6f0
+        InstancePath is "ACPI\QCOM0AC3\2&daba3ff&0"
+        ServiceName is "qcSubsysThermalMgr"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bba3c0 for PDO 0xffff8d8cb9bae920
+        InstancePath is "ACPI\QCOM06E5\2&daba3ff&0"
+        ServiceName is "qcSubsysThermalMgr"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9bba770 for PDO 0xffff8d8cb9baeb50
+        InstancePath is "ACPI\QCOM06DC\2&daba3ff&0"
+        ServiceName is "QcTftpKmdf"
+        TargetDeviceNotify List - f 0xffffd00b35b59c10  b 0xffffd00b35b59590
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c02050 for PDO 0xffff8d8cb9bad060
+        InstancePath is "ACPI\VEN_QCOM&DEV_0A83&SUBSYS_IDP07280&REV_0001\2&daba3ff&0"
+        ServiceName is "qcsyscache"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c02400 for PDO 0xffff8d8cb9bad290
+        InstancePath is "ACPI\VEN_QCOM&DEV_0A09&SUBSYS_IDP07280&REV_0001\0"
+        ServiceName is "qcsmmu"
+        TargetDeviceNotify List - f 0xffffd00b33bf3290  b 0xffffd00b35b63690
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c027b0 for PDO 0xffff8d8cb9bad4c0
+        InstancePath is "ACPI\VEN_QCOM&DEV_0A09&SUBSYS_IDP07280&REV_0001\1"
+        ServiceName is "qcsmmu"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c02b60 for PDO 0xffff8d8cb9bad6f0
+        InstancePath is "ACPI\QCOM068F\0"
+        ServiceName is "qciommu"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c03010 for PDO 0xffff8d8cb9bad920
+        InstancePath is "ACPI\QCOM068F\1"
+        ServiceName is "qciommu"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c033c0 for PDO 0xffff8d8cb9badb50
+        InstancePath is "ACPI\VEN_QCOM&DEV_0A36&SUBSYS_IDP07280&REV_0112\0"
+        ServiceName is "BasicDisplay"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c03770 for PDO 0xffff8d8cb9baf060
+        InstancePath is "ACPI\QCOM04DD\0"
+        ServiceName is "qcscm"
+        TargetDeviceNotify List - f 0xffffd00b33bf5e10  b 0xffffd00b33bf5e10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c03b20 for PDO 0xffff8d8cb9baf290
+        InstancePath is "ACPI\QCOM0AE3\0"
+        ServiceName is "qcsecapp"
+        TargetDeviceNotify List - f 0xffffd00b33bf6b90  b 0xffffd00b33bf6b90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c04010 for PDO 0xffff8d8cb9baf4c0
+        InstancePath is "ACPI\QCOM04DE\0"
+        ServiceName is "QcTrEE"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122cb00 for PDO 0xffff8d8cc121f910
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{03b82fc5-2052-44d6-9462-f22c72499337}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122d010 for PDO 0xffff8d8cc1220b50
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{16a1ab50-7413-4875-893d-2e5aa0b79888}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          TargetDeviceNotify List - f 0xffffd00b2c8f1210  b 0xffffd00b2c8f1210
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122d3c0 for PDO 0xffff8d8cc12227f0
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{699aa2f1-a42e-40df-babe-3aaad2bb6a47}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122d770 for PDO 0xffff8d8cc1222d40
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{ae865c08-4a07-404d-be51-d9a0465e23e5}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          TargetDeviceNotify List - f 0xffffd00b2c8efe90  b 0xffffd00b35b64990
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122db20 for PDO 0xffff8d8cc1224b50
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{c28f7046-f72e-4f23-b061-e50421c5404c}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122e010 for PDO 0xffff8d8cc1224db0
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{da4b2995-8a01-4440-8b45-e1c026b16695}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122e3c0 for PDO 0xffff8d8cc1227060
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{eb3c7242-1b1a-4d51-ab55-f268f018f860}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          TargetDeviceNotify List - f 0xffffd00b2c8f0090  b 0xffffd00b2c8f5990
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122e770 for PDO 0xffff8d8cc1227910
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{2a51aa84-2dff-468c-9629-b50103b969d9}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc122eb20 for PDO 0xffff8d8cc1228b50
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{72f6ef56-cf28-4d19-a027-1c3ec5e7df4b}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc1236050 for PDO 0xffff8d8cc1228db0
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{742e7313-2543-4eb8-bbeb-c5b75945063c}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          TargetDeviceNotify List - f 0xffffd00b35aed290  b 0xffffd00b35aed290
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc1236400 for PDO 0xffff8d8cc122b7f0
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{d08cbe90-96ea-4031-9ebd-da11fc8a8319}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc12367b0 for PDO 0xffff8d8cc122bd40
+          InstancePath is "{4E815EE1-20F8-41EF-8CFF-3C283F02D722}\{f5aea618-0649-49f4-81ef-f2e0f9eaffcc}\3&1e2fd8a2&0"
+          ServiceName is "WindowsTrustedRTProxy"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c043c0 for PDO 0xffff8d8cb9baf6f0
+        InstancePath is "ACPI\QCOM0A0B\1"
+        ServiceName is "qcspmi"
+        TargetDeviceNotify List - f 0xffffd00b2c642d90  b 0xffffd00b35af1810
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c04770 for PDO 0xffff8d8cb9baf920
+        InstancePath is "ACPI\QCOM0A0C\0"
+        ServiceName is "qcgpio"
+        TargetDeviceNotify List - f 0xffffd00b2c5e1290  b 0xffffd00b35af0e90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c04b20 for PDO 0xffff8d8cb9bafb50
+        InstancePath is "ACPI\QCOM06C2\0"
+        ServiceName is "qcipcc"
+        TargetDeviceNotify List - f 0xffffd00b2c644f90  b 0xffffd00b33bfbe90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c05010 for PDO 0xffff8d8cb9bc9060
+        InstancePath is "ACPI\QCOM0A96\0"
+        ServiceName is "qcppx"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0e90  b 0xffffd00b2c5e0e90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c053c0 for PDO 0xffff8d8cb9bc9290
+        InstancePath is "ACPI\QCOM0A0D\2&daba3ff&0"
+        ServiceName is "QCIPC_ROUTER"
+        TargetDeviceNotify List - f 0xffffd00b33bf2090  b 0xffffd00b3a7d2e90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c05770 for PDO 0xffff8d8cb9bc94c0
+        InstancePath is "ACPI\QCOM0A84\0"
+        ServiceName is "qcGLINK"
+        TargetDeviceNotify List - f 0xffffd00b35aed810  b 0xffffd00b35b59190
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c05b20 for PDO 0xffff8d8cb9bc96f0
+        InstancePath is "ACPI\QCOM0A5C\2&daba3ff&0"
+        ServiceName is "qcadsprpc"
+        TargetDeviceNotify List - f 0xffffd00b35b66c90  b 0xffffd00b35b59110
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c06010 for PDO 0xffff8d8cb9bc9920
+        InstancePath is "ACPI\QCOM0A82\2&daba3ff&0"
+        ServiceName is "qcadsprpcd"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c063c0 for PDO 0xffff8d8cb9bc9b50
+        InstancePath is "ACPI\QCOM0A15\2&daba3ff&0"
+        ServiceName is "QCREMOTEFS"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c06770 for PDO 0xffff8d8cb9bc9d80
+        InstancePath is "ACPI\QCOM0A6A\0"
+        ServiceName is "qcipa"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeStarted (0x30a)
+      DevNode 0xffff8d8cb9c06b20 for PDO 0xffff8d8cb9bca060
+        InstancePath is "ACPI\QCOM0A13\2&daba3ff&0"
+        ServiceName is "QCDIAGROUTER"
+        TargetDeviceNotify List - f 0xffffd00b33bf4b90  b 0xffffd00b35b5af10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c07010 for PDO 0xffff8d8cb9bca290
+        InstancePath is "ACPI\ACPI0010\100000"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cb9c3f5f0 for PDO 0xffff8d8cb9c3f410
+          InstancePath is "ACPI\ACPI0010\10"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c41010 for PDO 0xffff8d8cb9c3f9f0
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\0"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c413c0 for PDO 0xffff8d8cb9c3fc20
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\1"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c41770 for PDO 0xffff8d8cb9c40060
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\2"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c41b20 for PDO 0xffff8d8cb9c40290
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\3"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c42010 for PDO 0xffff8d8cb9c404c0
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\4"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c423c0 for PDO 0xffff8d8cb9c406f0
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\5"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c42770 for PDO 0xffff8d8cb9c40920
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\6"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cb9c42b20 for PDO 0xffff8d8cb9c40b50
+            InstancePath is "ACPI\Qualcomm_Technologies_Inc_-_ARMv8_(64-bit)_Family_8_Model_D05_Revision_200\7"
+            ServiceName is "FxPPM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c073c0 for PDO 0xffff8d8cb9bca4c0
+        InstancePath is "ACPI\QCOM0A12\2&daba3ff&0"
+        ServiceName is "qcDIAGCSI"
+        TargetDeviceNotify List - f 0xffffd00b33bf4790  b 0xffffd00b33bf4790
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c07770 for PDO 0xffff8d8cb9bca6f0
+        InstancePath is "ACPI\QCOM0A6C\0"
+        ServiceName is "WUDFRd"
+        State = DeviceNodeInitialized (0x304)
+        Previous State = DeviceNodeUninitialized (0x301)
+        Problem = CM_PROB_FAILED_DRIVER_ENTRY
+        Problem Status = 0xc0000034
+      DevNode 0xffff8d8cb9c07b20 for PDO 0xffff8d8cb9bca920
+        InstancePath is "ACPI\QCOM0A88\0"
+        ServiceName is "qcGPI"
+        TargetDeviceNotify List - f 0xffffd00b35aeeb90  b 0xffffd00b35aeeb90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c08010 for PDO 0xffff8d8cb9bcab50
+        InstancePath is "ACPI\QCOM0A88\1"
+        ServiceName is "qcGPI"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c083c0 for PDO 0xffff8d8cb9bcad80
+        InstancePath is "ACPI\QCOM0A79\0"
+        ServiceName is "QCQWPP"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c08770 for PDO 0xffff8d8cb9bcb060
+        InstancePath is "ACPI\QCOM06DD\2&daba3ff&0"
+        ServiceName is "QcSOCPartition"
+        TargetDeviceNotify List - f 0xffffd00b33bfcd90  b 0xffffd00b35b63b10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c08b20 for PDO 0xffff8d8cb9bcb290
+        InstancePath is "ACPI\QCOM0A56\0"
+        State = DeviceNodeInitialized (0x304)
+        Previous State = DeviceNodeUninitialized (0x301)
+        Problem = CM_PROB_FAILED_INSTALL
+        Problem Status = 0xc0000490
+      DevNode 0xffff8d8cb9c09010 for PDO 0xffff8d8cb9bcb4c0
+        InstancePath is "ACPI\QCOM06DE\2&daba3ff&0"
+        ServiceName is "QCDiagBridge"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c093c0 for PDO 0xffff8d8cb9bcb6f0
+        InstancePath is "ACPI\QCOM0A95\2&daba3ff&0"
+        ServiceName is "RMNBRG"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c09770 for PDO 0xffff8d8cb9bcb920
+        InstancePath is "ACPI\QCOM0A07\2&daba3ff&0"
+        ServiceName is "MBRG"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c09b20 for PDO 0xffff8d8cb9bcbb50
+        InstancePath is "ACPI\QCOM0A08\2&daba3ff&0"
+        ServiceName is "RemoteAt"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0a010 for PDO 0xffff8d8cb9bcbd80
+        InstancePath is "ACPI\QCOM0A70\2&daba3ff&0"
+        ServiceName is "DPLBRG"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0a3c0 for PDO 0xffff8d8cb9bc4060
+        InstancePath is "ACPI\QCOM0AA2\2&daba3ff&0"
+        ServiceName is "CCIDBridge"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0a770 for PDO 0xffff8d8cb9bc4290
+        InstancePath is "ACPI\QCOM06DB\0"
+        ServiceName is "WUDFRd"
+        State = DeviceNodeInitialized (0x304)
+        Previous State = DeviceNodeUninitialized (0x301)
+        Problem = CM_PROB_FAILED_DRIVER_ENTRY
+        Problem Status = 0xc0000034
+      DevNode 0xffff8d8cb9c0ab20 for PDO 0xffff8d8cb9bc44c0
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0b010 for PDO 0xffff8d8cb9bc46f0
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0b3c0 for PDO 0xffff8d8cb9bc4920
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0b770 for PDO 0xffff8d8cb9bc4b50
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0bb20 for PDO 0xffff8d8cb9bc4d80
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0c010 for PDO 0xffff8d8cb9bc5060
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0c3c0 for PDO 0xffff8d8cb9bc5290
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0c770 for PDO 0xffff8d8cb9bc54c0
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0cb20 for PDO 0xffff8d8cb9bc56f0
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0d010 for PDO 0xffff8d8cb9bc5920
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0d3c0 for PDO 0xffff8d8cb9bc5b50
+        InstancePath is "ACPI\QCOM0A93\2&daba3ff&0"
+        ServiceName is "WUDFRd"
+        State = DeviceNodeInitialized (0x304)
+        Previous State = DeviceNodeUninitialized (0x301)
+        Problem = CM_PROB_FAILED_DRIVER_ENTRY
+        Problem Status = 0xc0000034
+      DevNode 0xffff8d8cb9c0d770 for PDO 0xffff8d8cb9bc5d80
+        InstancePath is "ACPI\SM5714F\1"
+        ServiceName is "SM5714Battery"
+        TargetDeviceNotify List - f 0xffffd00b33bf4690  b 0xffffd00b33bf3110
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0db20 for PDO 0xffff8d8cb9bc6060
+        InstancePath is "ACPI\SM5714P\1"
+        ServiceName is "SM5714Pmic"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0e010 for PDO 0xffff8d8cb9bc6290
+        InstancePath is "ACPI\SECHWN\1"
+        ServiceName is "SamsungHaptics"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0e3c0 for PDO 0xffff8d8cb9bc64c0
+        InstancePath is "ACPI\646YD01\0"
+        ServiceName is "monitor"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0e770 for PDO 0xffff8d8cb9bc66f0
+        InstancePath is "ACPI\QCOM1120\0"
+        ServiceName is "hwnled"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0eb20 for PDO 0xffff8d8cb9bc6920
+        InstancePath is "ACPI\QCOM1121\1"
+        ServiceName is "qcbattmgr"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0f010 for PDO 0xffff8d8cb9bc6b50
+        InstancePath is "ACPI\QCOM1122\2"
+        ServiceName is "qcfgbcl"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0f3c0 for PDO 0xffff8d8cb9bc6d80
+        InstancePath is "ACPI\QCOM0A8B\0"
+        ServiceName is "UrsSynopsys"
+        State = DeviceNodeRemoved (0x314)
+        Previous State = DeviceNodeInitialized (0x304)
+        Problem = CM_PROB_USED_BY_DEBUGGER
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c0f770 for PDO 0xffff8d8cb9bc7060
+        InstancePath is "ACPI\QCOM0AA4\2&daba3ff&0"
+        ServiceName is "qcusbcucsi"
+        TargetDeviceNotify List - f 0xffffd00b33bed210  b 0xffffd00b33bed210
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c0fb20 for PDO 0xffff8d8cb9bc8060
+        InstancePath is "ACPI\ACPI000C\2&daba3ff&0"
+        ServiceName is "acpipagr"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c10010 for PDO 0xffff8d8cb9bc8290
+        InstancePath is "ACPI\QCOM0A58\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0b90  b 0xffffd00b2c5e0b90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c103c0 for PDO 0xffff8d8cb9bc84c0
+        InstancePath is "ACPI\QCOM0A58\1"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0b10  b 0xffffd00b2c5e0b10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c10770 for PDO 0xffff8d8cb9bc7290
+        InstancePath is "ACPI\QCOM0A59\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0390  b 0xffffd00b2c5e0390
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c10b20 for PDO 0xffff8d8cb9bc74c0
+        InstancePath is "ACPI\QCOM0A59\1"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0a10  b 0xffffd00b2c5e0a10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c11010 for PDO 0xffff8d8cb9bc76f0
+        InstancePath is "ACPI\QCOM0AD4\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5dfa10  b 0xffffd00b2c5dfa10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c113c0 for PDO 0xffff8d8cb9bc7920
+        InstancePath is "ACPI\QCOM0AD4\1"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5df390  b 0xffffd00b2c5df390
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c11770 for PDO 0xffff8d8cb9bc7b50
+        InstancePath is "ACPI\QCOM0A91\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0790  b 0xffffd00b2c5e0790
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c11b20 for PDO 0xffff8d8cb9bc7d80
+        InstancePath is "ACPI\QCOM0A51\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0e10  b 0xffffd00b2c5e0e10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c35050 for PDO 0xffff8d8cb9bbd060
+        InstancePath is "ACPI\QCOM0A4C\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5df090  b 0xffffd00b2c5df090
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c35400 for PDO 0xffff8d8cb9bbd290
+        InstancePath is "ACPI\QCOM0A92\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5dfc10  b 0xffffd00b2c5dfc10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c357b0 for PDO 0xffff8d8cb9bbd4c0
+        InstancePath is "ACPI\QCOM0ABF\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0a90  b 0xffffd00b2c5e0a90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c35b60 for PDO 0xffff8d8cb9bbd6f0
+        InstancePath is "ACPI\QCOM0A4B\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0810  b 0xffffd00b2c5e0810
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c36010 for PDO 0xffff8d8cb9bbd920
+        State = DeviceNodeUninitialized (0x301)
+        Previous State = Unknown State (0x0)
+        Problem = CM_PROB_WAITING_ON_DEPENDENCY
+        Problem Status = 0x00000000
+      DevNode 0xffff8d8cb9c363c0 for PDO 0xffff8d8cb9bbdb50
+        InstancePath is "ACPI\QCOM0AC8\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b33bf6f90  b 0xffffd00b33bf6f90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c36770 for PDO 0xffff8d8cb9bbdd80
+        InstancePath is "ACPI\QCOM0AC9\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b33bf5610  b 0xffffd00b33bf5610
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c36b20 for PDO 0xffff8d8cb9bbe060
+        InstancePath is "ACPI\QCOM0ACB\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b33bf6c10  b 0xffffd00b33bf6c10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c37010 for PDO 0xffff8d8cb9bbe290
+        InstancePath is "ACPI\QCOM0A5A\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b2c5e0090  b 0xffffd00b2c5e0090
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c373c0 for PDO 0xffff8d8cb9bbe4c0
+        InstancePath is "ACPI\QCOM04B4\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c37770 for PDO 0xffff8d8cb9bbe6f0
+        InstancePath is "ACPI\QCOM04B5\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c37b20 for PDO 0xffff8d8cb9bbe920
+        InstancePath is "ACPI\QCOM04B6\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c38010 for PDO 0xffff8d8cb9bbeb50
+        InstancePath is "ACPI\QCOM04B7\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c383c0 for PDO 0xffff8d8cb9bbed80
+        InstancePath is "ACPI\QCOM04B8\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c38770 for PDO 0xffff8d8cb9bbf060
+        InstancePath is "ACPI\QCOM04B9\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c38b20 for PDO 0xffff8d8cb9bbf290
+        InstancePath is "ACPI\QCOM04BA\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c39010 for PDO 0xffff8d8cb9bbf4c0
+        InstancePath is "ACPI\QCOM04BB\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c393c0 for PDO 0xffff8d8cb9bbf6f0
+        InstancePath is "ACPI\QCOM04BC\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c39770 for PDO 0xffff8d8cb9bbf920
+        InstancePath is "ACPI\QCOM04BE\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c39b20 for PDO 0xffff8d8cb9bbfb50
+        InstancePath is "ACPI\QCOM04BF\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3a010 for PDO 0xffff8d8cb9bbfd80
+        InstancePath is "ACPI\QCOM06D4\2&daba3ff&0"
+        ServiceName is "qcthermalmdm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3a3c0 for PDO 0xffff8d8cb9bc0060
+        InstancePath is "ACPI\QCOM04C0\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67a10  b 0xffffd00b35b67a10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3a770 for PDO 0xffff8d8cb9bc0290
+        InstancePath is "ACPI\QCOM04C1\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67490  b 0xffffd00b35b67490
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3ab20 for PDO 0xffff8d8cb9bc04c0
+        InstancePath is "ACPI\QCOM04C2\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b68090  b 0xffffd00b35b68090
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3b010 for PDO 0xffff8d8cb9bc06f0
+        InstancePath is "ACPI\QCOM04C3\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67910  b 0xffffd00b35b67910
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3b3c0 for PDO 0xffff8d8cb9bc0920
+        InstancePath is "ACPI\QCOM04C4\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67390  b 0xffffd00b35b67390
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3b770 for PDO 0xffff8d8cb9bc0b50
+        InstancePath is "ACPI\QCOM04C5\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67d10  b 0xffffd00b35b67d10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3bb20 for PDO 0xffff8d8cb9bc0d80
+        InstancePath is "ACPI\QCOM04C6\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67990  b 0xffffd00b35b67990
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3c010 for PDO 0xffff8d8cb9bc1060
+        InstancePath is "ACPI\QCOM04C7\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67c90  b 0xffffd00b35b67c90
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3c3c0 for PDO 0xffff8d8cb9bc1290
+        InstancePath is "ACPI\QCOM04C8\0"
+        ServiceName is "qcthermalmdm"
+        TargetDeviceNotify List - f 0xffffd00b35b67410  b 0xffffd00b35b67410
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3c770 for PDO 0xffff8d8cb9bc14c0
+        InstancePath is "ACPI\QCOM0A5F\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b33bf4290  b 0xffffd00b33bf4290
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3cb20 for PDO 0xffff8d8cb9bc16f0
+        InstancePath is "ACPI\QCOM0A61\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b33bf5810  b 0xffffd00b33bf5810
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3d010 for PDO 0xffff8d8cb9bc1920
+        InstancePath is "ACPI\QCOM0A63\0"
+        ServiceName is "qcpep"
+        TargetDeviceNotify List - f 0xffffd00b33bf6a10  b 0xffffd00b33bf6a10
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3d3c0 for PDO 0xffff8d8cb9bc1b50
+        InstancePath is "ACPI\SYNA3908\2&daba3ff&0"
+        ServiceName is "m52tcm"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc2c199b0 for PDO 0xffff8d8cc1d8c530
+          InstancePath is "VHF\HID_DEVICE_SYSTEM_VHF\3&f158e33&0&{e37de30d-df58-505e-a9dd-53ca7de680b0}"
+          ServiceName is "mshidkmdf"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cc2b27be0 for PDO 0xffff8d8cc2b2d120
+            InstancePath is "HID\HID_DEVICE_SYSTEM_VHF\4&47168a&0&0000"
+            TargetDeviceNotify List - f 0xffffd00b36b3d490  b 0xffffd00b36b3d490
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3d770 for PDO 0xffff8d8cb9bc1d80
+        InstancePath is "ACPI\ACPI0011\0"
+        ServiceName is "hidinterrupt"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc2942ba0 for PDO 0xffff8d8cc2942060
+          InstancePath is "HID\ACPI0011\3&1f273c3d&0&0000"
+          ServiceName is "buttonconverter"
+          TargetDeviceNotify List - f 0xffffd00b33bf5a90  b 0xffffd00b36b3d790
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cc1f88050 for PDO 0xffff8d8cc1d70d40
+            InstancePath is "ButtonConverter\ConvertedDevice\4&18057223&0&0"
+            ServiceName is "mshidkmdf"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+            DevNode 0xffff8d8cc2b2fc40 for PDO 0xffff8d8cc2b34060
+              InstancePath is "HID\ConvertedDevice&Col01\5&1e52e2e1&0&0000"
+              ServiceName is "kbdhid"
+              TargetDeviceNotify List - f 0xffffd00b35aee710  b 0xffffd00b35aee710
+              State = DeviceNodeStarted (0x30a)
+              Previous State = DeviceNodeEnumerateCompletion (0x30f)
+            DevNode 0xffff8d8cc2b34ba0 for PDO 0xffff8d8cc2b35060
+              InstancePath is "HID\ConvertedDevice&Col02\5&1e52e2e1&0&0001"
+              TargetDeviceNotify List - f 0xffffd00b36b3bc10  b 0xffffd00b36b3bc10
+              State = DeviceNodeStarted (0x30a)
+              Previous State = DeviceNodeEnumerateCompletion (0x30f)
+            DevNode 0xffff8d8cc2b35ba0 for PDO 0xffff8d8cc2b36060
+              InstancePath is "HID\ConvertedDevice&Col03\5&1e52e2e1&0&0002"
+              TargetDeviceNotify List - f 0xffffd00b35b68c90  b 0xffffd00b36b3e390
+              State = DeviceNodeStarted (0x30a)
+              Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3db20 for PDO 0xffff8d8cb9bc2060
+        InstancePath is "ACPI\QCOM0AF8\2&daba3ff&0"
+        ServiceName is "QCrevrmnet"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3e010 for PDO 0xffff8d8cb9bc3060
+        InstancePath is "ACPI\QCOM0AFF\2&daba3ff&0"
+        ServiceName is "qcdatabus"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc28f1860 for PDO 0xffff8d8cc2410780
+          InstancePath is "DBUS\QCOM0AF0\3&f8e9ea6&0&01"
+          ServiceName is "linklocal"
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3e3c0 for PDO 0xffff8d8cb9bc3290
+        InstancePath is "ACPI\QCOM0AD6\2&daba3ff&0"
+        ServiceName is "WUDFRd"
+        State = DeviceNodeInitialized (0x304)
+        Previous State = DeviceNodeUninitialized (0x301)
+        Problem = CM_PROB_FAILED_DRIVER_ENTRY
+        Problem Status = 0xc0000034
+      DevNode 0xffff8d8cb9c3e770 for PDO 0xffff8d8cb9bc34c0
+        InstancePath is "ACPI\QCOM0AE1\2&daba3ff&0"
+        ServiceName is "WUDFRD"
+        State = DeviceNodeInitialized (0x304)
+        Previous State = DeviceNodeUninitialized (0x301)
+        Problem = CM_PROB_FAILED_DRIVER_ENTRY
+        Problem Status = 0xc0000034
+      DevNode 0xffff8d8cb9c3eb20 for PDO 0xffff8d8cb9bc2290
+        InstancePath is "ACPI\QCOM0A6B\2&daba3ff&0"
+        ServiceName is "QcBluetooth"
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+        DevNode 0xffff8d8cc1535510 for PDO 0xffff8d8cc2a0dd80
+          InstancePath is "QCA_SHB\UART_H4\3&3a6e25ef&0&4097"
+          ServiceName is "BthMini"
+          TargetDeviceNotify List - f 0xffffd00b35aeae10  b 0xffffd00b35aeae10
+          State = DeviceNodeStarted (0x30a)
+          Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cc2e464a0 for PDO 0xffff8d8cc2e4d4b0
+            InstancePath is "BTH\MS_RFCOMM\4&2579ef73&0&0"
+            ServiceName is "RFCOMM"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cc2e46850 for PDO 0xffff8d8cc2e4ada0
+            InstancePath is "BTH\MS_BTHBRB\4&2579ef73&0&1"
+            ServiceName is "BthEnum"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cc2e46c00 for PDO 0xffff8d8cc2e660a0
+            InstancePath is "BTH\MS_BTHPAN\4&2579ef73&0&2"
+            ServiceName is "BthPan"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+          DevNode 0xffff8d8cc2ebf050 for PDO 0xffff8d8cc2e5fc80
+            InstancePath is "BTH\MS_BTHLE\4&2579ef73&0&3"
+            ServiceName is "BthLEEnum"
+            State = DeviceNodeStarted (0x30a)
+            Previous State = DeviceNodeEnumerateCompletion (0x30f)
+      DevNode 0xffff8d8cb9c3f010 for PDO 0xffff8d8cb9bc24c0
+        InstancePath is "ACPI\QCOM0A11\0"
+        ServiceName is "qcADC"
+        TargetDeviceNotify List - f 0xffffd00b33bf2210  b 0xffffd00b33bf2210
+        State = DeviceNodeStarted (0x30a)
+        Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa3bf0 for PDO 0xffff8d8cb4aa3a00
+    InstancePath is "ROOT\BasicRender\0000"
+    ServiceName is "BasicRender"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa4250 for PDO 0xffff8d8cb4aa4060
+    InstancePath is "ROOT\PlutonQc\0000"
+    ServiceName is "PlutonQc"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa4840 for PDO 0xffff8d8cb4aa4650
+    InstancePath is "ROOT\NdisVirtualBus\0000"
+    ServiceName is "NdisVirtualBus"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa5010 for PDO 0xffff8d8cb4aa4c40
+    InstancePath is "ROOT\CellUserModeInterconnect\0000"
+    ServiceName is "CellUserModeInterconnect"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa5600 for PDO 0xffff8d8cb4aa5410
+    InstancePath is "ROOT\mssmbios\0000"
+    ServiceName is "mssmbios"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa5bf0 for PDO 0xffff8d8cb4aa5a00
+    InstancePath is "ROOT\SYSTEM\0000"
+    ServiceName is "swenum"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb4aa6250 for PDO 0xffff8d8cb4aa6060
+    InstancePath is "ROOT\RDPBUS\0000"
+    ServiceName is "rdpbus"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff8d8cb46bfba0 for PDO 0xffff8d8cb4b2de00
+    InstancePath is "SWD\COMPUTER\MFG_Samsung&FAM_SM_KODIAK&PROD_IDP&SKU_SM-M526B"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+    DevNode 0xffff8d8cb9abc760 for PDO 0xffff8d8cb4abce20
+      InstancePath is "SWD\DRIVERENUM\{96bedf2c-18cb-4a15-b821-5e95ed0fea61}#VocaEffectPack&1&d466c78&0"
+      State = DeviceNodeStarted (0x30a)
+      Previous State = DeviceNodeStartPostWork (0x309)
+0: kd> .logclose
+.logclose
+Closing open log file <рабочий стол>\kd-01dec\touch-03dec\m52-wifi2.txt

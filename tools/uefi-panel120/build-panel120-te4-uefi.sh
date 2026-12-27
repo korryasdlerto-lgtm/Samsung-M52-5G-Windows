@@ -1,0 +1,28 @@
+#!/bin/sh
+# M52 test UEFI: 20261210-sd-otg with the stock fhd120 panel init in the DSDT and a 4-line tear check start window (make-dsdt-120.py, make-dsdt-te4.py). The rest is the same build:
+# M52 release UEFI 10.12.2026 = the 09.12 build + SdccDxe (M52 module + A52s patch) + SM5714 MUIC in the DSDT. Needs the OTG driver first!
+# 09.12 build = gpupanel2 + MPSS_EFS at 0x9C900000 + hypervisor answer in ACPI "M52E" + panel XML v3 (120 Hz).
+# All tree files are restored on exit.
+P=${M52_ROOT:?set M52_ROOT to the project folder}; cd "$P" || exit 1
+G=Win11/uefi-modem-20261209; N=Win11/uefi-sd-otg-20261210; Q=Win11/uefi-panel120-te4-20261210; OUT="$P/images/uefi-m52xq-20261210-panel120-te4-release.img"; LOG=logs/build-panel120-te4-20261210.log
+[ ! -e "$OUT" ] || { echo "exists: $OUT"; exit 1; }
+D=mu_aloha_platforms/Platforms/KodiakPkg/Device/samsung-m52xq; R=mu_aloha_platforms/Silicon/QC/Sm7325/QcomPkg/Library/RFSProtectionLib
+F1=$D/DXE.inc; F2=mu_aloha_platforms/Platforms/AndromedaPkg/Andromeda.dsc.inc; F3=$D/ACPI/DSDT.aml
+F4=$D/Library/PlatformMemoryMapLib/PlatformMemoryMapLib.c; F5=$R/RFSProtectionLib.c; F6=$R/RFSProtectionLib.inf
+F7=$D/APRIORI.inc; F8=$D/DXE.dsc.inc; F9=$D/Binaries/QcomPkg/Drivers/SdccDxe/SdccDxe.efi
+O=$(mktemp -d); n=0; for f in $F1 $F2 $F3 $F4 $F5 $F6 $F7 $F8 $F9; do n=$((n+1)); cp $f $O/$n || exit 1; done
+sha256sum $F1 $F2 $F3 $F4 $F5 $F6 $F7 $F8 $F9 > $O/sums
+restore() { n=0; for f in $F1 $F2 $F3 $F4 $F5 $F6 $F7 $F8 $F9; do n=$((n+1)); cp $O/$n $f; done; sha256sum -c --quiet $O/sums && echo "tree restored"; }
+trap restore EXIT
+printf '\n# M52 (temporary): reboot to recovery from Windows\nINF AndromedaPkg/Driver/M52RebootModeDxe/M52RebootModeDxe.inf\n' >> $F1
+sed -i 's#^\(\s*\)AndromedaPkg/Driver/SmBiosTableDxe/SmBiosTableDxe.inf.*$#&\n\1AndromedaPkg/Driver/M52RebootModeDxe/M52RebootModeDxe.inf#' $F2
+[ "$(grep -c M52RebootMode $F1)$(grep -c M52RebootMode $F2)" = 11 ] || { echo "reboot driver not added"; exit 1; }
+cp $F4 $O/map.c; python3 -I $G/patch-efs.py $O/map.c || exit 1; cp $O/map.c $F4
+python3 -I $G/patch_rfs_diag.py $F5 $F6 || exit 1
+cp $Q/DSDT-m52-v6-panel120-te4.aml $F3
+sed -i 's@^#\(\s*\)\(INF \)\?\(KodiakPkg/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/SdccDxe/SdccDxe.inf\)@\1\2\3@' $F1 $F7 $F8
+[ "$(cat $F1 $F7 $F8 | grep -v '^#' | grep -c SdccDxe.inf)" = 3 ] || { echo "SdccDxe not enabled"; exit 1; }
+cp $N/mod/SdccDxe.efi $F9
+M52_BUILD_BACKEND=local sh $G/build-m52xq-py312.sh "$OUT" release > $LOG 2>&1; echo rc=$?
+grep -a "PROGRESS - " $LOG | tail -1; grep -a -E ": error|error:|Error " $LOG | head -8 | cut -c1-220
+[ -e "$OUT" ] && sha256sum "$OUT" | tee "$OUT.sha256"

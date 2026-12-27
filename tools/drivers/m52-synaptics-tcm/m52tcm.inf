@@ -1,0 +1,63 @@
+; m52tcm.inf - Synaptics S3908 (TouchComm, I2C) touch driver for Samsung Galaxy M52 5G.
+; License: MIT (see repository LICENSE).
+; Install (on the phone, test-signing on):  pnputil /add-driver m52tcm.inf /install
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderString%
+DriverVer   = 12/05/2026,1.0.2.0
+CatalogFile = m52tcm.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskDesc%,,,
+
+[SourceDisksFiles]
+m52tcm.sys = 1
+
+[Manufacturer]
+%ManufacturerString% = Standard, NTARM64.10.0...22000
+
+[Standard.NTARM64.10.0...22000]
+%DeviceDesc% = M52Tcm_Install, ACPI\SYNA3908
+
+[M52Tcm_Install.NT]
+CopyFiles = M52Tcm_CopyFiles
+
+[M52Tcm_CopyFiles]
+m52tcm.sys
+
+; VHF (vhfkm.lib) sends an IOCTL to the next lower device in the stack: vhf.sys must be a lower filter,
+; otherwise VhfCreate fails with STATUS_NOT_SUPPORTED (0xC00000BB) -> CM_PROB_FAILED_ADD.
+[M52Tcm_Install.NT.HW]
+AddReg = M52Tcm_AddReg
+
+[M52Tcm_AddReg]
+HKR,,"LowerFilters",0x00010000,"vhf"
+
+[M52Tcm_Install.NT.Services]
+AddService = m52tcm, 0x00000002, M52Tcm_Service_Inst
+
+[M52Tcm_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\m52tcm.sys
+
+[M52Tcm_Install.NT.Wdf]
+KmdfService = m52tcm, M52Tcm_wdfsect
+
+[M52Tcm_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+ProviderString     = "m52xq-port"
+ManufacturerString = "Synaptics"
+DeviceDesc         = "Synaptics S3908 Touch Controller (M52)"
+ServiceDesc        = "Synaptics S3908 Touch Driver (M52)"
+DiskDesc           = "M52 Touch Installation Disk"

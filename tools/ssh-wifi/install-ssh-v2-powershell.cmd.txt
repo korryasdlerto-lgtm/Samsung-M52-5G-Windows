@@ -1,0 +1,32 @@
+@echo off
+rem m52 ssh v2 (2026-12-04): installs Win32-OpenSSH ARM64 10.4.0.0p1 (sshd) once over Wi-Fi. Started detached from install.cmd v20.
+rem Files: C:\m52tcm\ssh\OpenSSH-ARM64.zip, C:\m52tcm\ssh\authorized_keys (Linux PC public key). Log: C:\m52tcm\ssh-install.log
+rem ssh-done.flag is written only when the sshd service is RUNNING, so a failed attempt is retried on the next boot.
+if exist C:\m52tcm\ssh-done.flag exit /b 0
+set L=C:\m52tcm\ssh-install.log
+echo ==== ssh v2 %date% %time% >> %L%
+if not exist "C:\Program Files\OpenSSH\sshd.exe" powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Force C:\m52tcm\ssh\OpenSSH-ARM64.zip 'C:\Program Files'; if (Test-Path 'C:\Program Files\OpenSSH') { Remove-Item -Recurse -Force 'C:\Program Files\OpenSSH' }; Rename-Item 'C:\Program Files\OpenSSH-ARM64' 'OpenSSH'" >> %L% 2>&1
+if not exist "C:\Program Files\OpenSSH\sshd.exe" echo sshd.exe missing after unzip >> %L%
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\OpenSSH\install-sshd.ps1" >> %L% 2>&1
+echo install-sshd rc=%errorlevel% >> %L%
+if not exist C:\ProgramData\ssh mkdir C:\ProgramData\ssh
+rem key for accounts in Administrators (S-1-5-32-544: works on Russian Windows where the group is not called "Administrators")
+copy /y C:\m52tcm\ssh\authorized_keys C:\ProgramData\ssh\administrators_authorized_keys >> %L% 2>&1
+icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant *S-1-5-32-544:F /grant *S-1-5-18:F >> %L% 2>&1
+rem key also for every normal profile (if the account is not an administrator)
+for /d %%U in (C:\Users\*) do (
+  if exist "%%U\NTUSER.DAT" (
+    if not exist "%%U\.ssh" mkdir "%%U\.ssh"
+    copy /y C:\m52tcm\ssh\authorized_keys "%%U\.ssh\authorized_keys" >> %L% 2>&1
+  )
+)
+netsh advfirewall firewall delete rule name="M52-OpenSSH-22" >> %L% 2>&1
+netsh advfirewall firewall add rule name="M52-OpenSSH-22" dir=in action=allow protocol=TCP localport=22 profile=any >> %L% 2>&1
+echo firewall rc=%errorlevel% >> %L%
+sc config sshd start= auto >> %L% 2>&1
+net start sshd >> %L% 2>&1
+sc query sshd >> %L% 2>&1
+sc query sshd | find "RUNNING" >nul && echo ok> C:\m52tcm\ssh-done.flag
+if exist C:\m52tcm\ssh-done.flag (echo sshd RUNNING >> %L%) else (echo sshd NOT running, retry next boot >> %L%)
+echo ==== end %date% %time% >> %L%
+exit /b 0

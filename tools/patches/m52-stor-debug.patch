@@ -1,0 +1,56 @@
+--- a/Silicon/QC/Sm7325/QcomPkg/Library/AcpiPlatformUpdateLib/AcpiPlatformUpdateLib.c
++++ b/Silicon/QC/Sm7325/QcomPkg/Library/AcpiPlatformUpdateLib/AcpiPlatformUpdateLib.c
+@@ -68,12 +68,16 @@
+ 
+   UINT32 SmemSize = 0;
+ 
++  DEBUG((DEBUG_WARN, "[M52-STOR] begin ACPI update\n"));
++
+   //
+   // Find the ChipInfo protocol
+   //
+   Status = gBS->LocateProtocol(
+       &gEfiChipInfoProtocolGuid, NULL, (VOID *)&mBoardProtocol);
++  DEBUG((DEBUG_WARN, "[M52-STOR] Locate ChipInfo: %r\n", Status));
+   if (EFI_ERROR(Status)) {
++    DEBUG((DEBUG_ERROR, "[M52-STOR] abort before STOR: ChipInfo\n"));
+     return;
+   }
+ 
+@@ -82,7 +86,9 @@
+   //
+   Status = gBS->LocateProtocol(
+       &gEfiSMEMProtocolGuid, NULL, (VOID **)&pEfiSmemProtocol);
++  DEBUG((DEBUG_WARN, "[M52-STOR] Locate SMEM: %r\n", Status));
+   if (EFI_ERROR(Status)) {
++    DEBUG((DEBUG_ERROR, "[M52-STOR] abort before STOR: SMEM\n"));
+     return;
+   }
+ 
+@@ -91,7 +97,9 @@
+   //
+   Status = gBS->LocateProtocol(
+       &gEfiPlatformInfoProtocolGuid, NULL, (VOID **)&pEfiPlatformInfoProtocol);
++  DEBUG((DEBUG_WARN, "[M52-STOR] Locate PlatformInfo: %r\n", Status));
+   if (EFI_ERROR(Status)) {
++    DEBUG((DEBUG_ERROR, "[M52-STOR] abort before STOR: PlatformInfo\n"));
+     return;
+   }
+ 
+@@ -154,7 +162,9 @@
+   UpdateNameAslCode(SIGNATURE_32('S', 'O', 'I', 'D'), &SOID, 4);
+   UpdateNameAslCode(SIGNATURE_32('S', 'K', 'U', 'V'), &SKUV, 4);
+   UpdateNameAslCode(SIGNATURE_32('S', 'D', 'D', 'R'), &SDDR, 4);
+-  UpdateNameAslCode(SIGNATURE_32('S', 'T', 'O', 'R'), &STOR, 4);
++  DEBUG((DEBUG_WARN, "[M52-STOR] writing STOR=0x%x\n", STOR));
++  Status = UpdateNameAslCode(SIGNATURE_32('S', 'T', 'O', 'R'), &STOR, 4);
++  DEBUG((DEBUG_WARN, "[M52-STOR] UpdateName STOR: %r\n", Status));
+   UpdateNameAslCode(SIGNATURE_32('S', 'I', 'D', 'V'), &SIDV, 4);
+   UpdateNameAslCode(SIGNATURE_32('S', 'V', 'M', 'J'), &SVMJ, 2);
+   UpdateNameAslCode(SIGNATURE_32('S', 'V', 'M', 'I'), &SVMI, 2);
+@@ -182,4 +192,5 @@
+   UpdateNameAslCode(SIGNATURE_32('P', 'R', 'P', '0'), &PRP0, 4);
+   UpdateNameAslCode(SIGNATURE_32('P', 'R', 'P', '1'), &PRP1, 4);
+   UpdateNameAslCode(SIGNATURE_32('S', 'I', 'D', 'S'), &SIDS, EFICHIPINFO_MAX_ID_LENGTH);
++  DEBUG((DEBUG_WARN, "[M52-STOR] end ACPI update\n"));
+ }

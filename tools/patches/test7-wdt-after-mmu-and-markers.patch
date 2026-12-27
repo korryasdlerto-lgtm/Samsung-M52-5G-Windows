@@ -1,0 +1,134 @@
+diff --git a/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c b/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c
+index 31afc5d6..49b5f925 100644
+--- a/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c
++++ b/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c
+@@ -16,6 +16,18 @@
+ 
+ #include "InitializationUtils.h"
+ 
++/* M52XQ test6/test7: visible step marker - a white block written straight into the frame buffer the Samsung ABL leaves
++   ("Display Reserved" 0xE1000000, 1080x2400, 32 bpp), blue block k at x = 40 + 130*k, rows 1700-1900. No library needed. */
++STATIC VOID M52Mark(UINTN Step)
++{
++  volatile UINT32 *Fb = (volatile UINT32 *)(UINTN)0xE1000000;
++  for (UINTN y = 1700; y < 1900; y++) {
++    for (UINTN x = 40 + 130 * Step; x < 40 + 130 * Step + 100; x++) {
++      Fb[y * 1080 + x] = 0xFF0000FF;   /* blue in BGRA8888 (FrameBufferSerialPortLib uses FB_BGRA8888_*) */
++    }
++  }
++}
++
+ VOID InitializeSharedUartBuffers(VOID)
+ {
+ #if USE_SCREEN_FOR_SERIAL_OUTPUT == 1
+@@ -56,8 +68,10 @@ VOID UartInit(VOID)
+ 
+ VOID EarlyInitialization(VOID)
+ {
++  M52Mark(0);
+   // Initialize UART Serial
+   UartInit();
++  M52Mark(1);
+ 
+   // Do platform specific initialization here
+   PlatformInitialize();
+diff --git a/Platforms/AndromedaPkg/PrePi/PrePi.c b/Platforms/AndromedaPkg/PrePi/PrePi.c
+index ad1ef79a..10721f0a 100644
+--- a/Platforms/AndromedaPkg/PrePi/PrePi.c
++++ b/Platforms/AndromedaPkg/PrePi/PrePi.c
+@@ -7,6 +7,19 @@
+ **/
+ 
+ #include <PiPei.h>
++#include <Library/IoLib.h>   /* M52XQ test7: MmioWrite32 */
++
++/* M52XQ test6/test7: visible step marker - a white block written straight into the frame buffer the Samsung ABL leaves
++   ("Display Reserved" 0xE1000000, 1080x2400, 32 bpp), blue block k at x = 40 + 130*k, rows 1700-1900. No library needed. */
++STATIC VOID M52Mark(UINTN Step)
++{
++  volatile UINT32 *Fb = (volatile UINT32 *)(UINTN)0xE1000000;
++  for (UINTN y = 1700; y < 1900; y++) {
++    for (UINTN x = 40 + 130 * Step; x < 40 + 130 * Step + 100; x++) {
++      Fb[y * 1080 + x] = 0xFF0000FF;   /* blue in BGRA8888 (FrameBufferSerialPortLib uses FB_BGRA8888_*) */
++    }
++  }
++}
+ 
+ #include <Library/CacheMaintenanceLib.h>
+ #include <Library/DebugAgentLib.h>
+@@ -194,10 +207,17 @@ PrePiMain (
+   ProcessLibraryConstructorList ();
+ 
+   // Assume the FV that contains the SEC (our code) also contains a compressed FV.
++  // M52XQ test7: switch the APSS watchdog off here, the MMU now runs on our memory map ("APSS_HM" 0x17800000-0x18600000, device)
++  // - the same write in PlatformInitialize (still on the ABL page tables) hung the CPU (test6)
++  M52Mark(3);
++  MmioWrite32 (0x17C10000 + 0x8, 0);   /* APSS WDT_EN = 0 (kodiak.dtsi watchdog@17c10000, qcom,kpss-wdt) */
++  M52Mark(4);
++  M52Mark(5);
+   Status = DecompressFirstFv ();
+   ASSERT_EFI_ERROR (Status);
+ 
+   // Load the DXE Core and transfer control to it
++  M52Mark(6);
+   Status = LoadDxeCoreFromFv (NULL, 0);
+   ASSERT_EFI_ERROR (Status);
+ }
+diff --git a/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c b/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c
+index deca5281..4ae06173 100644
+--- a/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c
++++ b/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c
+@@ -6,8 +6,32 @@
+ 
+ #include "PlatformUtils.h"
+ 
++/* M52XQ test6/test7: visible step marker - a white block written straight into the frame buffer the Samsung ABL leaves
++   ("Display Reserved" 0xE1000000, 1080x2400, 32 bpp), blue block k at x = 40 + 130*k, rows 1700-1900. No library needed. */
++STATIC VOID M52Mark(UINTN Step)
++{
++  volatile UINT32 *Fb = (volatile UINT32 *)(UINTN)0xE1000000;
++  for (UINTN y = 1700; y < 1900; y++) {
++    for (UINTN x = 40 + 130 * Step; x < 40 + 130 * Step + 100; x++) {
++      Fb[y * 1080 + x] = 0xFF0000FF;   /* blue in BGRA8888 (FrameBufferSerialPortLib uses FB_BGRA8888_*) */
++    }
++  }
++}
++
++VOID SetWatchdogState(BOOLEAN Enable)
++{
++  MmioWrite32(APSS_WDT_BASE + APSS_WDT_ENABLE_OFFSET, Enable);
++}
++
+ VOID PlatformInitialize(VOID)
+ {
++  //
++  // Disable the APSS watchdog first (as Sm8250 / Sm7125 / Sdm845 do): the Samsung ABL of the Galaxy M52 hands over with it
++  // running and the TZ log showed SWDogBark on CPU0 and a reset ~0.2 s after the UEFI started, long before QcomWDogDxe loads.
++  //
++  // test7: NOT here - test6 hung on this write (marker 2 never appeared): PrePi still runs on the ABL page tables,
++  // where 0x17C10000 is not mapped. Done in PrePi.c after the MMU is set up from our memory map (APSS_HM 0x17800000).
++
+   //
+   // Initialize GIC
+   //
+@@ -28,4 +52,5 @@ VOID PlatformInitialize(VOID)
+         GICR_WAKER_CPU(i),
+         (MmioRead32(GICR_WAKER_CPU(i)) & ~GIC_WAKER_PROCESSORSLEEP));
+   }
++  M52Mark(2);
+ }
+\ No newline at end of file
+diff --git a/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.h b/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.h
+index 62d7db27..86286db8 100644
+--- a/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.h
++++ b/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.h
+@@ -9,4 +9,8 @@
+ 
+ #define GIC_WAKER_PROCESSORSLEEP 2
+ 
++/* APSS watchdog (kodiak.dtsi watchdog@17c10000, "qcom,kpss-wdt": WDT_EN at 0x8), as in Sm8250 PlatformPrePiLib */
++#define APSS_WDT_BASE 0x17C10000
++#define APSS_WDT_ENABLE_OFFSET 0x8
++
+ #endif /* _PLATFORM_UTILS_H_ */
+\ No newline at end of file

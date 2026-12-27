@@ -1,0 +1,154 @@
+#!/sbin/sh
+# TWRP boot/dtbo switcher. Fourth argument --check-only runs all checks without writes.
+set -eu
+OUTFD=${2:?missing output fd}
+ZIP=${3:?missing zip}
+CHECK=${4:-}
+case "$OUTFD" in ''|*[!0-9]*) exit 2;; esac
+case "$CHECK" in ''|--check-only|--backup-only) ;; *) exit 2;; esac
+ui() { echo "ui_print $*" >> "/proc/self/fd/$OUTFD"; echo ui_print >> "/proc/self/fd/$OUTFD"; }
+fail() { ui "ERROR: $*"; exit 1; }
+T=$(mktemp -d /tmp/m52-switch.XXXXXX) || exit 1
+BACKUP_STAGE=
+cleanup() {
+    rm -rf "$T"
+    [ -z "$BACKUP_STAGE" ] || rm -rf "$BACKUP_STAGE"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+get() { unzip -p "$ZIP" "$1" > "$T/$1" || fail "Cannot extract $1"; [ -s "$T/$1" ] || fail "Empty $1"; }
+for f in mode bootloader vendor_boot.sha256 known-images payload.sha256; do get "$f"; done
+awk '$2 != "boot.img" && $2 != "dtbo.img"' "$T/payload.sha256" > "$T/metadata.sha256"
+(cd "$T" && sha256sum -c metadata.sha256) > "$T/hash.log" 2>&1 || fail "Archive metadata checksum mismatch"
+identify_pair() {
+MATCHED_OS=
+while read -r OS BS BH DS DH; do
+    case "$OS" in ubuntu|windows) ;; *) fail 'Invalid known-images entry';; esac
+    case "$BS:$DS" in *[!0-9:]*|:*) fail 'Invalid known-images sizes';; esac
+    [ "$BS" -gt 0 ] && [ "$BS" -le 100663296 ] || fail 'Invalid known boot size'
+    [ "$DS" -gt 0 ] && [ "$DS" -le 25165824 ] || fail 'Invalid known dtbo size'
+    head -c "$BS" "$1" > "$T/current-prefix.img" || fail 'Cannot identify current boot'
+    ACTUAL=$(sha256sum "$T/current-prefix.img") || fail 'Cannot hash current boot'
+    [ "${ACTUAL%% *}" = "$BH" ] || continue
+    head -c "$DS" "$2" > "$T/current-prefix.img" || fail 'Cannot identify current dtbo'
+    ACTUAL=$(sha256sum "$T/current-prefix.img") || fail 'Cannot hash current dtbo'
+    [ "${ACTUAL%% *}" = "$DH" ] || continue
+    MATCHED_OS=$OS
+    break
+done < "$T/known-images"
+[ -n "$MATCHED_OS" ]
+}
+
+MODE=$(cat "$T/mode")
+case "$MODE" in windows) LABEL='Windows / UEFI v3 (buttons + touch)';; ubuntu) LABEL='Linux (Mobian / Ubuntu Touch)';; *) fail 'Unknown mode';; esac
+ui "Galaxy M52: $LABEL"
+HAVE_BOOT=0; HAVE_DTBO=0
+if unzip -p "$ZIP" boot.img > "$T/boot.img" 2>"$T/unzip-boot.log" && [ -s "$T/boot.img" ]; then HAVE_BOOT=1; fi
+if unzip -p "$ZIP" dtbo.img > "$T/dtbo.img" 2>"$T/unzip-dtbo.log" && [ -s "$T/dtbo.img" ]; then HAVE_DTBO=1; fi
+if [ "$HAVE_BOOT:$HAVE_DTBO" = 1:1 ]; then
+    (cd "$T" && sha256sum -c payload.sha256) > "$T/hash.log" 2>&1 || fail "Archive payload checksum mismatch"
+else
+    TARGET_DIR=/external_sd/Win11/backups/$MODE
+    [ -s "$TARGET_DIR/boot.img" ] && [ -s "$TARGET_DIR/dtbo.img" ] || fail "Missing $MODE images. Place boot.img AND dtbo.img in $TARGET_DIR then retry. No partitions written."
+    cp "$TARGET_DIR/boot.img" "$T/boot.img" || fail 'Cannot read target boot backup'
+    cp "$TARGET_DIR/dtbo.img" "$T/dtbo.img" || fail 'Cannot read target dtbo backup'
+    identify_pair "$T/boot.img" "$T/dtbo.img" || fail "Unrecognized boot/dtbo in $TARGET_DIR; use a verified M52 pair"
+    [ "$MATCHED_OS" = "$MODE" ] || fail "Wrong OS images in $TARGET_DIR"
+    ui "Using verified $MODE images from $TARGET_DIR"
+fi
+DEVICE=$(getprop ro.product.device)
+[ "$DEVICE" = m52xq ] || DEVICE=$(getprop ro.build.product)
+[ "$DEVICE" = m52xq ] || fail 'This archive is only for m52xq'
+[ "$(getprop ro.bootloader)" = "$(cat "$T/bootloader")" ] || fail 'Bootloader differs from the tested M526BR build'
+[ "$(head -c 8 "$T/boot.img")" = 'ANDROID!' ] || fail 'Invalid Android boot image'
+for p in boot dtbo; do
+    PART=/dev/block/by-name/$p
+    [ -b "$PART" ] || fail "Missing $p partition"
+    SIZE=$(stat -c %s "$T/$p.img") || fail "Cannot stat $p"
+    LIMIT=$(blockdev --getsize64 "$PART") || fail "Cannot read $p partition size"
+    case "$p" in boot) EXPECTED=100663296;; dtbo) EXPECTED=25165824;; esac
+    [ "$LIMIT" = "$EXPECTED" ] || fail "Unexpected $p partition size"
+    [ "$SIZE" -gt 0 ] && [ "$SIZE" -le "$LIMIT" ] || fail "$p image does not fit"
+done
+if [ "$MODE" = windows ]; then
+    [ -b /dev/block/by-name/esp ] && [ -b /dev/block/by-name/win ] || fail 'Windows ESP/win partitions are missing'
+    [ "$(blockdev --getsize64 /dev/block/by-name/esp)" = 536870912 ] || fail 'Unexpected ESP size'
+    [ "$(blockdev --getsize64 /dev/block/by-name/win)" = 87300222976 ] || fail 'Unexpected Windows partition size'
+else
+    EXPECTED=$(cat "$T/vendor_boot.sha256")
+    ACTUAL=$(sha256sum /dev/block/by-name/vendor_boot) || fail 'Cannot read vendor_boot'
+    [ "${ACTUAL%% *}" = "$EXPECTED" ] || fail 'vendor_boot changed: restore the matching Linux vendor_boot first'
+fi
+# Identify the installed pair before assigning an OS label to its backup.
+if identify_pair /dev/block/by-name/boot /dev/block/by-name/dtbo; then
+    CURRENT_OS=$MATCHED_OS
+else
+    # Any other installed system (Mobian, updated Ubuntu, ...): it is NOT refused. The exact current pair is saved to
+    # the microSD (verified by SHA-256) under a label with the first 8 hex digits of the boot partition hash, then replaced.
+    H=$(sha256sum /dev/block/by-name/boot) || fail 'Cannot hash current boot'
+    CURRENT_OS=other-$(echo "${H%% *}" | cut -c1-8)
+    ui "Current boot/dtbo is not in the known list (other system, e.g. Mobian): will be backed up as $CURRENT_OS"
+fi
+[ -n "$CURRENT_OS" ] || fail 'Cannot label the current boot/dtbo; no backup or partition changes made'
+BACKUP_ROOT=/external_sd/Win11/backups
+BACKUP_DIR=$BACKUP_ROOT/$CURRENT_OS
+awk '$2 == "/external_sd" { found=1 } END { exit !found }' /proc/mounts || fail 'Mount the microSD card first'
+if [ -e "$BACKUP_DIR" ]; then
+    [ -d "$BACKUP_DIR" ] && [ -f "$BACKUP_DIR/SHA256SUMS" ] || fail 'Existing backup is incomplete; preserve it and repair manually'
+    (cd "$BACKUP_DIR" && sha256sum -c SHA256SUMS) > "$T/backup-check.log" 2>&1 || fail 'Existing backup is damaged; nothing will be overwritten'
+    [ "$(cat "$BACKUP_DIR/os")" = "$CURRENT_OS" ] || fail 'Existing backup has the wrong OS label'
+    [ "$(stat -c %s "$BACKUP_DIR/boot.img")" = 100663296 ] || fail 'Existing boot backup has the wrong size'
+    [ "$(stat -c %s "$BACKUP_DIR/dtbo.img")" = 25165824 ] || fail 'Existing dtbo backup has the wrong size'
+    ui "Verified existing backup: $BACKUP_DIR (kept unchanged)"
+else
+    FREE=$(df -k /external_sd | awk 'END { print $4 }')
+    case "$FREE" in ''|*[!0-9]*) fail 'Cannot determine free space on microSD';; esac
+    [ "$FREE" -ge 131072 ] || fail 'At least 128 MiB free space is required for the backup'
+    ui "Current OS: $CURRENT_OS; will save boot/dtbo to $BACKUP_DIR"
+fi
+ui 'Payload checksums, device and partition sizes OK' 
+if [ "$CHECK" = --check-only ]; then
+    ui 'CHECK ONLY PASSED. No partitions written.'
+    exit 0
+fi
+if [ ! -e "$BACKUP_DIR" ]; then
+    mkdir -p "$BACKUP_ROOT" || fail 'Cannot create backups directory on microSD'
+    BACKUP_STAGE=$(mktemp -d "$BACKUP_ROOT/.$CURRENT_OS.XXXXXX") || fail 'Cannot create backup staging directory'
+    for p in boot dtbo; do
+        ui "Saving current $p ($CURRENT_OS)"
+        dd if=/dev/block/by-name/$p of="$BACKUP_STAGE/$p.img" bs=1048576 conv=fsync > "$T/backup-dd.log" 2>&1 || fail "Cannot back up $p"
+        SIZE=$(blockdev --getsize64 /dev/block/by-name/$p)
+        [ "$(stat -c %s "$BACKUP_STAGE/$p.img")" = "$SIZE" ] || fail "Short $p backup"
+        EXPECTED=$(sha256sum /dev/block/by-name/$p) || fail "Cannot hash original $p"
+        ACTUAL=$(sha256sum "$BACKUP_STAGE/$p.img") || fail "Cannot hash saved $p"
+        [ "${ACTUAL%% *}" = "${EXPECTED%% *}" ] || fail "Backup verification failed: $p"
+    done
+    echo "$CURRENT_OS" > "$BACKUP_STAGE/os"
+    getprop ro.bootloader > "$BACKUP_STAGE/bootloader"
+    (cd "$BACKUP_STAGE" && sha256sum boot.img dtbo.img os bootloader > SHA256SUMS && sha256sum -c SHA256SUMS) > "$T/backup-check.log" 2>&1 || fail 'Backup checksum verification failed'
+    sync || fail 'Cannot sync backup to microSD'
+    mv "$BACKUP_STAGE" "$BACKUP_DIR" || fail 'Cannot publish verified backup'
+    BACKUP_STAGE=
+    sync || fail 'Cannot sync backup directory'
+    ui "Verified backup saved: $BACKUP_DIR"
+fi
+if [ "$CHECK" = --backup-only ]; then
+    ui 'BACKUP ONLY PASSED. No partitions written.'
+    exit 0
+fi
+ui 'Writing dtbo and boot; userdata, ESP, Windows and system are preserved' 
+for p in dtbo boot; do
+    PART=/dev/block/by-name/$p
+    ui "Writing $p"
+    dd if="$T/$p.img" of="$PART" bs=1048576 conv=fsync > "$T/dd.log" 2>&1 || fail "Writing $p failed; stay in recovery"
+    sync || fail "Sync failed after $p"
+    SIZE=$(stat -c %s "$T/$p.img")
+    head -c "$SIZE" "$PART" > "$T/readback.img" || fail "Reading back $p failed"
+    [ "$(stat -c %s "$T/readback.img")" = "$SIZE" ] || fail "Short read of $p"
+    EXPECTED=$(sha256sum "$T/$p.img") || fail "Cannot hash $p image"
+    ACTUAL=$(sha256sum "$T/readback.img") || fail "Cannot hash $p readback"
+    [ "${ACTUAL%% *}" = "${EXPECTED%% *}" ] || fail "$p readback mismatch; stay in recovery"
+    ui "$p SHA-256 readback OK"
+done
+ui "DONE. Reboot to System: $LABEL"

@@ -1,0 +1,31 @@
+--- a/Platforms/KodiakPkg/KodiakNoSb.dsc
++++ b/Platforms/KodiakPkg/KodiakNoSb.dsc
+@@ -77,6 +77,7 @@
+ 
+ [Components.common]
+   AndromedaPkg/Driver/SimpleFbDxe/SimpleFbDxe.inf
++  AndromedaPkg/Driver/GpioButtons/GpioButtons.inf
+ 
+ [LibraryClasses.common]
+   # Move PlatformMemoryMapLib form Silicon/QC/QCxxxx/Library to Device/<device>/Library
+--- a/Platforms/KodiakPkg/Kodiak.dsc
++++ b/Platforms/KodiakPkg/Kodiak.dsc
+@@ -77,6 +77,7 @@
+ 
+ [Components.common]
+   AndromedaPkg/Driver/SimpleFbDxe/SimpleFbDxe.inf
++  AndromedaPkg/Driver/GpioButtons/GpioButtons.inf
+ 
+ [LibraryClasses.common]
+   # Move PlatformMemoryMapLib form Silicon/QC/QCxxxx/Library to Device/<device>/Library
+--- a/Platforms/KodiakPkg/Kodiak.fdf
++++ b/Platforms/KodiakPkg/Kodiak.fdf
+@@ -122,6 +122,8 @@
+     SECTION RAW = KodiakPkg/Include/Resources/RegulatoryLogos.png
+   }
+ 
++  INF AndromedaPkg/Driver/GpioButtons/GpioButtons.inf
++
+   INF AdvLoggerPkg/AdvancedFileLogger/AdvancedFileLogger.inf
+   INF ArmPkg/Drivers/ArmGic/ArmGicDxe.inf
+   INF ArmPkg/Drivers/CpuDxe/CpuDxe.inf

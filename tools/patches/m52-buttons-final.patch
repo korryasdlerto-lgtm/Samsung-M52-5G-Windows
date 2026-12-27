@@ -1,0 +1,335 @@
+--- a/Platforms/AndromedaPkg/Driver/GpioButtons/GpioButtons.c
++++ b/Platforms/AndromedaPkg/Driver/GpioButtons/GpioButtons.c
+@@ -20,6 +20,10 @@
+ 
+ typedef enum { NoButtons = 0, VolUpButton = 1, VolDownButton = 2 } BUTTON_STATE;
+ 
++// M52: remember whether each volume button was seen, so that both together can be detected.
++STATIC BOOLEAN mVolUpSeen   = FALSE;
++STATIC BOOLEAN mVolDownSeen = FALSE;
++
+ typedef struct {
+   MS_BUTTON_SERVICES_PROTOCOL ButtonServicesProtocol;
+   BUTTON_STATE                ButtonState;
+@@ -51,7 +55,7 @@
+   DEBUG((DEBUG_VERBOSE, "%a \n", __FUNCTION__));
+ 
+   Bsp                                   = MS_BSP_FROM_BSP(This);
+-  *PreBootVolumeUpButtonThenPowerButton = (Bsp->ButtonState == VolUpButton);
++  *PreBootVolumeUpButtonThenPowerButton = mVolUpSeen;
+   return EFI_SUCCESS;
+ }
+ 
+@@ -75,7 +79,7 @@
+ 
+   DEBUG((DEBUG_VERBOSE, "%a \n", __FUNCTION__));
+   Bsp                                     = MS_BSP_FROM_BSP(This);
+-  *PreBootVolumeDownButtonThenPowerButton = (Bsp->ButtonState == VolDownButton);
++  *PreBootVolumeDownButtonThenPowerButton = mVolDownSeen;
+   return EFI_SUCCESS;
+ }
+ 
+@@ -95,6 +99,8 @@
+   DEBUG((DEBUG_VERBOSE, "%a \n", __FUNCTION__));
+   Bsp              = MS_BSP_FROM_BSP(This);
+   Bsp->ButtonState = NoButtons;
++  mVolUpSeen       = FALSE;
++  mVolDownSeen     = FALSE;
+ 
+   return EFI_SUCCESS;
+ }
+@@ -109,12 +115,27 @@
+ 
+   if (KeyData->Key.ScanCode == SCAN_UP) {
+     gBsp->ButtonState = VolUpButton;
++    mVolUpSeen        = TRUE;
+     DEBUG((DEBUG_INFO, "%a: Vol+ Button Detected\n", __FUNCTION__));
+   }
+   else if (KeyData->Key.ScanCode == SCAN_DOWN) {
+     gBsp->ButtonState = VolDownButton;
++    mVolDownSeen      = TRUE;
+     DEBUG((DEBUG_INFO, "%a: Vol- Button Detected\n", __FUNCTION__));
+   }
++  else if (KeyData->Key.ScanCode == SCAN_RIGHT) {
++    // M52: ButtonsDxe reports "Vol+ and Vol- pressed together" as scan code 0x0003 (SCAN_RIGHT): raise both flags
++    gBsp->ButtonState = VolUpButton;
++    mVolUpSeen        = TRUE;
++    mVolDownSeen      = TRUE;
++    DEBUG((DEBUG_INFO, "%a: Vol+ and Vol- together detected\n", __FUNCTION__));
++  }
++  else {
++    // M52 debug: any other key (the power button is expected here): show its code on the screen
++    DEBUG(
++        (DEBUG_INFO, "[M52] KEY Scan=0x%04x Uni=0x%04x\n",
++         (UINTN)KeyData->Key.ScanCode, (UINTN)KeyData->Key.UnicodeChar));
++  }
+   return EFI_SUCCESS;
+ }
+ 
+@@ -202,6 +223,41 @@
+     goto Exit;
+   }
+ 
++  // M52 debug: register notifications for other keys to learn which code the power button sends
++  {
++    UINT16 Scan;
++    UINT16 UniList[] = {0x000D, 0x000A, 0x0020, 0x001B, 0x0008, 0x0009};
++    UINTN  Idx;
++
++    for (Scan = 0x01; Scan <= 0x30; Scan++) {
++      if (Scan == SCAN_UP || Scan == SCAN_DOWN) {
++        continue;
++      }
++      KeyData.Key.ScanCode    = Scan;
++      KeyData.Key.UnicodeChar = 0;
++      SimpleEx->RegisterKeyNotify(SimpleEx, &KeyData, &KeyNotify, &NotifyHandle);
++    }
++    for (Scan = 0x48; Scan <= 0x6F; Scan++) {
++      KeyData.Key.ScanCode    = Scan;
++      KeyData.Key.UnicodeChar = 0;
++      SimpleEx->RegisterKeyNotify(SimpleEx, &KeyData, &KeyNotify, &NotifyHandle);
++    }
++    {
++      // power / media keys of the Qualcomm ButtonsDxe (SCAN_SUSPEND = 0x0102 is what the Qualcomm boot menu expects)
++      UINT16 ExtraScan[] = {0x007F, 0x0080, 0x0081, 0x0100, 0x0101, 0x0102, 0x0103, 0x0104};
++      for (Idx = 0; Idx < ARRAY_SIZE(ExtraScan); Idx++) {
++        KeyData.Key.ScanCode    = ExtraScan[Idx];
++        KeyData.Key.UnicodeChar = 0;
++        SimpleEx->RegisterKeyNotify(SimpleEx, &KeyData, &KeyNotify, &NotifyHandle);
++      }
++    }
++    for (Idx = 0; Idx < ARRAY_SIZE(UniList); Idx++) {
++      KeyData.Key.ScanCode    = 0;
++      KeyData.Key.UnicodeChar = UniList[Idx];
++      SimpleEx->RegisterKeyNotify(SimpleEx, &KeyData, &KeyNotify, &NotifyHandle);
++    }
++  }
++
+ Exit:
+   return Status;
+ }
+--- a/Platforms/AndromedaPkg/Library/MsBootPolicyLib/MsBootPolicyLib.c
++++ b/Platforms/AndromedaPkg/Library/MsBootPolicyLib/MsBootPolicyLib.c
+@@ -175,11 +175,18 @@
+   if (gButtonService == NULL) {
+     DEBUG ((DEBUG_WARN, "%a failed to locate ButtonServices protocol, assuming no presses.\n", __FUNCTION__));
+   } else {
+-    // Check if volume down was pressed before the power button when the system powered on
+-    Status = gButtonService->PreBootVolumeDownButtonThenPowerButtonCheck (gButtonService, &BootToSetup);
++    // M52: Front Page (settings) is opened with volume UP alone (UP + DOWN together = UFP recovery screen)
++    {
++      BOOLEAN  DownToo = FALSE;
++      Status = gButtonService->PreBootVolumeUpButtonThenPowerButtonCheck (gButtonService, &BootToSetup);
++      gButtonService->PreBootVolumeDownButtonThenPowerButtonCheck (gButtonService, &DownToo);
++      if (DownToo) {
++        BootToSetup = FALSE;
++      }
++    }
+ 
+     if (EFI_ERROR (Status)) {
+-      DEBUG ((DEBUG_WARN, "%a failed to get volume down state on power on. %r\n", __FUNCTION__, Status));
++      DEBUG ((DEBUG_WARN, "%a failed to get volume up state on power on. %r\n", __FUNCTION__, Status));
+ 
+       BootToSetup = FALSE;          // not sure of its state after the Bsp call failure
+     }
+@@ -210,6 +217,13 @@
+   } else {
+     // Check if volume down was pressed before the power button when the system powered on
+     Status = gButtonService->PreBootVolumeDownButtonThenPowerButtonCheck (gButtonService, &BootToBootloaderMenu);
++    {
++      BOOLEAN  UpToo = FALSE;
++      gButtonService->PreBootVolumeUpButtonThenPowerButtonCheck (gButtonService, &UpToo);
++      if (UpToo) {
++        BootToBootloaderMenu = FALSE;   // M52: UP + DOWN together = UFP screen
++      }
++    }
+ 
+     if (EFI_ERROR (Status)) {
+       DEBUG ((DEBUG_WARN, "%a failed to get volume down state on power on. %r\n", __FUNCTION__, Status));
+@@ -251,6 +265,17 @@
+     }
+   }
+ 
++  // M52: the USB recovery (UFP) screen is entered only with volume UP and DOWN pressed together
++  {
++    BOOLEAN  UpSeen   = FALSE;
++    BOOLEAN  DownSeen = FALSE;
++    if (gButtonService != NULL) {
++      gButtonService->PreBootVolumeUpButtonThenPowerButtonCheck (gButtonService, &UpSeen);
++      gButtonService->PreBootVolumeDownButtonThenPowerButtonCheck (gButtonService, &DownSeen);
++    }
++    BootToUFP = (UpSeen && DownSeen);
++  }
++
+   return BootToUFP;
+ }
+ 
+@@ -301,6 +326,13 @@
+   } else {
+     // Check if volume down was pressed before the power button when the system powered on
+     Status = gButtonService->PreBootVolumeDownButtonThenPowerButtonCheck (gButtonService, &AltBoot);
++    {
++      BOOLEAN  UpToo = FALSE;
++      gButtonService->PreBootVolumeUpButtonThenPowerButtonCheck (gButtonService, &UpToo);
++      if (UpToo) {
++        AltBoot = FALSE;                // M52: UP + DOWN together = UFP screen
++      }
++    }
+ 
+     if (EFI_ERROR (Status)) {
+       DEBUG ((DEBUG_WARN, "%a failed to get volume down state on power on. %r\n", __FUNCTION__, Status));
+--- a/Platforms/QcomModulePkg/Library/BootLib/MenuKeysDetection.c
++++ b/Platforms/QcomModulePkg/Library/BootLib/MenuKeysDetection.c
+@@ -371,6 +371,9 @@
+   }
+ 
+   Status = GetKeyPress (&CurrentKey);
++  if ((Status == EFI_SUCCESS) && (CurrentKey != SCAN_NULL) && (CurrentKey != LastKey)) {
++    DEBUG ((EFI_D_ERROR, "[M52] MENU key=0x%x\n", CurrentKey));
++  }
+   if (Status != EFI_SUCCESS && Status != EFI_NOT_READY) {
+     DEBUG ((EFI_D_ERROR, "Error reading key status: %r\n", Status));
+     goto Exit;
+@@ -399,6 +402,7 @@
+         MenuPagesAction[MenuInfo->Info.MenuType].Down_Action_Func (MenuInfo);
+       break;
+     case SCAN_SUSPEND:
++    case 0x0080:   // M52: the power button is reported by ButtonsDxe as 0x0080
+       if (MenuPagesAction[MenuInfo->Info.MenuType].Enter_Action_Func != NULL)
+         MenuPagesAction[MenuInfo->Info.MenuType].Enter_Action_Func (MenuInfo);
+       break;
+--- a/Common/MU/MsGraphicsPkg/DisplayEngineDxe/FormDisplay.c
++++ b/Common/MU/MsGraphicsPkg/DisplayEngineDxe/FormDisplay.c
+@@ -76,6 +76,35 @@
+ 
+ UINTN  mScanCodeNumber = ARRAY_SIZE (gScanCodeToOperation);
+ 
++// M52 button navigation helper: is there another highlightable, non-grayed control after/before the current one?
++//
++STATIC
++BOOLEAN
++M52HasMoreControls (
++  IN UIT_CANVAS_CHILD_CONTROL  *Current,
++  IN BOOLEAN                   Forward
++  )
++{
++  UIT_CANVAS_CHILD_CONTROL  *C;
++
++  if (Current == NULL) {
++    return FALSE;
++  }
++
++  C = Forward ? Current->pNext : Current->pPrev;
++  while (C != NULL) {
++    if (C->Highlightable &&
++        ((C->pControl == NULL) || (((ControlBase *)C->pControl)->GetControlState (C->pControl) != GRAYED)))
++    {
++      return TRUE;
++    }
++
++    C = Forward ? C->pNext : C->pPrev;
++  }
++
++  return FALSE;
++}
++
+ SCREEN_OPERATION_T0_CONTROL_FLAG  gScreenOperationToControlFlag[] = {
+   {
+     UiNoOperation,
+@@ -2142,6 +2171,61 @@
+                                       mSimpleTextInEx,
+                                       &InputState.State.KeyState
+                                       );
++          // M52 button navigation (the phone has no Tab key).
++          //  Left menu focus: power = Enter (open the framed page); power again with no volume key between = Tab (go into the page).
++          //  Page focus:      power = Enter (Space inside a list = tick the box); volume down = next control,
++          //                   volume up = previous control; the page is left ONLY by volume up on its first control.
++          //                   Inside a list box volume up/down move over its rows first.
++          {
++            static BOOLEAN  mM52Selected = FALSE;
++
++            if (!EFI_ERROR (Status)) {
++              EFI_KEY_DATA              *MKey = &InputState.State.KeyState;
++              UIT_CANVAS_CHILD_CONTROL  *Cur  = (FormCanvas != NULL) ? FormCanvas->m_pCurrentHighlight : NULL;
++              ControlBase               *CB   = (Cur != NULL) ? (ControlBase *)Cur->pControl : NULL;
++              BOOLEAN                   InList = (CB != NULL) && (CB->ControlType == LISTBOX);
++              ListBox                   *LB   = InList ? (ListBox *)CB : NULL;
++
++              if (MKey->Key.ScanCode == 0x0080) {
++                MKey->Key.ScanCode = SCAN_NULL;
++                MKey->KeyState.KeyShiftState = 0;
++                if (FormHasKeyFocus) {
++                  // list boxes (tick box) and toggle switches react to Space; buttons and the rest to Enter
++                  MKey->Key.UnicodeChar = (InList || ((CB != NULL) && (CB->ControlType == TOGGLESWITCH))) ? L' ' : CHAR_CARRIAGE_RETURN;
++                } else if (mM52Selected) {
++                  MKey->Key.UnicodeChar = CHAR_TAB;
++                  mM52Selected = FALSE;
++                } else {
++                  MKey->Key.UnicodeChar = CHAR_CARRIAGE_RETURN;
++                  mM52Selected = TRUE;
++                }
++              } else {
++                mM52Selected = FALSE;
++                if (FormHasKeyFocus && (MKey->Key.ScanCode == SCAN_DOWN)) {
++                  if (InList && ((LB->m_HighlightedCell == UIT_INVALID_SELECTION) || (LB->m_HighlightedCell + 1 < LB->m_NumberOfCells))) {
++                    // stay in the list: pass the arrow down through
++                  } else if (M52HasMoreControls (Cur, TRUE)) {
++                    MKey->Key.ScanCode = SCAN_NULL;
++                    MKey->Key.UnicodeChar = CHAR_TAB;
++                    MKey->KeyState.KeyShiftState = 0;
++                  } else {
++                    // last control of the page: volume down does nothing (the page is left with volume up on the first control)
++                    MKey->Key.ScanCode = SCAN_NULL;
++                    MKey->Key.UnicodeChar = 0;
++                  }
++                } else if (FormHasKeyFocus && (MKey->Key.ScanCode == SCAN_UP)) {
++                  if (InList && (LB->m_HighlightedCell != UIT_INVALID_SELECTION) && (LB->m_HighlightedCell > 0)) {
++                    // stay in the list: pass the arrow up through
++                  } else {
++                    MKey->Key.ScanCode = SCAN_NULL;
++                    MKey->Key.UnicodeChar = CHAR_TAB;
++                    MKey->KeyState.KeyShiftState = EFI_SHIFT_STATE_VALID | EFI_LEFT_SHIFT_PRESSED;
++                  }
++                }
++              }
++            }
++          }
++
+           break;
+         }
+         case UIEventTouch:          // Touch/mouse event.
+--- a/Common/MU/MsGraphicsPkg/Library/SwmDialogsLib/MessageBox.c
++++ b/Common/MU/MsGraphicsPkg/Library/SwmDialogsLib/MessageBox.c
+@@ -763,6 +763,32 @@
+                                     &InputState.State.KeyState
+                                     );
+ 
++        // M52 button navigation in message boxes:
++        //  volume down / up = next / previous button (Tab / Shift-Tab);
++        //  power = press the highlighted button (Enter); if no button is highlighted yet, power = ESC (cancel).
++        //
++        if (!EFI_ERROR (Status)) {
++          EFI_KEY_DATA  *MK = &InputState.State.KeyState;
++
++          if (MK->Key.ScanCode == 0x0080) {
++            if (DialogCanvas->m_pCurrentHighlight == NULL) {
++              MK->Key.ScanCode = SCAN_ESC;
++            } else {
++              MK->Key.ScanCode = SCAN_NULL;
++              MK->Key.UnicodeChar = CHAR_CARRIAGE_RETURN;
++              MK->KeyState.KeyShiftState = 0;
++            }
++          } else if (MK->Key.ScanCode == SCAN_DOWN) {
++            MK->Key.ScanCode = SCAN_NULL;
++            MK->Key.UnicodeChar = CHAR_TAB;
++            MK->KeyState.KeyShiftState = 0;
++          } else if (MK->Key.ScanCode == SCAN_UP) {
++            MK->Key.ScanCode = SCAN_NULL;
++            MK->Key.UnicodeChar = CHAR_TAB;
++            MK->KeyState.KeyShiftState = EFI_SHIFT_STATE_VALID | EFI_LEFT_SHIFT_PRESSED;
++          }
++        }
++
+         // If the user pressed ESC, exit without doing anything.
+         //
+         if (SCAN_ESC == InputState.State.KeyState.Key.ScanCode) {

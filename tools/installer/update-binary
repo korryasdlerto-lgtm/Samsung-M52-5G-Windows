@@ -1,0 +1,129 @@
+#!/sbin/sh
+# M52 Windows port: TWRP installer (tools/installer). The same file is used in three zips; the file "mode" in the zip says what it does:
+#   partition  userdata -> 25 GiB, new esp (512 MiB) and win (81.3 GiB)   ERASES userdata
+#   install    write esp and win (Windows), boot <- UEFI, dtbo <- stock   does not touch userdata
+#   remove     delete esp and win, userdata full size again               ERASES userdata and Windows
+OUTFD=$2; ZIP=$3; T=/tmp/m52win; DISK=/dev/block/sda
+ui() { echo "ui_print $1" >> /proc/self/fd/$OUTFD; echo "ui_print" >> /proc/self/fd/$OUTFD; }
+prog() { echo "progress $1 $2" >> /proc/self/fd/$OUTFD; }
+fail() { ui "ERROR: $1"; exit 1; }
+rm -rf $T; mkdir -p $T
+get() { unzip -p "$ZIP" "$1" > "$T/$1" && [ -s "$T/$1" ] || fail "cannot read $1 from the zip"; }
+get mode; get m52gpt; chmod 755 $T/m52gpt
+MODE=$(cat $T/mode)
+ui "======================================"
+ui " Windows 11 on Galaxy M52 5G (m52xq): $MODE"
+ui " Build by Asdlerto Korry"
+ui "======================================"
+case "$(getprop ro.product.device) $(getprop ro.build.product)" in *m52xq*) ;; *) fail "this is not a Galaxy M52 (m52xq)";; esac
+[ "$(blockdev --getsize64 $DISK)" = 127385206784 ] || fail "unexpected UFS size, only the 128 GB M52 is supported"
+gpt() { $T/m52gpt $1 $DISK > $T/gpt.log 2>&1; R=$?; while read -r l; do ui "  $l"; done < $T/gpt.log; return $R; }
+on_userdata() { case "$(df "$ZIP" 2>/dev/null | tail -1)" in *sda34*) return 0;; esac; case "$ZIP" in /data/*|/sdcard/*) return 0;; esac; return 1; }
+
+unmount_userdata() {
+    for k in 1 2 3; do
+        grep -E "^/dev/block/(sda34|bootdevice/by-name/userdata) " /proc/mounts | cut -d' ' -f2 | sort -r | while read -r m; do umount "$m" 2>/dev/null; done
+        grep -qE "^/dev/block/sda34 " /proc/mounts || return 0
+        sleep 1
+    done
+    return 1
+}
+backup_gpt() {
+    D=""; for d in /external_sd /sdcard1 /cache; do grep -q " $d " /proc/mounts && D=$d && break; done
+    [ -n "$D" ] || D=/cache
+    dd if=$DISK of=$T/gpt-first.bin bs=4096 count=64 2>/dev/null
+    dd if=$DISK of=$T/gpt-last.bin bs=4096 skip=31099840 count=64 2>/dev/null
+    [ "$(stat -c %s $T/gpt-first.bin)" = 262144 ] && [ "$(stat -c %s $T/gpt-last.bin)" = 262144 ] || fail "cannot back up the partition table"
+    cp $T/gpt-first.bin $T/gpt-last.bin $D/ 2>/dev/null && ui "- partition table backup: $D/gpt-first.bin, gpt-last.bin" || ui "  (no place for a partition table backup outside /tmp)"
+}
+node() {   # make sure the node of partition $1 exists and has $2 sectors of 4 KiB
+    i=0; while [ $i -lt 10 ] && [ ! -b ${DISK}$1 ]; do sleep 1; i=$((i + 1)); done
+    if [ ! -b ${DISK}$1 ] && [ -f /sys/class/block/sda$1/dev ]; then
+        IFS=: read -r a b < /sys/class/block/sda$1/dev; mknod ${DISK}$1 b $a $b; fi
+    # TWRP's shell uses 32-bit arithmetic: these partitions exceed 2 GiB.
+    # awk keeps the byte count exact here; printf avoids scientific notation.
+    [ -b "${DISK}$1" ] || return 1
+    expected=$(awk -v sectors="$2" 'BEGIN { printf "%.0f", sectors * 4096 }') || return 1
+    actual=$(blockdev --getsize64 "${DISK}$1") || return 1
+    [ "$actual" = "$expected" ]
+}
+again() {
+    ui ""; ui "The new partition table is written, but the kernel still uses the old one."
+    ui ">>> Reboot to RECOVERY now (Reboot - Recovery) and flash this zip once more <<<"
+    exit 0
+}
+fs_ok() {   # $1 = size of userdata in 4 KiB blocks: is there an ext4 that fills it (at most 256 MB smaller)?
+    set -- $1 $(dd if=${DISK}34 bs=1 skip=1024 count=64 2>/dev/null | od -An -v -tu4 | tr -s ' \n' ' ')
+    # superblock words: 2 = blocks count (word 1), word 6 = log block size, word 14 (offset 56) holds the magic in its low half
+    [ $(( ${16:-0} & 65535 )) = 61267 ] && [ "${8:-9}" = 2 ] && [ "${3:-0}" -le "$1" ] && [ "${3:-0}" -ge $(($1 - 65536)) ]
+}
+mkfs_userdata() {   # $1 = sectors
+    node 34 $1 || again
+    if fs_ok $1; then ui "- userdata has a filesystem of the right size, not formatted again"; return; fi
+    unmount_userdata || fail "cannot unmount userdata"
+    ui "- formatting userdata (ext4)"
+    mke2fs -q -t ext4 -F -b 4096 ${DISK}34 > $T/mkfs.log 2>&1 || { while read -r l; do ui "  $l"; done < $T/mkfs.log; fail "mke2fs failed"; }
+}
+
+gpt check; L=$?
+case $MODE in
+partition)
+    if [ $L = 11 ]; then
+        ui "- esp and win already exist"
+        node 35 131072 && node 36 21313531 || again
+        mkfs_userdata 6553600
+        sync; ui ""; ui "DONE. Now flash the Windows zip (it can be copied to /data now)."; exit 0
+    fi
+    [ $L = 10 ] || fail "unknown partition table, nothing was changed"
+    on_userdata && fail "this zip is on userdata, which gets erased: flash it from a microSD card or with adb sideload"
+    ui "- userdata will be ERASED: 25 GB for Linux, the rest for Windows"
+    backup_gpt
+    unmount_userdata || ui "  (userdata is in use: a reboot to recovery will be needed)"
+    gpt win || fail "the partition table was not changed"
+    gpt sync || again
+    node 35 131072 && node 36 21313531 || again
+    mkfs_userdata 6553600
+    sync; ui ""; ui "DONE. Now flash the Windows zip (it can be copied to /data now).";;
+install)
+    [ $L = 11 ] || fail "no esp/win partitions yet: flash the partition zip first. Nothing was changed"
+    node 35 131072 && node 36 21313531 || fail "the kernel still has the old partition table: reboot to recovery and try again"
+    grep -qE "^/dev/block/sda3[56] " /proc/mounts && { umount ${DISK}35 2>/dev/null; umount ${DISK}36 2>/dev/null; }
+    get list; get boot.img; get dtbo.img
+    [ "$(head -c 8 $T/boot.img)" = "ANDROID!" ] || fail "boot.img is damaged"
+    N=$(wc -l < $T/list); K=0
+    prog 0.95 600
+    ui "- writing Windows ($N parts, every part is read back and checked)"
+    while read -r name part off size md5; do
+        K=$((K + 1)); case $part in esp) P=35;; win) P=36;; *) fail "bad list";; esac
+        unzip -p "$ZIP" data/$name < /dev/null | dd of=${DISK}$P bs=1048576 seek=$off conv=notrunc 2> $T/dd.log || fail "writing $name failed"
+        sync; echo 3 > /proc/sys/vm/drop_caches
+        R=$(dd if=${DISK}$P bs=1048576 skip=$off count=$size 2>/dev/null < /dev/null | md5sum | cut -d' ' -f1)
+        [ "$R" = "$md5" ] || fail "$name: checksum mismatch after writing"
+        ui "  $K/$N $name ok ($size MB)"
+    done < $T/list
+    [ "$K" = "$N" ] || fail "only $K of $N parts written"
+    ui "- boot <- UEFI, dtbo <- stock"
+    dd if=$T/dtbo.img of=/dev/block/by-name/dtbo bs=1048576 2>/dev/null && dd if=$T/boot.img of=/dev/block/by-name/boot bs=1048576 2>/dev/null || fail "writing boot/dtbo failed"
+    sync; echo 3 > /proc/sys/vm/drop_caches
+    for p in boot dtbo; do
+        S=$(stat -c %s $T/$p.img); [ "$(head -c $S /dev/block/by-name/$p | md5sum | cut -d' ' -f1)" = "$(md5sum < $T/$p.img | cut -d' ' -f1)" ] || fail "$p: checksum mismatch"; done
+    ui ""; ui "DONE. Reboot to system = UEFI / Windows."
+    ui "Back to Linux: flash the Linux boot and dtbo (or the Linux zip).";;
+remove)
+    if [ $L = 10 ]; then
+        ui "- there is no Windows partition"; node 34 27998203 || again; mkfs_userdata 27998203; sync; ui "DONE."; exit 0
+    fi
+    [ $L = 11 ] || fail "unknown partition table, nothing was changed"
+    on_userdata && fail "this zip is on userdata, which gets erased: flash it from a microSD card or with adb sideload"
+    ui "- Windows (esp, win) and userdata will be ERASED"
+    backup_gpt
+    unmount_userdata || ui "  (userdata is in use: a reboot to recovery will be needed)"
+    umount ${DISK}35 2>/dev/null; umount ${DISK}36 2>/dev/null
+    gpt linux || fail "the partition table was not changed"
+    gpt sync || again
+    mkfs_userdata 27998203
+    sync; ui ""; ui "DONE. Flash a Linux zip (boot and dtbo still hold the UEFI and the stock dtbo).";;
+*) fail "bad mode";;
+esac
+prog 0.05 1
+exit 0

@@ -1,0 +1,11 @@
+# M52 Windows port (2026-11-23): Linux-only Windows preparation - no Windows PC needed.
+# QEMU (aarch64, AAVMF UEFI) boots Windows PE from the official Windows 11 ARM64 ISO; wimlib edits boot.wim (startnet.cmd) so that WinPE
+# applies install.wim, runs bcdboot and DriverUpdater on its own; ntfs-3g / dosfstools / gdisk build and inspect the disk image.
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -y && apt-get -y install --no-install-recommends \
+        qemu-system-arm qemu-efi-aarch64 qemu-utils wimtools ntfs-3g dosfstools gdisk parted fdisk mtools p7zip-full \
+        genisoimage xorriso android-sdk-libsparse-utils ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+CMD ["/bin/bash"]

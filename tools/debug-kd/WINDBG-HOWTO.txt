@@ -1,0 +1,7 @@
+WinDbg on the Windows PC (host):
+  1. Install WinDbg (Microsoft Store: WinDbg).
+  2. File > Attach to kernel > Net: Port 50000, Key 1.2.3.4 > OK.
+     (or: windbg -k net:port=50000,key=1.2.3.4)
+  3. Connect the phone by USB to this Windows PC, then boot the phone into Windows.
+  4. When it stops on the error, type:  !analyze -v
+     and save the whole output (Edit > Copy all / or .logopen C:\m52-kd.txt before).

@@ -1,0 +1,238 @@
+Opened log file '<рабочий стол>\kd-01dec\touch-03dec\m52-touch7.txt'
+0: kd> ed nt!Kd_DEFAULT_Mask 0xf
+ed nt!Kd_DEFAULT_Mask 0xf
+0: kd> sxn bpe
+sxn bpe
+0: kd> g
+g
+CURRENT: -94 mA
+m52tcm: app info status 1 max_x 0 max_y 0
+m52tcm: enable reports 0xc00000b5
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+DriverEntry failed 0xc0000034 for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\WUDFRd
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+qccdi: WARN: Crash dump trace log buffer full
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+CURRENT: -62 mA
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+UmpoInitializePmiDevice: Query meter capabilities failed with error (80070001) for meter (0000000000000370)
+UmpoInitializePmiDevice: Query meter capabilities failed with error (80070001) for meter (0000000000000370)
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+DispBroker.Desktop.dll: 04/01/24 11:47:31 RTZ 2 (����): ConsoleSessionHandler::OnEnabled
+DispBroker.Desktop.dll: 04/01/24 11:47:31 RTZ 2 (����): SessionHandlerBase::EvaluateTargets found new target
+   Concerning target: Id=0x0, Adapter=efe2 connected to {MSBDD_NOEDID_4D4F4351_36334130_00000000_FFFFFFFF_0}
+04/01/2024  8:47:31.00000486:RegEnumKeyExW failed with (259)
+04/01/2024  8:47:31.00000488:GP object initialized successfully
+04/01/2024  8:47:31.00000602:Deny_All not set for all. Will query other 6 GUIDs
+04/01/2024  8:47:31.00000608:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:47:31.00000616:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:47:31.00000622:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:47:31.00000626:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:47:31.00000628:Policy for other GUID is not enabled, status:  1008
+04/01/2024  8:47:31.00000628:Policy for other GUID is not enabled, status:  1008
+ [SVC] Service svsvc starting
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+DfsDs RPC server started.
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+04/01/2024  8:47:33.00000653:Deny_All not set for all. Will query other 6 GUIDs
+04/01/2024  8:47:33.00000657:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000663:Policy for other GUID is not enabled, status:  2
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+04/01/2024  8:47:33.00000669:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000675:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000677:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000685:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000729:Deny_All not set for all. Will query other 6 GUIDs
+04/01/2024  8:47:33.00000733:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000737:Policy for other GUID is not enabled, status:  2
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+04/01/2024  8:47:33.00000748:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000753:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000759:Policy for other GUID is not enabled, status:  2
+04/01/2024  8:47:33.00000763:Policy for other GUID is not enabled, status:  2
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+CURRENT: -115 mA
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+ [SVC] SetServiceStatus, opcode 32
+ [SVC] SetServiceStatus, opcode 32
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+ [SVC] SetServiceStatus, opcode 32
+ [SVC] SetServiceStatus, opcode 32
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+LKMDTEL: WerLiveKernelCreateReport failed with status 0xC0000035
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.CoreAI_1000.26100.9457.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.FileExp_1000.26100.10.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.CoreAI_1000.26100.9457.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.FileExp_1000.26100.10.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.CoreAI_1000.26100.9457.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.Core_1000.26100.133.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+[AppExtensions] ExtensionFilteredOut: com.microsoft.windows.assetreference (MicrosoftWindows.Client.FileExp_1000.26100.10.0_arm64__cw5n1h2txyewy) - CustomFilterRejected
+Populating EnterprisePolicy AllowListSKU MDM licensing allow list string from SLAPI:
+AboveLock|Accounts|ActiveXControls|ADMXIngest|AllowMessageSync|AppDeviceInventory|AppHVSI|ApplicationDefaults|AllowAllTrustedApps|AllowAppStoreAutoUpdate|AllowAutomaticAppArchiving|AllowDeveloperUnlock|AllowGameDVR|AllowSharedUserAppData|ApplicationRestrictions|Audit|ConfigureChatIcon|LaunchAppAfterLogOn|MSIAllowUserControlOverInstall|MSIAlwaysInstallWithElevatedPrivileges|RestrictAppDataToSystemVolume|RestrictAppToSystemVolume|AppRuntime|AttachmentManager|Authentication|Autoplay|BitLocker|BITS|Bluetooth|Browser|Camera|Cellular|CloudDesktop|Connectivity|ControlPolicyConflict|CredentialProviders|CredentialsDelegation|CredentialsUI|Cryptography|DataProtection|DataUsage|Defender|DeliveryOptimization|Desktop|DesktopAppInstaller|ConfigureSystemGuardLaunch|EnableVirtualizationBasedSecurity|DeviceHealthMonitoring|DeviceInstallation|DeviceLock|Display|DmaGuard|ErrorReporting|Eap|Education|EnterpriseCloudPrint|EventLogService|AllowClipboardHistory|AllowCopyPaste|AllowCortana|AllowDeviceDiscovery|AllowManualMDMUnenrollment|AllowSaveAsOfOfficeFiles|AllowScreenCapture|AllowSharingOfOfficeFiles|AllowSIMErrorDialogPromptWhenNoSIM|AllowSyncMySettings|AllowTailoredExperiencesWithDiagnosticData|AllowTaskSwitcher|AllowThirdPartySuggestionsInWindowsSpotlight|AllowVoiceRecording|DoNotShowFeedbackNotifications|DoNotSyncBrowserSettings|AllowFindMyDevice|ExploitGuard|FederatedAuthentication|Feeds|FileExplorer|FileSystem|Games|Handwriting|HumanPresence|InternetExplorer|Kerberos|KioskBrowser|Knobs|LanmanServer|LanmanWorkstation|Licensing|LocalPoliciesSecurityOptions|LocalSecurityAuthority|LocalUsersAndGroups|Lockdown|Maps|MemoryDump|MSSecurityGuide|MSSLegacy|Multitasking|NetworkIsolation|NetworkListManager|NewsAndInterests|Notifications|OneDrive|OOBE|Power|Printers|Privacy|RemoteAssistance|RemoteDesktopServices|RemoteDesktop|RemoteManagement|RemoteProcedureCall|RemoteShell|RestrictedGroups|Search|SecureBoot|Security|Settings|SettingsSync|SmartScreen|Speech|Start|Storage|Sudo|System|SystemServices|TaskManager|TaskScheduler|TenantRestrictions|TextInput|TimeLanguageSettings|Troubleshooting|Update|UserRights|VirtualizationBasedTechnology|WebThreatDefense|WiFi|WindowsLogon|WirelessDisplay|Location|TurnOffWindowsCopilot|DisableAIDataAnalysis|SetCopilotHardwareKey|AllowRecallEnablement|DisableClickToDo|DisableImageCreator|DisableCocreator|DisableGenerativeFill|WindowsAutopilot|WindowsConnectionManager|WindowsDefenderSecurityCenter|WindowsInkWorkspace|WindowsPowerShell|WindowsSandbox|WiredNetwork|ADMX_
+All policies are allowed
+Populating UpdatePolicy AllowListSKU MDM licensing allow list string from SLAPI:
+AboveLock|Accounts|ActiveXControls|ADMXIngest|AllowMessageSync|AppDeviceInventory|AppHVSI|ApplicationDefaults|AllowAllTrustedApps|AllowAppStoreAutoUpdate|AllowAutomaticAppArchiving|AllowDeveloperUnlock|AllowGameDVR|AllowSharedUserAppData|ApplicationRestrictions|Audit|ConfigureChatIcon|LaunchAppAfterLogOn|MSIAllowUserControlOverInstall|MSIAlwaysInstallWithElevatedPrivileges|RestrictAppDataToSystemVolume|RestrictAppToSystemVolume|AppRuntime|AttachmentManager|Authentication|Autoplay|BitLocker|BITS|Bluetooth|Browser|Camera|Cellular|CloudDesktop|Connectivity|ControlPolicyConflict|CredentialProviders|CredentialsDelegation|CredentialsUI|Cryptography|DataProtection|DataUsage|Defender|DeliveryOptimization|Desktop|DesktopAppInstaller|ConfigureSystemGuardLaunch|EnableVirtualizationBasedSecurity|DeviceHealthMonitoring|DeviceInstallation|DeviceLock|Display|DmaGuard|ErrorReporting|Eap|Education|EnterpriseCloudPrint|EventLogService|AllowClipboardHistory|AllowCopyPaste|AllowCortana|AllowDeviceDiscovery|AllowManualMDMUnenrollment|AllowSaveAsOfOfficeFiles|AllowScreenCapture|AllowSharingOfOfficeFiles|AllowSIMErrorDialogPromptWhenNoSIM|AllowSyncMySettings|AllowTailoredExperiencesWithDiagnosticData|AllowTaskSwitcher|AllowThirdPartySuggestionsInWindowsSpotlight|AllowVoiceRecording|DoNotShowFeedbackNotifications|DoNotSyncBrowserSettings|AllowFindMyDevice|ExploitGuard|FederatedAuthentication|Feeds|FileExplorer|FileSystem|Games|Handwriting|HumanPresence|InternetExplorer|Kerberos|KioskBrowser|Knobs|LanmanServer|LanmanWorkstation|Licensing|LocalPoliciesSecurityOptions|LocalSecurityAuthority|LocalUsersAndGroups|Lockdown|Maps|MemoryDump|MSSecurityGuide|MSSLegacy|Multitasking|NetworkIsolation|NetworkListManager|NewsAndInterests|Notifications|OneDrive|OOBE|Power|Printers|Privacy|RemoteAssistance|RemoteDesktopServices|RemoteDesktop|RemoteManagement|RemoteProcedureCall|RemoteShell|RestrictedGroups|Search|SecureBoot|Security|Settings|SettingsSync|SmartScreen|Speech|Start|Storage|Sudo|System|SystemServices|TaskManager|TaskScheduler|TenantRestrictions|TextInput|TimeLanguageSettings|Troubleshooting|Update|UserRights|VirtualizationBasedTechnology|WebThreatDefense|WiFi|WindowsLogon|WirelessDisplay|Location|TurnOffWindowsCopilot|DisableAIDataAnalysis|SetCopilotHardwareKey|AllowRecallEnablement|DisableClickToDo|DisableImageCreator|DisableCocreator|DisableGenerativeFill|WindowsAutopilot|WindowsConnectionManager|WindowsDefenderSecurityCenter|WindowsInkWorkspace|WindowsPowerShell|WindowsSandbox|WiredNetwork|ADMX_
+All policies are allowed
+ [SVC] SetServiceStatus, opcode 32
+04/01/2024  8:49:33.00000793:Deleted GP object
+Possible deadlock. Use !locks FFFFF802EA5D02E0 to determine the resource owner
+Break instruction exception - code 80000003 (first chance)
+DBGK: DbgkWerCaptureLiveKernelDump: WerLiveKernelCreateReport failed, status 0xc0000022.
+
+RecursiveDirectoryCreate( C:\Users\defaultuser0.<PC-NAME>.000\AppData\Local\Packages\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\LocalState directory exists )
+CURRENT: -141 mA
+CURRENT: -141 mA
+CURRENT: -103 mA
+[0401/115100.698:ERROR:third_party\crashpad\crashpad\edge_watson_uploader\win\device_ticket.cc:204] The identity is null.
+[0401/115100.700:WARNING:third_party\crashpad\crashpad\edge_watson_uploader\win\device_ticket.cc:150] put_Completed(nullptr) failed: -2147483624
+[0401/115100.700:WARNING:third_party\crashpad\crashpad\edge_watson_uploader\win\msa_device_ticket_provider.cc:108] MSA device ticket fetch attempt 1 of 2 failed.
+Break instruction exception - code 80000003 (first chance)
+*******************************************************************************
+*                                                                             *
+*   You are seeing this message because you pressed either                    *
+*       CTRL+C (if you run console kernel debugger) or,                       *
+*       CTRL+BREAK (if you run GUI kernel debugger),                          *
+*   on your debugger machine's keyboard.                                      *
+*                                                                             *
+*                   THIS IS NOT A BUG OR A SYSTEM CRASH                       *
+*                                                                             *
+* If you did not intend to break into the debugger, press the "g" key, then   *
+* press the "Enter" key now.  This message might immediately reappear.  If it *
+* does, press "g" and "Enter" again.                                          *
+*                                                                             *
+*******************************************************************************
+nt!DbgBreakPoint:
+fffff802`e9a013b0 d43e0000 brk         #0xF000
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Kernel.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Usb4Kd.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\amd64\Visualizers\winrt.natvis'

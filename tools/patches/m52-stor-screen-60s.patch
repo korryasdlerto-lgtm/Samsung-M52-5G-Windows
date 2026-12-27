@@ -1,0 +1,80 @@
+--- a/Platforms/AndromedaPkg/Andromeda.dsc.inc
++++ b/Platforms/AndromedaPkg/Andromeda.dsc.inc
+@@ -521,7 +521,10 @@
+   MdeModulePkg/Universal/Acpi/FirmwarePerformanceDataTableDxe/FirmwarePerformanceDxe.inf
+ 
+   MdeModulePkg/Universal/BdsDxe/BdsDxe.inf {
+-    <LibraryClasses>
++    <PcdsFixedAtBuild>
++      gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x80000002
++    <LibraryClasses>
++      SerialPortLib|AndromedaPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.inf
+     NULL|AndromedaPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.inf
+   }
+ 
+--- a/Platforms/AndromedaPkg/Library/MsPlatformDevicesLib/MsPlatformDevicesLib.c
++++ b/Platforms/AndromedaPkg/Library/MsPlatformDevicesLib/MsPlatformDevicesLib.c
+@@ -95,6 +95,8 @@
+ 
+   // Update the ACPI tables with SOC runtime information
+   PlatformUpdateAcpiTables();
++  DEBUG((DEBUG_WARN, "[M52-STOR] Continuing boot in 60 seconds\n"));
++  gBS->Stall(60 * 1000 * 1000);
+ 
+   // Notify the USB controller to start now
+   Status = gBS->CreateEventEx(
+--- a/Platforms/AndromedaPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.c
++++ b/Platforms/AndromedaPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.c
+@@ -54,7 +54,9 @@
+     return Status;
+   }
+   
+-  p_Position = (FBCON_POSITION*)(DisplayMemoryRegion.Address + (FixedPcdGet32(PcdMipiFrameBufferWidth) * FixedPcdGet32(PcdMipiFrameBufferHeight) * FixedPcdGet32(PcdMipiFrameBufferPixelBpp) / 8));
++  // In this build BDS owns the framebuffer logger and its cursor.
++  STATIC FBCON_POSITION Position;
++  p_Position = &Position;
+ 
+   // Reset console
+   FbConReset();
+@@ -99,8 +101,10 @@
+ void FbConPutCharWithFactor(char c, int type, unsigned scale_factor)
+ {
+   char *Pixels;
++  BOOLEAN intstate;
+ 
+ paint:
++  intstate = FALSE;
+ 
+   if ((unsigned char)c > 127)
+     return;
+@@ -123,7 +127,7 @@
+       type != FBCON_SUBTITLE_MSG && type != FBCON_TITLE_MSG)
+     return;
+ 
+-  BOOLEAN intstate = ArmGetInterruptState();
++  intstate = ArmGetInterruptState();
+   if (intstate)
+     ArmDisableInterrupts();
+ 
+@@ -297,6 +301,10 @@
+ EFIAPI
+ SerialPortWrite(IN UINT8 *Buffer, IN UINTN NumberOfBytes)
+ {
++  if (!m_Initialized) {
++    return 0;
++  }
++
+   UINT8 *CONST Final          = &Buffer[NumberOfBytes];
+   UINTN        InterruptState = ArmGetInterruptState();
+ 
+@@ -316,6 +324,10 @@
+ EFIAPI
+ SerialPortWriteCritical(IN UINT8 *Buffer, IN UINTN NumberOfBytes)
+ {
++  if (!m_Initialized) {
++    return 0;
++  }
++
+   UINT8 *CONST Final             = &Buffer[NumberOfBytes];
+   UINTN        CurrentForeground = m_Color.Foreground;
+   UINTN        InterruptState    = ArmGetInterruptState();

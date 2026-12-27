@@ -1,0 +1,257 @@
+/*
+ * Stage 4 probe for the Galaxy M52 touch controller (Synaptics S3908) in UEFI. MIT.
+ * Diagnostic only: powers the chip and talks to it with a SOFTWARE (bit-banged) I2C on GPIO52 (SDA) / GPIO53 (SCL).
+ * It publishes no protocol and puts every touched GPIO back at the end.
+ *
+ * Why bit-bang (photos of stages 1-3c): the GENI engine at 0xA94000 has I2C firmware, but GENI_IF_DISABLE = 1
+ * (FIFO interface disabled, GSI DMA only) and touching the FIFO path reset the phone. The TLMM registers are
+ * safe to write, so the pins are driven directly. Open drain: "low" = output 0, "high" = input with pull-up.
+ * Which of the two pins is SDA is not stated by the DTB: GPIO52=SDA, GPIO53=SCL is assumed (lane order of the
+ * QUP engines), and the other order is tried if nothing answers.
+ */
+#include <Uefi.h>
+#include <Library/DebugLib.h>
+#include <Library/IoLib.h>
+#include <Library/UefiBootServicesTableLib.h>
+
+#define LOG(...)      DEBUG ((DEBUG_ERROR, __VA_ARGS__))
+
+#define TLMM_BASE     0x0F100000U
+#define TLMM_CFG(n)   (TLMM_BASE + 0x1000U * (n))
+#define TLMM_IO(n)    (TLMM_CFG (n) + 4U)
+#define CFG_OE        BIT9
+#define CFG_PULL_UP   3U
+
+#define TOUCH_ADDR    0x4BU
+#define HALF_US       5U      /* about 100 kHz */
+
+STATIC UINT32  mSda = 52, mScl = 53;
+
+STATIC VOID
+PinLow (IN UINT32 n)
+{
+  MmioWrite32 (TLMM_IO (n), 0);
+  MmioWrite32 (TLMM_CFG (n), CFG_OE | CFG_PULL_UP);
+}
+
+STATIC VOID
+PinRelease (IN UINT32 n)
+{
+  MmioWrite32 (TLMM_CFG (n), CFG_PULL_UP);
+}
+
+STATIC UINT32
+PinRead (IN UINT32 n)
+{
+  return MmioRead32 (TLMM_IO (n)) & BIT0;
+}
+
+STATIC VOID
+Half (VOID)
+{
+  gBS->Stall (HALF_US);
+}
+
+/* Release SCL and wait while the chip stretches the clock (up to about 5 ms). */
+STATIC VOID
+SclHigh (VOID)
+{
+  UINTN  i;
+
+  PinRelease (mScl);
+  for (i = 0; i < 1000 && PinRead (mScl) == 0; i++) {
+    gBS->Stall (5);
+  }
+
+  Half ();
+}
+
+STATIC VOID
+I2cStart (VOID)
+{
+  PinRelease (mSda);
+  SclHigh ();
+  PinLow (mSda);
+  Half ();
+  PinLow (mScl);
+  Half ();
+}
+
+STATIC VOID
+I2cStop (VOID)
+{
+  PinLow (mSda);
+  Half ();
+  SclHigh ();
+  PinRelease (mSda);
+  Half ();
+}
+
+/* Returns TRUE when the byte was acknowledged. */
+STATIC BOOLEAN
+I2cPut (IN UINT8 Byte)
+{
+  UINTN    i;
+  BOOLEAN  Ack;
+
+  for (i = 0; i < 8; i++) {
+    if ((Byte & (0x80 >> i)) != 0) {
+      PinRelease (mSda);
+    } else {
+      PinLow (mSda);
+    }
+
+    Half ();
+    SclHigh ();
+    PinLow (mScl);
+  }
+
+  PinRelease (mSda);
+  Half ();
+  SclHigh ();
+  Ack = (PinRead (mSda) == 0);
+  PinLow (mScl);
+  Half ();
+  return Ack;
+}
+
+STATIC UINT8
+I2cGet (IN BOOLEAN Ack)
+{
+  UINTN  i;
+  UINT8  Byte = 0;
+
+  PinRelease (mSda);
+  for (i = 0; i < 8; i++) {
+    Half ();
+    SclHigh ();
+    Byte = (UINT8)((Byte << 1) | PinRead (mSda));
+    PinLow (mScl);
+  }
+
+  if (Ack) {
+    PinLow (mSda);
+  } else {
+    PinRelease (mSda);
+  }
+
+  Half ();
+  SclHigh ();
+  PinLow (mScl);
+  PinRelease (mSda);
+  return Byte;
+}
+
+STATIC BOOLEAN
+I2cRead (OUT UINT8 *Buf, IN UINT32 Len)
+{
+  UINT32   i;
+  BOOLEAN  Ack;
+
+  I2cStart ();
+  Ack = I2cPut ((TOUCH_ADDR << 1) | 1);
+  if (Ack) {
+    for (i = 0; i < Len; i++) {
+      Buf[i] = I2cGet (i + 1 < Len);
+    }
+  }
+
+  I2cStop ();
+  return Ack;
+}
+
+STATIC BOOLEAN
+I2cWrite (IN CONST UINT8 *Buf, IN UINT32 Len)
+{
+  UINT32   i;
+  BOOLEAN  Ack;
+
+  I2cStart ();
+  Ack = I2cPut (TOUCH_ADDR << 1);
+  for (i = 0; Ack && i < Len; i++) {
+    Ack = I2cPut (Buf[i]);
+  }
+
+  I2cStop ();
+  return Ack;
+}
+
+STATIC VOID
+Dump (IN CONST CHAR8 *Name, IN BOOLEAN Ack, IN UINT8 *Buf, IN UINT32 Len)
+{
+  UINT32  i;
+
+  LOG ("M52TOUCH4 %a ack=%u:", Name, Ack);
+  for (i = 0; Ack && i < Len; i++) {
+    LOG (" %02x", Buf[i]);
+  }
+
+  LOG ("\n");
+}
+
+STATIC VOID
+GpioOut (IN UINT32 n, IN BOOLEAN High)
+{
+  MmioWrite32 (TLMM_IO (n), High ? 2 : 0);
+  MmioWrite32 (TLMM_CFG (n), CFG_OE | (3U << 6));
+}
+
+EFI_STATUS
+EFIAPI
+M52TouchProbeEntry (IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *SystemTable)
+{
+  UINT32        Pins[4] = { 105, 106, 52, 53 };
+  UINT32        SavedCfg[4], SavedIo[4];
+  UINT8         Buf[32] = { 0 };
+  CONST UINT8   Identify[3] = { 0x02, 0x00, 0x00 };
+  UINTN         i, Order;
+  BOOLEAN       Ack, Found = FALSE;
+
+  LOG ("M52TOUCH4 probe start (software I2C)\n");
+  for (i = 0; i < ARRAY_SIZE (Pins); i++) {
+    SavedCfg[i] = MmioRead32 (TLMM_CFG (Pins[i]));
+    SavedIo[i]  = MmioRead32 (TLMM_IO (Pins[i]));
+  }
+
+  PinRelease (52);
+  PinRelease (53);
+
+  /* AVDD on, reset low 10 ms, reset high, wait 150 ms (same order as the Windows driver). */
+  GpioOut (106, TRUE);
+  gBS->Stall (20000);
+  GpioOut (105, FALSE);
+  gBS->Stall (10000);
+  GpioOut (105, TRUE);
+  gBS->Stall (150000);
+  LOG ("M52TOUCH4 power done, idle gpio52=%u gpio53=%u irq81=%u\n", PinRead (52), PinRead (53), PinRead (81));
+
+  for (Order = 0; Order < 2 && !Found; Order++) {
+    mSda = (Order == 0) ? 52 : 53;
+    mScl = (Order == 0) ? 53 : 52;
+    LOG ("M52TOUCH4 try SDA=gpio%u SCL=gpio%u\n", mSda, mScl);
+    for (i = 0; i < 3; i++) {
+      Ack = I2cRead (Buf, 8);
+      Dump ("read", Ack, Buf, 8);
+      Found = Found || Ack;
+      gBS->Stall (50000);
+    }
+  }
+
+  if (Found) {
+    Ack = I2cWrite (Identify, sizeof (Identify));
+    LOG ("M52TOUCH4 identify write ack=%u\n", Ack);
+    gBS->Stall (50000);
+    Ack = I2cRead (Buf, 32);
+    Dump ("identify", Ack, Buf, 32);
+  }
+
+  for (i = 0; i < ARRAY_SIZE (Pins); i++) {
+    MmioWrite32 (TLMM_IO (Pins[i]), SavedIo[i]);
+    MmioWrite32 (TLMM_CFG (Pins[i]), SavedCfg[i]);
+  }
+
+  LOG ("M52TOUCH4 pins restored\n");
+  LOG ("M52TOUCH4 probe end, take a photo\n");
+  gBS->Stall (15000000);
+  return EFI_ABORTED;
+}

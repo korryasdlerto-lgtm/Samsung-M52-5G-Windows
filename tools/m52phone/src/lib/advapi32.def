@@ -1,0 +1,16 @@
+LIBRARY advapi32.dll
+EXPORTS
+ConvertStringSecurityDescriptorToSecurityDescriptorW
+RegisterServiceCtrlHandlerExW
+RegSetKeyValueW
+SetServiceStatus
+StartServiceCtrlDispatcherW
+RegGetValueW
+OpenProcessToken
+DuplicateTokenEx
+SetTokenInformation
+CreateProcessAsUserW
+OpenSCManagerW
+OpenServiceW
+StartServiceW
+CloseServiceHandle

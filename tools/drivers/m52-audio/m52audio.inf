@@ -1,0 +1,122 @@
+; SPDX-License-Identifier: BSD-2-Clause
+; m52audio.inf - built-in loudspeaker (TFA9878), earpiece and both microphones (WCD9385) of the Samsung Galaxy M52 5G, through the ADSP
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = MEDIA
+ClassGuid   = {4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = 12/25/2026,1.5.1.0
+CatalogFile = m52audio.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %Disk%,,,
+
+[SourceDisksFiles]
+m52audio.sys = 1
+
+[Manufacturer]
+%Provider% = Standard, NTARM64.10.0...22000
+
+[Standard.NTARM64.10.0...22000]
+%Device% = M52Audio, ACPI\M52A9878
+
+[M52Audio.NT]
+Include   = ks.inf, wdmaudio.inf
+Needs     = KS.Registration, WDMAUDIO.Registration
+CopyFiles = M52Audio.Files
+AddReg    = M52Audio.AddReg
+
+[M52Audio.Files]
+m52audio.sys
+
+[M52Audio.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,m52audio.sys
+HKR,Drivers,SubClasses,,"wave,mixer"
+HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%Device%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%Device%
+
+[M52Audio.NT.Interfaces]
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "Wave", M52Audio.Wave
+AddInterface = {65E8773E-8F56-11D0-A3B9-00A0C9223196}, "Wave", M52Audio.Wave
+AddInterface = {EB115FFC-10C8-4964-831D-6DCB02E6F23F}, "Wave", M52Audio.Wave
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "Topology", M52Audio.Topology
+AddInterface = {DDA54A40-1E4C-11D1-A050-405705C10000}, "Topology", M52Audio.Topology
+; recording: KSCATEGORY_AUDIO, KSCATEGORY_CAPTURE, KSCATEGORY_REALTIME and the topology of the microphones
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "WaveMic", M52Audio.WaveMic
+AddInterface = {65E8773D-8F56-11D0-A3B9-00A0C9223196}, "WaveMic", M52Audio.WaveMic
+AddInterface = {EB115FFC-10C8-4964-831D-6DCB02E6F23F}, "WaveMic", M52Audio.WaveMic
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "TopologyMic", M52Audio.TopologyMic
+AddInterface = {DDA54A40-1E4C-11D1-A050-405705C10000}, "TopologyMic", M52Audio.TopologyMic
+; earpiece: KSCATEGORY_AUDIO, KSCATEGORY_RENDER, KSCATEGORY_REALTIME and its topology
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "WaveEar", M52Audio.WaveEar
+AddInterface = {65E8773E-8F56-11D0-A3B9-00A0C9223196}, "WaveEar", M52Audio.WaveEar
+AddInterface = {EB115FFC-10C8-4964-831D-6DCB02E6F23F}, "WaveEar", M52Audio.WaveEar
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "TopologyEar", M52Audio.TopologyEar
+AddInterface = {DDA54A40-1E4C-11D1-A050-405705C10000}, "TopologyEar", M52Audio.TopologyEar
+
+[M52Audio.Wave]
+AddReg = M52Audio.Wave.AddReg
+[M52Audio.Wave.AddReg]
+HKR,,CLSID,,{17CCA71B-ECD7-11D0-B908-00A0C9223196}
+HKR,,FriendlyName,,%Device%
+; the stream supports notifications: PKEY_AudioEndpoint_Association (any), PKEY_AudioEndpoint_Supports_EventDriven_Mode
+HKR,EP\0,"{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},2",,"{00000000-0000-0000-0000-000000000000}"
+HKR,EP\0,"{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},7",0x00010001,1
+
+[M52Audio.Topology]
+AddReg = M52Audio.Topology.AddReg
+[M52Audio.Topology.AddReg]
+HKR,,CLSID,,{17CCA71B-ECD7-11D0-B908-00A0C9223196}
+HKR,,FriendlyName,,%Device%
+
+[M52Audio.WaveMic]
+AddReg = M52Audio.WaveMic.AddReg
+[M52Audio.WaveMic.AddReg]
+HKR,,CLSID,,{17CCA71B-ECD7-11D0-B908-00A0C9223196}
+HKR,,FriendlyName,,%Mic%
+HKR,EP\0,"{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},2",,"{00000000-0000-0000-0000-000000000000}"
+HKR,EP\0,"{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},7",0x00010001,1
+
+[M52Audio.TopologyMic]
+AddReg = M52Audio.TopologyMic.AddReg
+[M52Audio.TopologyMic.AddReg]
+HKR,,CLSID,,{17CCA71B-ECD7-11D0-B908-00A0C9223196}
+HKR,,FriendlyName,,%Mic%
+
+[M52Audio.WaveEar]
+AddReg = M52Audio.WaveEar.AddReg
+[M52Audio.WaveEar.AddReg]
+HKR,,CLSID,,{17CCA71B-ECD7-11D0-B908-00A0C9223196}
+HKR,,FriendlyName,,%Ear%
+HKR,EP\0,"{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},2",,"{00000000-0000-0000-0000-000000000000}"
+HKR,EP\0,"{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},7",0x00010001,1
+
+[M52Audio.TopologyEar]
+AddReg = M52Audio.TopologyEar.AddReg
+[M52Audio.TopologyEar.AddReg]
+HKR,,CLSID,,{17CCA71B-ECD7-11D0-B908-00A0C9223196}
+HKR,,FriendlyName,,%Ear%
+
+[M52Audio.NT.Services]
+AddService = m52audio, 0x00000002, M52Audio.Service
+
+[M52Audio.Service]
+DisplayName   = %Device%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %13%\m52audio.sys
+
+[Strings]
+Provider = "m52xq-port"
+Device   = "M52 Speaker"
+Mic      = "M52 Microphones"
+Ear      = "M52 Earpiece"
+Disk     = "M52 Speaker Installation Disk"

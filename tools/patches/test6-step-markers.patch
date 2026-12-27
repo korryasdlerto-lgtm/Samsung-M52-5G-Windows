@@ -1,0 +1,114 @@
+diff --git a/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c b/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c
+index 31afc5d6..2bdefa6a 100644
+--- a/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c
++++ b/Platforms/AndromedaPkg/Library/ArmPlatformLib/InitializationUtils.c
+@@ -16,6 +16,18 @@
+ 
+ #include "InitializationUtils.h"
+ 
++/* M52XQ test6: visible step marker - a white block written straight into the frame buffer the Samsung ABL leaves
++   ("Display Reserved" 0xE1000000, 1080x2400, 32 bpp), block k at x = 40 + 130*k, rows 1100-1300. No library needed. */
++STATIC VOID M52Mark(UINTN Step)
++{
++  volatile UINT32 *Fb = (volatile UINT32 *)(UINTN)0xE1000000;
++  for (UINTN y = 1100; y < 1300; y++) {
++    for (UINTN x = 40 + 130 * Step; x < 40 + 130 * Step + 100; x++) {
++      Fb[y * 1080 + x] = 0xFFFFFFFF;
++    }
++  }
++}
++
+ VOID InitializeSharedUartBuffers(VOID)
+ {
+ #if USE_SCREEN_FOR_SERIAL_OUTPUT == 1
+@@ -56,8 +68,10 @@ VOID UartInit(VOID)
+ 
+ VOID EarlyInitialization(VOID)
+ {
++  M52Mark(0);
+   // Initialize UART Serial
+   UartInit();
++  M52Mark(1);
+ 
+   // Do platform specific initialization here
+   PlatformInitialize();
+diff --git a/Platforms/AndromedaPkg/PrePi/PrePi.c b/Platforms/AndromedaPkg/PrePi/PrePi.c
+index ad1ef79a..17e2ca43 100644
+--- a/Platforms/AndromedaPkg/PrePi/PrePi.c
++++ b/Platforms/AndromedaPkg/PrePi/PrePi.c
+@@ -8,6 +8,18 @@
+ 
+ #include <PiPei.h>
+ 
++/* M52XQ test6: visible step marker - a white block written straight into the frame buffer the Samsung ABL leaves
++   ("Display Reserved" 0xE1000000, 1080x2400, 32 bpp), block k at x = 40 + 130*k, rows 1100-1300. No library needed. */
++STATIC VOID M52Mark(UINTN Step)
++{
++  volatile UINT32 *Fb = (volatile UINT32 *)(UINTN)0xE1000000;
++  for (UINTN y = 1100; y < 1300; y++) {
++    for (UINTN x = 40 + 130 * Step; x < 40 + 130 * Step + 100; x++) {
++      Fb[y * 1080 + x] = 0xFFFFFFFF;
++    }
++  }
++}
++
+ #include <Library/CacheMaintenanceLib.h>
+ #include <Library/DebugAgentLib.h>
+ #include <Library/PrePiLib.h>
+@@ -194,10 +206,12 @@ PrePiMain (
+   ProcessLibraryConstructorList ();
+ 
+   // Assume the FV that contains the SEC (our code) also contains a compressed FV.
++  M52Mark(4);
+   Status = DecompressFirstFv ();
+   ASSERT_EFI_ERROR (Status);
+ 
+   // Load the DXE Core and transfer control to it
++  M52Mark(5);
+   Status = LoadDxeCoreFromFv (NULL, 0);
+   ASSERT_EFI_ERROR (Status);
+ }
+diff --git a/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c b/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c
+index deca5281..87f39b24 100644
+--- a/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c
++++ b/Silicon/QC/Sm7325/QcomPkg/Library/PlatformPrePiLib/PlatformUtils.c
+@@ -6,8 +6,32 @@
+ 
+ #include "PlatformUtils.h"
+ 
++/* M52XQ test6: visible step marker - a white block written straight into the frame buffer the Samsung ABL leaves
++   ("Display Reserved" 0xE1000000, 1080x2400, 32 bpp), block k at x = 40 + 130*k, rows 1100-1300. No library needed. */
++STATIC VOID M52Mark(UINTN Step)
++{
++  volatile UINT32 *Fb = (volatile UINT32 *)(UINTN)0xE1000000;
++  for (UINTN y = 1100; y < 1300; y++) {
++    for (UINTN x = 40 + 130 * Step; x < 40 + 130 * Step + 100; x++) {
++      Fb[y * 1080 + x] = 0xFFFFFFFF;
++    }
++  }
++}
++
++VOID SetWatchdogState(BOOLEAN Enable)
++{
++  MmioWrite32(APSS_WDT_BASE + APSS_WDT_ENABLE_OFFSET, Enable);
++}
++
+ VOID PlatformInitialize(VOID)
+ {
++  //
++  // Disable the APSS watchdog first (as Sm8250 / Sm7125 / Sdm845 do): the Samsung ABL of the Galaxy M52 hands over with it
++  // running and the TZ log showed SWDogBark on CPU0 and a reset ~0.2 s after the UEFI started, long before QcomWDogDxe loads.
++  //
++  SetWatchdogState(FALSE);
++  M52Mark(2);
++
+   //
+   // Initialize GIC
+   //
+@@ -28,4 +52,5 @@ VOID PlatformInitialize(VOID)
+         GICR_WAKER_CPU(i),
+         (MmioRead32(GICR_WAKER_CPU(i)) & ~GIC_WAKER_PROCESSORSLEEP));
+   }
++  M52Mark(3);
+ }
+\ No newline at end of file

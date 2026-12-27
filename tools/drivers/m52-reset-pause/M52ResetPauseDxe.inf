@@ -1,0 +1,25 @@
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = M52ResetPauseDxe
+  FILE_GUID      = 7C2D1E4A-5B6F-4C3D-9E8A-4D5252535430
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT    = M52ResetPauseEntry
+
+[Sources]
+  M52ResetPauseDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DebugLib
+
+[Protocols]
+  gEfiResetArchProtocolGuid
+
+[Depex]
+  TRUE

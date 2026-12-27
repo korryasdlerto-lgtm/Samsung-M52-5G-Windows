@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.before-*
+*.log
+# never commit images without asking the owner
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
