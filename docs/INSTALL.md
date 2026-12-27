@@ -75,8 +75,8 @@ A second system can live next to Windows: it uses the 25 GB of userdata, Windows
 
 | Zip | What it does | SHA-256 |
 |---|---|---|
-| [`m52xq-switch-to-windows-v6-uefi-v14.zip`](https://drive.google.com/file/d/11krYS83oubEE0aZs9EZ3RQ1jL3tUEg5j/view) | saves the `boot` and `dtbo` of the second system to the microSD card and writes those of Windows | `1d1f9daf9d4c5f88ff8caddb2945ab6559d119ab16be43a730d8a865a5e60e80` |
-| [`m52xq-switch-to-linux-v2-universal.zip`](https://drive.google.com/file/d/1h1qU_GQqX8jOSXxsOWUEXkhtVcWYLJJr/view) | saves the `boot` and `dtbo` of Windows and restores the saved second system; has no images inside | `40acf049e1ce6bb1485413f74a5fa525a8f0720e21ec20a075f6c3023be9ddfd` |
+| [`m52xq-switch-to-windows-v7-uefi-v14.zip`](https://github.com/korryasdlerto-lgtm/Samsung-M52-5G-Windows/releases/download/switch-v7/m52xq-switch-to-windows-v7-uefi-v14.zip) | saves the `boot` and `dtbo` of the second system to the microSD card and writes those of Windows | `af592d6aa27e0d469a24e55770f84e19c42ba1395628f8eae0ba959595ece3e9` |
+| [`m52xq-switch-to-linux-v3-universal.zip`](https://github.com/korryasdlerto-lgtm/Samsung-M52-5G-Windows/releases/download/switch-v7/m52xq-switch-to-linux-v3-universal.zip) | saves the `boot` and `dtbo` of Windows and restores the saved second system; has no images inside | `116f3b8ad65477a375289a7708aa392b3419e9409231358da56001ae9cbe7d33` |
 
 "Linux" in the name means any system that is not Windows:
 
@@ -89,7 +89,7 @@ A second system can live next to Windows: it uses the 25 GB of userdata, Windows
 1. Install Windows as described above.
 2. In TWRP install the second system the usual way, with Format Data if it asks for it. This erases userdata only. Do not repartition the phone.
 3. Start the second system once and make sure that it works.
-4. In TWRP, with the microSD card inserted, flash `m52xq-switch-to-windows-v6-uefi-v14.zip`, wait for `DONE`, then Reboot → System. Windows starts.
+4. In TWRP, with the microSD card inserted, flash `m52xq-switch-to-windows-v7-uefi-v14.zip`, wait for `DONE`, then Reboot → System. Windows starts.
 
 **After that**, flash the zip of the system you want, wait for `DONE`, then Reboot → System.
 
