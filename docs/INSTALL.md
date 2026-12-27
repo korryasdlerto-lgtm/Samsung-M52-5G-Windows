@@ -93,6 +93,22 @@ A second system can live next to Windows: it uses the 25 GB of userdata, Windows
 
 **After that**, flash the zip of the system you want, wait for `DONE`, then Reboot → System.
 
+**UN1CA needs a `vbmeta` with verification disabled**
+
+The UN1CA zip does not contain a `vbmeta`. With the stock one, which also comes back whenever you restore the stock firmware, UN1CA installs without errors and then bootloops. Flash the official LineageOS `vbmeta`; there is no need to reinstall UN1CA or to format data again:
+
+1. Download only `vbmeta.img` from the latest build on the [LineageOS page for m52xq](https://download.lineageos.org/devices/m52xq/builds).
+2. In TWRP choose Reboot → Download and connect the phone to the PC.
+3. Flash it with Heimdall and wait for `VBMETA upload successful`:
+
+   ```
+   heimdall flash --no-reboot --VBMETA vbmeta.img
+   ```
+
+4. Hold Volume Down + Power until the screen turns off, then release. The first start of UN1CA can take several minutes.
+
+Writing `vbmeta` with `dd` in TWRP failed with `Read-only file system`, so use Download mode. LineageOS 24 also starts with the stock `vbmeta`.
+
 **Limits**
 
 - Always begin with the switch to Windows: until it has saved the second system, the Linux zip has nothing to restore and refuses.
