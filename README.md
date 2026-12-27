@@ -44,7 +44,7 @@ Windows up on it. This project adapts that work to the M52:
 - [Dual boot: switching between Windows 11 and LineageOS 24](https://www.youtube.com/watch?v=3eiKr67soHo)
 - [Dual boot: Windows 11 and mainline Linux (Sailfish OS)](https://www.youtube.com/watch?v=QlMk3uGbYCo)
 
-Discussion: [XDA thread](https://xdaforums.com/t/unofficial-windows-11-arm64-windows-11-for-galaxy-m52-5g-sm-m526b-sm-m526br.4815117/)
+Discussion on XDA: [installation](https://xdaforums.com/t/unofficial-windows-11-arm64-windows-11-for-galaxy-m52-5g-sm-m526b-sm-m526br.4815117/), [dual boot](https://xdaforums.com/t/guide-dual-boot-windows-11-arm64-android-or-linux-on-galaxy-m52-5g-sm-m526b-sm-m526br.4815124/)
 
 ## Repository layout
 
